@@ -1,0 +1,35 @@
+# agent-skills
+
+Agent skills for gated architecture planning, task breakdown and issue tracking, plus a curated set of skills from [mattpocock/skills](https://github.com/mattpocock/skills).
+
+> Work in progress.
+
+Development is assisted by AI coding agents (currently Claude, through Claude Code), working under the rules in [`AGENTS.md`](AGENTS.md). The maintainer reviews and confirms every change before it lands.
+
+## Install (Claude Code)
+
+```bash
+claude plugin marketplace add dimzignas/agent-skills
+claude plugin install agent-skills@agent-skills
+```
+
+Private repository: the machine needs git access to it (SSH key or a stored HTTPS credential).
+
+## Skills
+
+| Skill | Source |
+|---|---|
+| [blueprint](skills/engineering/blueprint/SKILL.md) | own |
+| [issue-tracking](skills/tracking/issue-tracking/SKILL.md) | own |
+| [writeup](skills/productivity/writeup/SKILL.md) | own |
+| [codebase-design](skills/engineering/codebase-design/SKILL.md) | mattpocock/skills |
+| [domain-modeling](skills/engineering/domain-modeling/SKILL.md) | mattpocock/skills |
+| [research](skills/engineering/research/SKILL.md) | mattpocock/skills |
+| [tdd](skills/engineering/tdd/SKILL.md) | mattpocock/skills |
+| [pr](skills/engineering/pr/SKILL.md) | mattpocock/skills |
+| [grilling](skills/productivity/grilling/SKILL.md) | mattpocock/skills |
+| [writing-for-agents](skills/productivity/writing-for-agents/SKILL.md) | mattpocock/skills |
+
+## Credits
+
+Copied skills come from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, MIT licensed. See [LICENSES/mattpocock-skills.MIT](LICENSES/mattpocock-skills.MIT) and [vendor.json](vendor.json).

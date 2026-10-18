@@ -1,0 +1,42 @@
+# AGENTS.md
+
+Source repo for the `agent-skills` Claude Code plugin. `CLAUDE.md` is a one-line `@AGENTS.md` import, not a symlink, so every agent reads this one file with no OS-specific setup.
+
+## Layout
+
+- `skills/<bucket>/<skill>/`: one folder per skill. Buckets: `engineering` (daily code work), `productivity` (daily non-code workflow), `tracking` (issue and PR lifecycle).
+- `.claude-plugin/plugin.json`: ships exactly the skills listed in its `skills` array.
+- `.claude-plugin/marketplace.json`: this repo's own private marketplace.
+- `vendor.json`: skills copied from mattpocock/skills, with the upstream commit and whether each copy is patched.
+- `LICENSES/`: third-party license notices. Keep `mattpocock-skills.MIT` while any copied skill remains.
+- `docs/<bucket>/<skill>.md`: human-facing page for each own skill. Copied skills link to Matt's published pages from `README.md` instead.
+
+## Where new information belongs
+
+1. Install or usage commands: `README.md`.
+2. How an agent works in this repo: this file.
+3. What a skill does, for a human reader: its page under `docs/`.
+
+## Skills
+
+- Every shipped skill has an entry in `plugin.json` and in `README.md`, with the skill name linked to its `SKILL.md`.
+- Every `SKILL.md` is user-invoked (`disable-model-invocation: true`, plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml` where that file exists) or model-invoked.
+- When you add, rename, remove, or change the behaviour of a skill, update its `README.md` entry, its `plugin.json` entry, its docs page, and the `skill-map` router.
+- Cross-references inside a skill use relative markdown links, from the file they are written in.
+- Edit a copied skill only as a deliberate patch: keep the change small, so the upstream sync can merge it, and set `"patched": true` in `vendor.json` in the same commit.
+
+## Prose
+
+No em-dashes in any prose: skills, docs, `README.md`, comments. Rewrite the sentence with a comma, colon, period, or parentheses. Never swap the character blindly.
+
+## Commits
+
+- Conventional Commits with a scope: `type(scope): description`. Scope is the skill name, or `plugin`, `vendor`, `docs`, `ci`, `repo`.
+- Group commits by intent. Docs-only changes get their own commit. Unrelated fixes get their own commit.
+- An AI co-author trailer naming the agent or model is fine (for example `Co-Authored-By: <model> <noreply email>`). No session links and no "Generated with <tool>" footers, on commits or PRs.
+- Bump the `plugin.json` version only for a real change. Fold changes from one working session into one bump.
+- Work lands directly on `main`. PRs come from the upstream sync workflow.
+
+## Commands
+
+- `claude plugin validate .` after touching either manifest. One warning is expected: root `CLAUDE.md` is not loaded as plugin context. Fix anything else.
