@@ -1,0 +1,16 @@
+{
+  "upstream": {
+    "repo": "https://github.com/mattpocock/skills",
+    "commit": "49dd158d1076134a641b33efb035946536778336",
+    "license": "LICENSES/mattpocock-skills.MIT"
+  },
+  "skills": [
+    { "path": "skills/engineering/codebase-design", "upstream_path": "skills/engineering/codebase-design", "patched": false },
+    { "path": "skills/engineering/domain-modeling", "upstream_path": "skills/engineering/domain-modeling", "patched": false },
+    { "path": "skills/engineering/research", "upstream_path": "skills/engineering/research", "patched": false },
+    { "path": "skills/engineering/tdd", "upstream_path": "skills/engineering/tdd", "patched": false },
+    { "path": "skills/engineering/pr", "upstream_path": "skills/engineering/pr", "patched": false },
+    { "path": "skills/productivity/grilling", "upstream_path": "skills/productivity/grilling", "patched": false },
+    { "path": "skills/productivity/writing-for-agents", "upstream_path": "skills/productivity/writing-for-agents", "patched": false }
+  ]
+}
