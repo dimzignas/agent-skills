@@ -1,0 +1,22 @@
+{
+  "name": "agent-skills",
+  "version": "0.1.0",
+  "description": "Gated architecture planning, task breakdown and issue tracking, plus curated engineering skills from mattpocock/skills.",
+  "author": {
+    "name": "dimzignas"
+  },
+  "repository": "https://github.com/dimzignas/agent-skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/engineering/blueprint",
+    "./skills/engineering/codebase-design",
+    "./skills/engineering/domain-modeling",
+    "./skills/engineering/research",
+    "./skills/engineering/tdd",
+    "./skills/engineering/pr",
+    "./skills/productivity/grilling",
+    "./skills/productivity/writing-for-agents",
+    "./skills/productivity/writeup",
+    "./skills/tracking/issue-tracking"
+  ]
+}

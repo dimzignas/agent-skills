@@ -1,0 +1,14 @@
+{
+  "name": "agent-skills",
+  "description": "Private marketplace for the agent-skills plugin.",
+  "owner": {
+    "name": "dimzignas"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "source": "./",
+      "description": "Gated architecture planning, task breakdown and issue tracking, plus curated engineering skills from mattpocock/skills."
+    }
+  ]
+}
