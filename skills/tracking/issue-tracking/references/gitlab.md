@@ -1,0 +1,27 @@
+---
+name: gitlab-issue-conventions
+description: General conventions for creating or updating GitLab issues and merge requests in any project — check the instance tier first (Free vs Premium changes what relations exist), labels/milestone at creation, tracking issues and Blocked-by wired as real links where the tier allows (relates_to on Free, blocks/is_blocked_by on Premium), live-verification checkboxes for deferred manual tests, the Closes-# keyword's default-branch caveat, one-issue-per-MR by default, verifying Blocked-by before closing, and never closing by hand ahead of a merge. Use whenever creating a GitLab issue or MR with glab or the API, or editing one to add a parent/blocker relationship.
+---
+
+# GitLab Issue & Merge Request Conventions
+
+GitLab counterpart of `github-issue-conventions`. Commands use the `glab` CLI (`glab api` resolves `:id` to the current project). Tier facts checked against GitLab's documentation on 2026-10-04 ("Linked issues", "Tasks"); re-check if much later.
+
+- **Check the tier before planning relations.** Free and Premium differ in what GitLab can link: `glab api metadata` shows `version` and `enterprise` (`false` means Community Edition, which is Free features only). On Free: `relates_to` issue links and *tasks* (work items that are children of an issue) exist; **"blocks"/"is blocked by" links, epics and child issues under issues need Premium**. State the tier in any rollout plan instead of assuming Premium features.
+
+- **Every issue and merge request gets relevant labels and a milestone at creation**, not afterwards — pick from what exists (`glab label list`, `glab api "projects/:id/milestones"`) rather than inventing new ones ad hoc; if nothing fits, flag it rather than leaving the issue unlabeled. Create a missing label or milestone deliberately (`glab label create`, `glab api -X POST "projects/:id/milestones" -f title=… -f due_date=YYYY-MM-DD`). Note that scoped-label exclusivity (`type::a` replacing `type::b`) is a Premium feature; on Free, `::` labels are ordinary labels.
+
+- **Wire parent and Blocked-by relationships as real links where the tier allows, and keep the text too.** A `- [ ] #<n>` checklist line in a tracking issue and a `**Blocked by:** #<n>` line are plain markdown; GitLab renders the issue state next to each reference, but they create no queryable relation.
+  - **Premium:** link the dependency as a real blocking relation: `glab api -X POST "projects/:id/issues/<blocked-iid>/links" -f target_project_id=<project-id> -f target_issue_iid=<blocker-iid> -f link_type=is_blocked_by`. Use epics or child issues for the parent hierarchy.
+  - **Free:** blocking links are unavailable, so link with `link_type=relates_to` (same endpoint) and keep the `**Blocked by:** #<n>` text as the authoritative statement. For a parent, use a tracking issue with a `- [ ] #<n>` checklist plus `relates_to` links to each child. Use GitLab *tasks* (child work items) only for sub-steps that will not get their own merge request.
+  - Unlike GitHub, these endpoints take the issue **IID** (the `#<n>` number shown in the UI), not a database id.
+
+- **A task whose acceptance check includes a manual/live verification step that can't run yet** (real credentials, a live external service, hardware) **gets a literal, unchecked task-list checkbox on its issue** — e.g. `- [ ] Live test against the BPS design dataspace` — not just a note in a linked doc. Check it manually once the live step actually runs; nothing automates it.
+
+- **A merge request implementing a tracked issue includes `Closes #<n>` in its description.** **Caveat:** GitLab only auto-closes on merge into the project's **default branch** — check it (`glab api "projects/:id" | jq -r .default_branch`), don't assume. An MR merged into a non-default branch (e.g. `dev` when the default is `main`) does not close its issue; close the issue by hand right after that MR merges, with a comment naming the MR (`glab issue close <n>`, `glab issue note <n> -m "Done in !<mr>"`). Closing patterns in *commit messages* also fire when those commits later reach the default branch, so a later `dev` → `main` merge can close issues that are already closed — harmless, but don't rely on it as the closing mechanism.
+
+- **One merge request closes one task issue by default.** Bundling several task issues into one MR is a visible decision, not a convenience: each extra issue needs its own dependency chain satisfied, and a bundled MR is harder to review and revert. If bundling is right, say so in the MR description and list every issue it closes.
+
+- **Before writing `Closes #<n>` (or merging an MR that would close one, or closing an issue by hand), re-check that issue's Blocked-by against the current, real state of each named blocker** — open each blocker and confirm it is actually closed/merged, not just that a Blocked-by line exists. A blocker can be another task issue (check it's closed), an external deliverable (check it's shipped and reachable), or an interface another task owns (check it's landed, not just proposed).
+
+- **Never close an issue by hand ahead of its implementing MR actually merging** into the branch the project's workflow treats as "done" (e.g. `dev`). While the MR is open, under review or unmerged, its issue stays open, even if the work looks finished locally — closing early removes the only visible signal that review/merge hasn't happened.
