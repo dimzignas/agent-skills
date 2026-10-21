@@ -1,55 +1,44 @@
 ---
 name: writeup
-description: Use this skill whenever the user asks Claude to write, draft, or generate a markdown document, report, guide, article, or write-up meant to be saved or shared as a standalone .md file — not a short in-chat answer. Triggers include requests like "write a markdown doc about X", "create a report in markdown", "make me a guide/write-up on X", or any request for long-form written content with an explicit or implied ".md" deliverable. Covers structuring the document with a table of contents, a sourced Reference section, versioning/changelog, optional images, and (for long documents) offering to split into multiple files. Do not use this skill for short conversational answers, for Word documents (use the docx skill instead), or for content the user wants to stay inline in chat.
+description: Write a standalone Markdown document into a local or repo file. Use when the user names a .md file or path, or asks to save the document in the repo or project. For a shareable document with no file named, use docs. For Word files, use docx.
 ---
 
-# Markdown Document Writer
+# Writeup
 
-A skill for producing well-structured, standalone markdown documents — the kind meant to be saved, shared, or published rather than read once in chat.
+Produce a Markdown file that is easy to navigate, trustworthy and current. The file is the deliverable: write it to the path the user gave, else a kebab-case name derived from the title in the working directory. Reply with a short summary and the path, not the document.
 
-## Why this exists
+## Before writing
 
-A markdown doc that will actually get read and reused needs a few things a quick answer doesn't: a way to jump around (ToC), a way to trust the claims in it (sourced references), a way to tell if it's gone stale (versioning), and consistent internal links that actually work in the viewer the user opens it in. This skill exists to make those things automatic instead of ad hoc.
+Ask in one pass, only about what applies and the conversation has not already answered.
 
-## Before writing: gather what you need
+1. **Language.** Write everything (headings, body, ToC, references, changelog labels) in the language the user writes in, unless told otherwise.
+2. **Images.** On a visual topic (a UI guide, an architecture explainer), ask whether to include images, and whether to generate or find them or whether the user supplies them.
+3. **Sources.** When claims come from search, uploads or other retrievable material, record each source as you write. With nothing to cite, omit the References section.
+4. **Length.** When the document would be unwieldy as one scroll (a handbook, a spec), ask whether to split it, then follow [references/splitting.md](references/splitting.md). Skip the question for ordinary length.
+5. **Metadata.** Give the document an H1 title only. Add a metadata block (version, date, language, status) only when the user confirms.
+6. **Section prefix.** When the document cross-references numbered sections, ask whether the prefix is `§` or the word `Section`, and use that answer everywhere.
 
-Don't guess on the items below if the conversation hasn't already made them clear — ask, but keep it to one pass, and only ask about things that actually apply to this document.
+## Structure
 
-1. **Language** — write the entire document (headings, body, ToC, references, changelog labels) in the language the user is communicating in, unless they specify otherwise. Don't default to English if the conversation has been in another language.
-2. **Images** — if the topic would benefit from visuals (diagrams, screenshots, illustrations, photos), ask whether the user wants images included, and if so, whether Claude should generate/find them or whether the user will supply their own (paths or URLs). Don't silently add or silently omit images on a topic that's clearly visual (e.g. "guide to X UI", "explain this architecture").
-3. **Sources** — if the document makes factual claims that came from web search, uploaded files, or other retrievable material, plan to track them for the Reference section as you write, not after the fact. If the document is pure original writing (opinion, fiction, a template) with nothing to cite, skip the Reference section entirely — don't force it in.
-4. **Length / splitting** — judge contextually whether this is going to be a long document (roughly: would it be unwieldy as one continuous scroll — many major sections, dense reference material, something like a full handbook or spec). If so, ask the user whether they'd like it split into multiple linked files (e.g. by chapter/major section) or kept as one file. Don't ask this for ordinary-length docs — it's an unnecessary interruption.
-5. **Metadata block** — by default, a document gets only an H1 title. Do **not** add a metadata block (version, date, language, status, etc.) unless the user has confirmed they want one. If versioning/changelog is relevant (see below), ask.
-6. **Section prefix style** — if the document will have numbered/labeled sections (i.e. it has enough structure that referring to "Section 3" or "§3" would come up, such as in the Changelog, References, or body cross-references), ask the user via AskUserQuestion whether they want the silcrow symbol (`§`) or the plain word `Section` as the prefix text before section numbers. Use their answer consistently everywhere a section is referenced by number in that document. Don't ask this for documents with no numbered section cross-references.
-
-Use judgment on how to ask — a single combined question covering images/splitting/metadata/section-prefix is often better than several separate interruptions. If the conversation already answers one of these (e.g. user pasted images to include), don't re-ask.
-
-## Document structure
-
-Use this skeleton, including only the sections that apply:
+Include only the sections that apply. Adapt heading depth to the content.
 
 ```markdown
 # [Document Title]
 
-<!-- Only if user confirmed a metadata block: -->
+<!-- Only when the user confirmed a metadata block: -->
 > **Version:** 1.0.0 · **Last updated:** YYYY-MM-DD · **Language:** [language]
 
 ## Table of Contents
 - [Section One](#section-one)
-- [Section Two](#section-two)
   - [Subsection](#subsection)
 - [References](#references)
 - [Changelog](#changelog)
 
 ## Section One
-...content...
-
-## Section Two
-...content, with inline citations like [1] where a claim needs a source...
+Claim that needs a source [1](#ref-1).
 
 ## References
-1. [Source Title](#ref-source-title) — https://example.com — accessed YYYY-MM-DD
-2. ...
+1. <a id="ref-1"></a>Source Title, https://example.com, accessed YYYY-MM-DD
 
 ## Changelog
 | Version | Date | Change |
@@ -57,44 +46,28 @@ Use this skeleton, including only the sections that apply:
 | 1.0.0 | YYYY-MM-DD | Initial version |
 ```
 
-Adapt heading depth to the content — don't force sections that don't fit the topic.
-
 ### Table of Contents
 
-- Generate anchor links using **GitHub-style slugs**: lowercase the heading text, replace spaces with hyphens, strip punctuation (keep only letters, numbers, hyphens). E.g. `## Setup & Config` → `#setup--config` — actually verify each slug by mentally slugifying the exact heading text, since GitHub collapses repeated hyphens from stripped punctuation. This scheme renders correctly in GitHub, VS Code preview, and most standalone markdown viewers, which is why it's the default over footnote-style links.
-- The slug mechanics above are independent from the **section prefix style** (item 6 above). If the user chose `§`, headings and cross-references read like `## §3 Setup & Config`; if they chose `Section`, it's `## Section 3 Setup & Config`. Either way, slugify the full heading text as written (including the prefix) so the ToC link and the actual anchor stay in sync — e.g. `## §3 Setup & Config` → `#3-setup--config`.
-- Every ToC entry must point to a heading that actually exists in the document, with matching text. Nest ToC entries to mirror heading depth (H2 → top-level bullet, H3 → indented bullet).
-- Regenerate the ToC any time headings change — a stale ToC is worse than none.
+- Build each anchor as a GitHub slug: lowercase the heading, drop punctuation except hyphens, replace each space with a hyphen. `## Setup & Config` becomes `#setup--config`.
+- With a section prefix, slug the full heading as written: `## §3 Setup & Config` becomes `#3-setup--config`.
+- Point every entry at a heading that exists, nested to mirror heading depth (H2 top level, H3 indented).
+- Regenerate the ToC whenever headings change. A stale ToC is worse than none.
 
 ### References
 
-- Only include this section if the document actually cites external sources (web search results, uploaded documents, other retrievable material). Skip it for purely original content.
-- Each reference gets its own heading-anchor-compatible entry so it can be deep-linked (`#ref-source-title` or similar), and inline citations in the body (`[1]`, `[2]`, ...) point to the matching numbered entry.
-- Follow the same copyright discipline as any other Claude output when handling source material: cite claims, don't reproduce large verbatim passages, paraphrase.
-- Include what's actually available per source — title, URL, and access date at minimum; author/publish date if known.
+- Number entries, give each an `<a id="ref-N"></a>` anchor, and link each inline citation to it.
+- List what each source offers: title, URL and access date at minimum, author and publish date when known.
+- Paraphrase and cite. Quote only short passages.
 
-### Versioning & changelog
+### Versioning and changelog
 
-- Only include if the user confirmed they want a metadata block, or if this is an explicit revision of a document Claude already produced in this conversation.
-- Use semantic-ish versioning (1.0.0 for initial, bump minor for content additions, patch for corrections) unless the user has their own convention.
-- Changelog entries should be terse and specific ("Added deployment section", not "Updated document").
-- When revising an existing doc in-conversation, bump the version and add a changelog row rather than silently overwriting history.
+- Include them only when the user confirmed a metadata block, or when revising a document you wrote earlier in the conversation.
+- Version semver-style: 1.0.0 initial, minor for added content, patch for corrections, unless the user has their own convention.
+- Write terse, specific rows ("Added deployment section", not "Updated document").
+- On revision, bump the version and add a row. Keep the history.
 
 ### Images
 
-- If the user wants Claude-generated or web-sourced images, use the appropriate tool (image_search or an image-generation tool if available) and reference the resulting file/URL with standard markdown image syntax: `![Alt text](path-or-url)`.
-- If the user is supplying their own images, use a clear placeholder and tell them explicitly what to replace: `![Alt text](./images/placeholder.png) <!-- replace with your image -->`.
-- Always write meaningful alt text — it's not optional decoration, it's what screen readers and broken-image fallbacks show.
-- Respect the same visual-content-safety constraints as any other image generation/search (no copyrighted characters, real identifiable people, etc.) — see general image_search guidance.
-
-### Splitting long documents
-
-If the user opts to split:
-- Break at major section (H2) boundaries, not mid-section.
-- Give each part its own file with a clear naming convention: `01-introduction.md`, `02-setup.md`, etc.
-- Put a master ToC in an index file (`00-index.md` or `README.md`) linking to each part by filename, plus a short "Part X of N" nav line at the top and bottom of each part file (Previous / Next / Index).
-- Keep a single shared Reference section — either duplicated in each part that cites it, or centralized in the index with each part linking back to `00-index.md#references`. Ask the user which they'd prefer if it's not obvious from context; centralized is the better default for anything with many shared sources.
-
-## Output
-
-Create the file(s) with `create_file` under a sensible name derived from the title (kebab-case, `.md` extension), then use `present_files` to hand it to the user. Don't paste the full document into the chat response as well — the file is the deliverable; a short summary of what was produced is enough alongside it.
+- For generated or found images, reference the file or URL as `![Alt text](path-or-url)`.
+- For user-supplied images, use a placeholder and say what to replace: `![Alt text](./images/placeholder.png) <!-- replace with your image -->`.
+- Write meaningful alt text: it is what screen readers and broken-image fallbacks show.
