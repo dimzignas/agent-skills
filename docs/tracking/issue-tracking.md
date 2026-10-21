@@ -1,0 +1,26 @@
+# issue-tracking
+
+## What it does
+
+Applies one set of conventions whenever an agent creates or edits an issue or a PR/MR on GitHub or GitLab. It confirms the host first (and the tier on GitLab), then enforces seven rules: labels and milestone at creation, real parent and blocking links instead of plain text, an unchecked checkbox for any deferred live check, `Closes #<n>` with its default-branch caveat, one issue per change request, a live check of blockers before closing, and no closing before the merge. Host-specific commands live in `references/github.md` and `references/gitlab.md`. It also holds the rollout plan for turning a task breakdown into real issues.
+
+## When to reach for it
+
+- You ask for an issue or PR/MR to be created or edited.
+- You want a parent, sub-issue or blocking relationship added.
+- You want a task breakdown turned into tracker issues. The skill drafts a rollout plan and waits for your confirmation before creating anything.
+
+## Common questions
+
+**Does it work on Gitea, Forgejo, Bitbucket or Jira?** No. It says so instead of forcing them into the GitHub or GitLab branch.
+
+**Why does it keep checklist lines when it creates real links?** The text is the human-readable summary. The real link is what makes status live and queryable. On GitLab Free there is no blocking link, so the text stays authoritative and the plan says so.
+
+**Why does the issue stay open after my PR merges?** `Closes #<n>` only fires on merge into the default branch. For any other branch, the agent closes the issue by hand after the merge and comments which change request did it.
+
+## It's working if
+
+- Every new issue has labels and a milestone from the start.
+- Sub-issue counts or linked-issue rows show up on the host, not only checklist lines.
+- A change request closing an issue says `Closes #<n>`, and no issue closes before its merge.
+- A rollout plan appears and waits for your confirmation before any issue is created.
