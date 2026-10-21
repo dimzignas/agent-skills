@@ -1,20 +1,31 @@
----
-name: github-issue-conventions
-description: General conventions for creating or updating GitHub issues and PRs in any repo — labels/milestone at creation, real sub-issue and issue-dependency links (not just checklist/text), live-verification checkboxes for deferred manual tests, the Closes-# keyword's default-branch caveat, one-issue-per-PR by default, verifying Blocked-by before closing, and never closing by hand ahead of a merge. Use whenever creating a GitHub issue, PR, or editing one to add a parent/blocker relationship.
----
+# GitHub
 
-# GitHub Issue & PR Conventions
+Commands use `gh`. Verified 2026-09; re-check `--help` before running, the CLI moves fast. `:owner/:repo` resolves from the current repo in `gh api`. Issues are referenced by `#<number>`.
 
-- **Every GitHub issue and PR gets relevant labels and a milestone at creation**, not added later as an afterthought — pick from what already exists (`gh label list`, `gh api repos/:owner/:repo/milestones`) rather than inventing new ones ad hoc; if nothing existing fits, flag it rather than silently leaving an issue/PR unlabeled.
+## Labels and milestones
 
-- **When an issue has a parent tracking issue and/or a `Blocked by` relationship, wire both as real GitHub relations, not just text.** A `- [ ] #<n>` checklist line and a `**Blocked by:** #<n>` line are plain markdown — they never update and create no queryable relationship (`has_parent`/`has_children`/`issue_dependencies_summary` all stay empty). Also link the issue as a real sub-issue of its parent (`gh api --method POST repos/:owner/:repo/issues/<parent>/sub_issues -f sub_issue_id=<child-database-id>`, or the `sub_issue_write` MCP tool) and each blocking relationship as a real issue dependency (`gh api --method POST repos/:owner/:repo/issues/<blocked>/dependencies/blocked_by -F issue_id=<blocker-database-id>` — note `-F`, not `-f`, the field is typed). Both take the issue's database id (`gh api repos/:owner/:repo/issues/<n> --jq '.id'`), not its number. Keep the checklist/text lines too — they're the human-readable summary; the real relations are what make blocked-status and hierarchy live and queryable instead of something a member has to go re-read a doc to check.
+- List: `gh label list`, `gh api repos/:owner/:repo/milestones`.
+- Create a label: `gh label create "<name>" --color <hex> --description "<text>"`.
+- Create a milestone: `gh api repos/:owner/:repo/milestones -f title="<title>"` (there is no `gh milestone` command).
 
-- **A task whose acceptance check includes a manual/live verification step that can't run yet (e.g. needs real credentials, a live external service, hardware) gets a literal, unchecked GitHub task-list checkbox on its issue** — e.g. `- [ ] Live-bucket test run against real credentials` — not just a "What's left" note in a linked doc. Prose in a doc is easy to miss when scanning the issue itself; an unchecked box on the issue is the visible signal that the task isn't fully verified yet, even though its code landed and its mocked/unit tests pass. Check the box manually once the live step actually runs — it isn't wired to any automation.
+## Create or edit an issue
 
-- **A PR implementing a tracked issue includes `Closes #<issue-number>` in its description.** Merging it auto-closes the issue, which GitHub automatically ticks in every tracking issue whose checklist references it (a literal `- [ ] #<n>` line, not descriptive text) — no manual checklist editing needed. **Caveat:** this only auto-fires on merge into the repo's actual default branch — check it (`gh repo view --json defaultBranchRef`), don't assume it's `main`. A PR merged into a non-default branch (e.g. a `dev`/staging branch ahead of a `main` used only for production promotion) will not auto-close its issue even with a correct `Closes #<n>` line. Close the issue manually (or via the live-verification checkbox above) if it lands on the non-default branch first.
+- Create: `gh issue create --title "<t>" --body-file <f> --label <l> --milestone "<m>"`.
+- Edit: `gh issue edit <n> ...`.
 
-- **One PR closes one task issue by default.** Bundling several task issues into a single PR is a real, visible decision, not a convenience — each additional issue the PR would close needs its own dependency chain actually satisfied (see the next bullet), and a bundled PR is harder to review, harder to revert one piece of, and harder to tell apart from scope creep. If bundling is genuinely the right call (e.g. several tightly-coupled tasks landed together), say so explicitly in the PR description and list every issue it closes — don't let it be discovered only by reading the `Closes` lines.
+## Real links
 
-- **Before writing `Closes #<n>` for a task issue (or merging a PR that would close one), re-check that issue's own `Blocked by` field against the *current, real* state of each named blocker** — open each blocker and confirm it's actually closed/merged, not just that a `Blocked by` line exists in the task's own doc or issue body. This is a lookup against live state, not a judgment call from memory: a task's `Blocked by` field can name another task issue (check it's closed), an external repo's deliverable (check it's actually shipped and reachable, not just started), or a schema/interface another task owns (check it's landed, not just proposed). Skipping this lookup is how a PR ends up closing an issue whose real prerequisites — another task, an external dependency, a piece of shared schema — were never actually done.
+Both calls take the issue's **database id**, not its number: `gh api repos/:owner/:repo/issues/<n> --jq '.id'`.
 
-- **Never close an issue by hand ahead of its implementing PR actually merging.** An issue closes via the `Closes #<n>` keyword firing on merge to the real default branch (see the caveat above) — not by manually marking it closed once code exists on a branch or a PR has been opened. If the PR is still open, under review, or not yet merged, its issue(s) stay open too, even if the work looks finished locally — closing early removes the only visible signal that review/merge hasn't actually happened yet.
+- **Sub-issue** (parent and child): `gh api --method POST repos/:owner/:repo/issues/<parent>/sub_issues -f sub_issue_id=<child-database-id>`, or the `sub_issue_write` MCP tool. Without it, `has_parent`, `has_children` and the sub-issue count stay empty.
+- **Blocking** (issue dependency, separate from sub-issues): `gh api --method POST repos/:owner/:repo/issues/<blocked>/dependencies/blocked_by -F issue_id=<blocker-database-id>`. Use `-F`, not `-f`: the field is typed. Verify against the current REST docs before running. The issue shows as blocked until the blocker closes.
+
+## Closing
+
+- Keywords: `Closes`, `Fixes` or `Resolves #<n>` in the PR body or a commit.
+- Default branch: `gh repo view --json defaultBranchRef`. A PR merged into a non-default branch (for example `dev`, ahead of a `main` used only for production promotion) does not auto-close its issue, even with a correct keyword.
+- A literal `- [ ] #<n>` line in a tracking issue auto-ticks when that issue closes. Descriptive text does not.
+
+## Templates
+
+Check first: `find .github -type f`. Issue templates live in `.github/ISSUE_TEMPLATE/` as `*.md` or `*.yml` (structured forms). The PR template is `.github/pull_request_template.md`. Its closing reminder is `Closes #<n>`.

@@ -1,0 +1,56 @@
+# Rollout plan
+
+Turns a confirmed task breakdown into real tracker issues. Draft the plan, get it confirmed, then run it: each block is a real, visible, hard-to-reverse action on the repo.
+
+Applies only when tasks will be represented as real issues. Not every project wants task-level issues. Skip the plan otherwise.
+
+The task breakdown stays the source of truth. Re-derive from it when it changes, so the plan and the tracker do not drift apart.
+
+## Before drafting
+
+- Confirm the host and, on GitLab, the tier, as in [SKILL.md](../SKILL.md#host-first). Record how it was confirmed.
+- Read the host file for every command: [github.md](github.md), [gitlab.md](gitlab.md).
+- Check whether issue and change-request templates already exist (step 9).
+
+## Steps
+
+1. **Labels and milestones first**, so issues carry them from creation. Labels: `phase:<N>` (one per phase, persists), `track:<M>-<slug>` (short, restarts per phase, description "Build Phase N Track M"), `priority:must` and `priority:nice`. Every task issue gets all three. Milestones, for example one per phase, are optional.
+2. **Create every task issue**, in any order. The body is the task's six-field structure (implements, blocked by, acceptance check, interface contract, priority, docs). Record each real number: `#<number>` on GitHub, the `#<iid>` on GitLab (plus the global `id` when epics are in play).
+3. **Create one tracking issue per track.** The body is a checklist of literal `- [ ] #<real-number>` lines, real references and not descriptive text.
+4. **Link each task issue to its track as a real relation**, not only the checklist line. Use the host's parent link: [GitHub sub-issue](github.md#real-links), or on GitLab an epic (Premium and Ultimate) or `relates_to` links ([GitLab links](gitlab.md#real-links)). State plainly in the plan where no rollup exists.
+5. **Wire each `Blocked by` as a real blocking link**, per the host file. Where the tier has none (GitLab Free), use `relates_to` plus the text, and say that blocking status must be checked by hand.
+6. **Rewrite each issue's `Blocked by` text** to real issue numbers once they exist (`gh issue edit` or `glab issue update --description-file`).
+7. **Write each real issue number back** into the task breakdown's `Issue` field.
+8. **Keep the checklist and text too.** They are the human-readable summary. The real relations make status live and queryable.
+9. **Scaffold templates** if the repo has none. Check first, never assume. They make an issue or change request filed by hand through the host UI match the shape an agent would create. Issue template: the six task fields as body sections (priority included, so must or nice reaches the tracker), defaulting to the labels from step 1. Change-request template: a Summary section, a test-plan checklist, and a closing-keyword reminder. Template paths and the default-label mechanism are in the host files. Skip this step for a project that does not use its host's tracker for tasks.
+
+## Plan document template
+
+```markdown
+# [Project] Issue Tracker Rollout Plan ([GitHub | GitLab], tier: [Free | Premium | Ultimate])
+
+> **Version:** X.Y.Z · **Last updated:** [date] · **Status:** [Not yet run | Executed for tracks N-M, see status block]
+
+## What This Is
+Ready-to-run [`gh` | `glab`] commands that turn the task breakdown's tasks into real issues, one per task, plus one tracking issue per track (on GitLab Premium or Ultimate, optionally an epic). The task breakdown stays the source of truth.
+
+## How to Use This Document
+0. **Host confirmed as:** [GitHub | GitLab (tier)], via [git remote | user confirmation]. Every command below is for that host only.
+1-9. The steps above, host-specific.
+
+## Setup: Milestones & Labels
+[commands]
+
+## Setup: Issue & PR/MR Templates
+[the two file contents, once confirmed]
+
+## Per-Track Tracking Issues
+[commands, plus a "Done, [date]" status block recording real numbers once run]
+
+## Track N: [Name]
+[one create command per task, body = the six-field structure, labels = phase, track and priority, then that task's blocking-link command]
+
+## Changelog
+| Version | Date | Change |
+|---|---|---|
+```
