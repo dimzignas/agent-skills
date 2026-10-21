@@ -24,6 +24,9 @@ The actual build/test/lint/run commands, verified against the real project, not 
 ## Architecture
 Pointers to the relevant architecture doc(s), not inlined detail. If there's a current vs. historical/superseded design, point to both and say which is live.
 
+## Agent skills
+Where the project's shared domain files live, so the skills that read them agree: the glossary (`GLOSSARY.md` at the repo root by default) and the ADRs (`docs/adr/`). Record a location here only when it differs from that default.
+
 ## What's Not Yet Defined
 If a genuine gap exists (e.g., business process vs. architecture, an unresolved Open Item that blocks part of the design), name it here explicitly. Silence on a real gap is worse than naming it. An agent working from this file should not have to infer that something is undecided from its absence.
 ```

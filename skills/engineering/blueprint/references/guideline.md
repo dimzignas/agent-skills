@@ -1,6 +1,6 @@
 # Guideline: Architecture & Task-Planning Sessions
 
-> **Version:** 3.0.0 · **Last updated:** 2026-10-21 · **Status:** Approved, supersedes v2.6.0
+> **Version:** 3.1.0 · **Last updated:** 2026-10-21 · **Status:** Approved, supersedes v3.0.0
 
 Every stage below has an entry condition, an exit gate, and a named link back to the kind of failure it exists to prevent, drawn from real planning sessions and described generically. Skipping a step means overriding a gate, not forgetting a principle. Applies to any project that needs an architecture doc, a task breakdown and an agent-guidance file, on any stack.
 
@@ -37,11 +37,11 @@ These apply throughout every stage.
 
 1. **Ground every recommendation in the real, current state.** Read the actual repo, codebase and config before proposing anything. Verify a checkable claim instead of asserting it from memory or training data.
 2. **Batch separable topics by default.** Strict sequencing is a mode the person opts into. See [Topic Handling](#topic-handling-mechanism-4).
-3. **Draft before writing.** For any nontrivial plan, propose it in chat first, flag your own judgment calls as challengeable, and wait for explicit confirmation before touching files, unless the person has explicitly pre-approved moving straight to execution.
+3. **Draft before writing.** For any nontrivial plan, propose it in chat first, flag your own judgment calls as challengeable, and wait for explicit confirmation before touching files, unless the person has explicitly pre-approved moving straight to execution. One exception: [Living Glossary](#living-glossary).
 4. **Handle reversals without defending.** Acknowledge what changes and why, revise the section, and keep the reasoning trail instead of overwriting history.
 5. **Say what you do not know.** Business process, product intent and domain judgment belong to the person. Research or ask instead of inventing plausible defaults.
 6. **Match the project's existing conventions first.** Check for an existing commit convention, task runner, docs structure or agent-guidance file before proposing a new one.
-7. **Never architect around an open item.** See [Mechanism 6](#mechanism-6-dont-architect-around-an-open-item). An unresolved question anywhere in the confirmed record blocks concrete design work that depends on it, even hedged, even "just as a starting point."
+7. **Never architect around an open item.** See [Mechanism 6](#mechanism-6-dont-architect-around-an-open-item). An unresolved question (an Open Item or a Not Yet Specified item) anywhere in the confirmed record blocks concrete design work that depends on it, even hedged, even "just as a starting point."
 8. **Do not let a confirmation loop run forever.** See [Checkpoint Signal](#checkpoint-signal). An endlessly revising, ungrounded discussion is a quality risk: the longer it runs without landing, the likelier a plausible but unverified answer fills the gap.
 
 ## The Session Arc: Gated Stages
@@ -52,7 +52,7 @@ Stage 6 is a standing, cross-cutting pattern that can trigger from any other sta
 
 **Entry:** the start of any planning session, before technical discussion begins.
 
-**Exit gate:** real files read (existing project), or a confirmed 5W+1H draft (greenfield). Paths, sizing and the inline inconsistency rule: [stage-1-elicitation.md](stage-1-elicitation.md). All paths converge into Stage 2.
+**Exit gate:** real files read (existing project), or a confirmed 5W+1H draft (greenfield). Paths, sizing and the inline inconsistency rule: [stage-1-elicitation.md](stage-1-elicitation.md). Also check for an existing `GLOSSARY.md`, `docs/adr/` and docs layout, and record any location override ([Living Glossary](#living-glossary)). All paths converge into Stage 2.
 
 ### Stage 2: Scope Restatement & Confirmation
 
@@ -90,13 +90,15 @@ Stage 6 is a standing, cross-cutting pattern that can trigger from any other sta
 
 **Exit gate:** research returns as a structured artifact (findings, recommendations, caveats) and is checked against the Initial Scope Statement before any of it is treated as settled. Research that answers a question nobody in this project has is off-target, not thorough. Findings that bear on an unresolved Open Item narrow the option space but do not close it: that still needs the person's confirmation.
 
+**How:** call the `research` skill by default (a background agent that reads primary sources and writes one cited file in the repo). For a broad comparison of options or a market, use Anthropic's `deep-research` instead when the Agent tool is available. Without it, use `research`.
+
 *Prevents: loose research briefs. This stage locks in behavior that already worked well: a detailed, specific brief. The gate makes the specificity required, not incidental.*
 
 ### Stage 5: Iterative Discussion
 
 **Entry:** open questions remain that need resolution with the person.
 
-**Exit gate:** every topic raised gets a substantive answer. See [Topic Handling](#topic-handling-mechanism-4) for single and multi-topic messages. In either mode nothing gets silently dropped, and when sequencing is active the visible queue reaches empty.
+**Exit gate:** every topic the person raises gets a substantive answer ([Topic Handling](#topic-handling-mechanism-4)), and the frontier of questions you must ask is empty with the person's confirmation of shared understanding ([Frontier Rounds](#frontier-rounds)). In either answering mode nothing is silently dropped, and when sequencing is active the visible queue reaches empty.
 
 *Prevents: the person explicitly asking for sequential handling and the very next reply batching several answers anyway. The queue makes that violation visible the moment it happens, not several turns later.*
 
@@ -113,11 +115,11 @@ Stage 6 is a standing, cross-cutting pattern that can trigger from any other sta
 **Entry:** enough decisions have accumulated that a real document is needed, not only chat answers.
 
 **Exit gate:** the draft cannot be presented until it:
-- passed the [Pre-Send Verification Pass](#pre-send-verification-pass-mechanism-2--3), both lenses;
+- passed the [Pre-Send Verification Pass](#pre-send-verification-pass-mechanism-2--3), both lenses, covering any `docs/adr/` and `GLOSSARY.md` content drafted alongside;
 - opens with the Initial Scope Statement, verbatim or lightly cleaned;
 - gives every Details section a non-empty **Origin** field (see [Mechanism 1](#mechanism-1-lightweight-requirements-traceability)).
 
-**After presenting:** an explicit, affirmative confirmation of the draft, by the Stage 2 rule. That confirmation is Stage 8's entry condition.
+**After presenting:** an explicit, affirmative confirmation of the draft, by the Stage 2 rule. That confirmation is Stage 8's entry condition, and it also confirms any ADR files drafted with the document (see [ADR Significance Test](#adr-significance-test)).
 
 Template: [../templates/architecture-doc.md](../templates/architecture-doc.md).
 
@@ -153,7 +155,7 @@ When tasks will become real tracker issues, follow the `issue-tracking` skill's 
 
 **Entry:** a late-surfacing fact changes the shape of the project: genuinely premise-invalidating, not a simple factual correction (those are handled inline, see [Handling Corrections and Scope Changes](#handling-corrections-and-scope-changes)).
 
-**Exit gate:** patching the newest section does not satisfy it. Run an explicit audit: every prior decision checked against the corrected scope and marked keep, revise or discard with a reason, before any file is touched. Re-verify every security-adjacent decision the audit touches per [Mechanism 5](#mechanism-5-ai-caution-note-security-adjacent-decisions). If [Mechanism 6](#mechanism-6-dont-architect-around-an-open-item) was applied earlier, the audit may correctly conclude "nothing breaks", because nothing was built on the shaky premise. That is a good outcome of a real audit, not a sign the audit was unneeded.
+**Exit gate:** patching the newest section does not satisfy it. Run an explicit audit: every prior decision checked against the corrected scope and marked keep, revise or discard with a reason, before any file is touched. Supersede a decision recorded as an ADR with a new ADR, and set or add the old one's Status frontmatter to `superseded by ADR-NNNN` and change nothing else; never rewrite it. Re-verify every security-adjacent decision the audit touches per [Mechanism 5](#mechanism-5-ai-caution-note-security-adjacent-decisions). If [Mechanism 6](#mechanism-6-dont-architect-around-an-open-item) was applied earlier, the audit may correctly conclude "nothing breaks", because nothing was built on the shaky premise. That is a good outcome of a real audit, not a sign the audit was unneeded.
 
 *Prevents: an architecture drifting toward the wrong shape for many turns before a late fact (an unrealized second stakeholder, an assumption that never held) is caught. The fix must audit every prior decision, not only the section under discussion when the fact came out.*
 
@@ -161,7 +163,7 @@ When tasks will become real tracker issues, follow the `issue-tracking` skill's 
 
 **Entry:** a restructure or multi-file edit is about to be presented as complete.
 
-**Exit gate:** a grep or search pass across every touched file for stray references to superseded names, labels or assumptions actually runs, and its result is reported explicitly: "checked, found nothing" or "found and fixed X". Never assume clean.
+**Exit gate:** a grep or search pass across every touched file, including `docs/adr/` and `GLOSSARY.md`, for stray references to superseded names, labels or assumptions actually runs, and its result is reported explicitly: "checked, found nothing" or "found and fixed X". Never assume clean.
 
 *Prevents: a multi-file restructure presented as complete while stray references to superseded names remain in untouched corners of the changed files. The sweep should be default practice, not something remembered only when the stakes feel high.*
 
@@ -188,7 +190,7 @@ Templates: [../templates/agent-guidance-file.md](../templates/agent-guidance-fil
 - (b) Every unfinished task passed the [Carry-over Gate](#carry-over-gate) and sits in the Carry-over Log.
 - (c) The Phase Retrospective (`docs/retrospectives/phase-<N>.md`) is compiled from `docs/learnings.md` and the Completion Records. Every "What's left" item and unchecked live-verification checkbox lands in its Outstanding section or is carried as an Open Item into the next phase. It records the pre-deletion commit SHA (`git show <sha>:docs/tasks/...` recovers any per-task doc).
 - (d) The person explicitly confirms the retrospective. Nothing is reset or deleted before this.
-- (e) Only then: reset `docs/learnings.md` and delete the phase's per-task docs (`docs/tasks/track-*/`).
+- (e) Only then: reset `docs/learnings.md` and delete the phase's per-task docs (`docs/tasks/track-*/`). Never delete ADRs or `GLOSSARY.md`: they outlive the phase.
 - (f) Sweep live docs for `docs/tasks/track-` references, in the style of [Stage 11](#stage-11-final-consistency-sweep), and report the result. The historical task breakdown gets a one-line note pointing at the SHA. Tracker issue bodies may keep the dead path, since the retrospective records the SHA.
 - (g) Promote durable rules to the agent-guidance file and update its current-phase section.
 
@@ -254,11 +256,13 @@ A different trigger from Mechanism 5: it fires on **any** confirmed document con
 - **Delegate to Stage 4** when a factual or technical unknown a search could resolve.
 - **Hand it back to the person** when only they or their stakeholders can answer. Never fill the gap with a plausible default dressed as "for discussion."
 
+**Not Yet Specified items** (the architecture doc's section for in-scope questions that cannot yet be stated precisely) block dependent design exactly as an Open Item does.
+
 This is a sharper version of "mark unconfirmed values explicitly". That rule governs how you *label* something unverified. This one governs what you may *build around* it. The two stay separate: merged, this rule would be remembered only in security contexts, while the failure it guards against applies equally to a mundane open item.
 
 ### Checkpoint Signal
 
-Any gate that requires explicit confirmation (Stage 2's restatement, Stage 3's mechanism lock, Stage 5's discussion loop, Stage 7's document draft, Stage 8's task-breakdown draft, Stage 13's retrospective) counts redraft cycles **without reaching confirmation**. After **3** unresolved cycles on the same gate, surface a soft signal:
+Any gate that requires explicit confirmation (Stage 2's restatement, Stage 3's mechanism lock, Stage 5's discussion loop, Stage 7's document draft, Stage 8's task-breakdown draft, Stage 13's retrospective) counts redraft cycles **without reaching confirmation**. After **3** unresolved cycles on the same gate, surface a soft signal. Each [frontier round](#frontier-rounds) that ends without the person's confirmation counts as one cycle.
 
 > "We've revised this a few times. Want to lock in what we have now and carry anything still unsettled forward as an explicit Open Item, or keep refining?"
 
@@ -276,6 +280,28 @@ During the phase, learnings go into `docs/learnings.md` (and optionally a task's
 
 Any structured-choice question, especially during Stage 1 or Stage 5 elicitation, leaves a way to answer outside the offered options ("other, let me explain") or otherwise leaves room for free text. Forcing a messy real situation into 2 to 4 clean buckets risks the premature narrowing that once made a mechanism decision need reopening: the person needed room to say "it's actually more complicated than that." The person does not need a labeled button to use this, since a structured-choice reply never prevents free text. The rule is about the agent: never *design* a question that forecloses it.
 
+### Frontier Rounds
+
+[Topic Handling](#topic-handling-mechanism-4) governs *answering* the person's topics. This governs *asking* questions in Stage 5. Delegate it to the `grilling` skill. Blueprint does not run a second round of its own.
+
+- The **frontier** is every question whose prerequisites are already settled. Ask the whole frontier in one numbered round, each question with a recommended answer worded so "yes" accepts it, then wait for the answers before the next round. Look facts up (the `grilling` skill dispatches sub-agents for that) instead of asking.
+- **Guard:** when the answer is business process, product intent or anything listed as an Open Item, the recommendation reads "undocumented, your call", never a proposed default ([Principle 5](#core-principles), [Mechanism 6](#mechanism-6-dont-architect-around-an-open-item)). One "yes" must not settle intent nobody decided. State this guard to `grilling` as a constraint when invoking it, and check each round before it is sent.
+- Stage 2's restatement stays a single confirmation, outside frontier rounds.
+- Done when the frontier is empty and the person confirms shared understanding.
+
+### Living Glossary
+
+- **File:** `GLOSSARY.md` at the repo root by default. Stage 1 records any override, and Stage 12 writes it into the agent-guidance file's "Agent skills" section.
+- **Written through the `domain-modeling` skill** (format: [GLOSSARY-FORMAT.md](../../domain-modeling/GLOSSARY-FORMAT.md)): created when the first term resolves, updated the moment any stage resolves a term, project-specific terms only. Blueprint does not write the glossary itself.
+- **Confirmation:** a term the person confirmed in chat counts as confirmation for its glossary line. This is the one exception to draft-before-writing ([Principle 3](#core-principles)). Nothing else in the file is written unconfirmed.
+- Architecture doc section 11 points to the file.
+
+### ADR Significance Test
+
+- Offer an ADR only when all three hold: hard to reverse, surprising without context, and the result of a real trade-off. A smaller decision goes to `decisions.md`.
+- ADRs are separate files, `docs/adr/NNNN-slug.md`, written through `domain-modeling` (format: [ADR-FORMAT.md](../../domain-modeling/ADR-FORMAT.md)). Draft the text in chat when the decision locks. The file is written when the person confirms the draft that contains it, normally at Stage 7.
+- ADRs are immutable: the only permitted edit is setting or adding the Status frontmatter as `superseded by ADR-NNNN`, never the body. Stage 10 supersedes with a new ADR. Architecture doc section 8 indexes them.
+
 ## Handling Corrections and Scope Changes
 
 Three patterns, each with its own response, not one generic "apologize and redo":
@@ -290,6 +316,7 @@ In all three: update the relevant document's Changelog with what changed and why
 
 | Version | Date | Change |
 |---|---|---|
+| 3.1.0 | 2026-10-21 | Added mechanisms borrowed from mattpocock/skills (see `sources.md`), with no gate removed. Frontier Rounds are the asking rule for Stage 5, so Stage 5's exit gate now also requires an empty frontier with the person's confirmation. Why: batching answers said nothing about how to ask, and a recommended answer on business process could settle intent nobody decided, so the rounds carry a guard that routes those to "your call". Living Glossary and ADR Significance Test delegate to `domain-modeling`: a root `GLOSSARY.md`, and ADRs as immutable separate files that replace the inline Nygard entries in section 8. The glossary has one exception to draft-before-writing, since a term confirmed in chat confirms its line. New architecture doc section, Not Yet Specified, blocks dependent design like an Open Item (Mechanism 6 and Principle 7 now say so). Added seam tests to Building Block View and the interface contract, a questionnaire structure for the business-process skeleton, and calls to `research` and `deep-research` in Stage 4. |
 | 3.0.0 | 2026-10-21 | Restructured by progressive disclosure, with no change to any gate. SKILL.md was a second copy of this guideline and carried the same rules in four places. It is now the always-loaded gate table, and everything else loads on the stage that needs it: Stage 1 detail moved to `stage-1-elicitation.md`, the document table and conventions to `document-set.md`, the agent-guidance requirements to `agent-guidance-requirements.md`, the external standards to `sources.md`, and each document template to its own file under `templates/`. Collaboration Rules was removed because every line duplicated a core principle. The checklist moved to SKILL.md as a compact closing check, one line per gate. Core Principle numbering now matches SKILL.md (open item is 7, confirmation loop is 8). Stage 9's rollout plan and its Issue Tracker Rollout Plan template moved to the `issue-tracking` skill. All prose rewritten without em-dashes. |
 | 2.6.0 | 2026-09-29 | Fixed seams an independent review found in the batched v2.3 to v2.5 edits. The task structure is counted as six fields (Priority had been added without updating the "five-field" references). Stage 13's per-task deletion conflicted with "never let unresolved things disappear", so the retrospective now captures outstanding items and the pre-deletion commit SHA, and live references are swept afterwards. Stage 13 compiled and reset learnings before confirmation, which violated draft-before-write: it now confirms first, then resets and deletes. The phase-to-phase handoff was undefined: it is now one breakdown file per phase, seeded from the carry-overs and the retrospective. Rollout labels were not phase-scoped: they are now `phase:`, `track:`, `priority:`. Also: promotion targets the agent-guidance file instead of AGENTS.md by name, the checklists are back in sync, and the Checkpoint Signal covers Stage 13. |
 | 2.5.0 | 2026-09-29 | Added Stage 13 (Phase Closeout) and made it part of Stage 8's entry for phase > 1. Added the Carry-over Gate and Learnings Promotion mechanisms, and the Phase Retrospective and Learnings log document types. The task breakdown gains Phase Goal & Exit Criteria, a Priority field, a Carry-over Log and track-scoped Docs paths. Why: in a real multi-phase build, Phase 2 goals drifted into Phase 3 because scope was not rigid and nothing gated the next phase, and per-task docs mixed three lifespans (permanent verification, cross-task learnings, temporary decisions and gaps). Discipline borrowed from Scrum, Shape Up and PMBOK lessons-learned, without their ceremonies. |

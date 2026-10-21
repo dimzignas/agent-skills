@@ -33,6 +33,10 @@ Ask which path applies, as a structured choice that always leaves room for free 
 
 When an answer contradicts or surprises what is already established, not only when it is incomplete, say so in the moment. Do not fold it into the draft and wait for Stage 2 to catch it. Stage 1 catches raw inconsistency during gathering. Stage 2 confirms that the resolved synthesis is correct. Resolving an odd answer early is cheaper than restating a muddled picture later.
 
+## Domain files
+
+Check for an existing `GLOSSARY.md`, `docs/adr/` and docs layout. Record any location that differs from the defaults (root `GLOSSARY.md`, `docs/adr/`). Stage 12 writes the override into the agent-guidance file.
+
 ## Exit
 
 All three paths converge into [Stage 2](guideline.md#stage-2-scope-restatement--confirmation). No path, including Path A, skips the restatement gate.

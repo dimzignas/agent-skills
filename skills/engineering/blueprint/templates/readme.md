@@ -1,6 +1,6 @@
 # README
 
-Human-facing setup/contribution doc, sibling to the Agent-Guidance File at the repo root, but a different audience and, critically, a different handoff rule: this file is written for whoever is setting the project up (a new contributor, sometimes a client), and unlike `CLAUDE.md`/`AGENTS.md` it is **not** assumed excluded from client handoff unless the project's own conventions say otherwise. No internal decision narrative or candid process notes belong here: that is what the architecture doc's ADR section and Changelog (plus the optional `decisions.md` log, if the project keeps one) are for.
+Human-facing setup/contribution doc, sibling to the Agent-Guidance File at the repo root, but a different audience and, critically, a different handoff rule: this file is written for whoever is setting the project up (a new contributor, sometimes a client), and unlike `CLAUDE.md`/`AGENTS.md` it is **not** assumed excluded from client handoff unless the project's own conventions say otherwise. No internal decision narrative or candid process notes belong here: that is what the ADRs in `docs/adr/` and the architecture doc's Changelog (plus the optional `decisions.md` log, if the project keeps one) are for.
 
 ```markdown
 # [Project Name]

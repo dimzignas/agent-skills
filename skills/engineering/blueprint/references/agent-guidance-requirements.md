@@ -29,4 +29,5 @@ For the file to keep an agent aligned across a multi-phase or multi-person proje
 - **An explicit note on what is not yet defined.** Per Stage 12's gate, silence on a genuine gap is not acceptable.
 - **A References section** for anything taken from an external source (official docs, a borrowed convention). Provenance must not disappear once it sits inside an agent-guidance file.
 - **A pointer to any process convention that must carry into the next phase's doc** (task granularity, Provenance-table format, labeling scheme). A convention living only in one phase's doc does not carry over on its own. Seen missing in practice.
+- **An "Agent skills" pointer** to the shared domain files: `GLOSSARY.md` (root by default) and `docs/adr/`. Record a location only when it differs from the default, so every skill that reads these files agrees.
 - **Phase conventions, as pointers:** the learnings log (`docs/learnings.md`) and its promotion rule, the retrospectives path (`docs/retrospectives/`), task-doc paths (`docs/tasks-<project>-phase-<N>.md`, `docs/tasks/track-<N>-<slug>/`), the Priority field, and the Carry-over Gate. Stage 13 updates the current-phase section.

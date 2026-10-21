@@ -34,7 +34,7 @@ Tasks that block everything else. Keep this phase as small as responsibly possib
 - **Implements:** [section(s) of the architecture doc this builds]
 - **Blocked by:** [task IDs or explicit conditions; state "none" explicitly if unblocked]
 - **Acceptance check:** [a mechanically verifiable check, such as a command to run or a specific observable behavior, not "looks right"]
-- **Interface contract:** [only if this task exposes something another track consumes: the exact shape, published before dependents need it]
+- **Interface contract:** [only if this task exposes something another track consumes: the exact shape, published before dependents need it. In a code project, place it at the highest existing seam; see the `codebase-design` skill]
 - **Priority:** `must` (phase goal depends on it) or `nice`
 - **Docs:** `docs/tasks/track-<N>-<slug>/<task-id>/`: track numbers restart each phase; Stage 13 deletes the track folders, so reuse doesn't collide.
 - **Issue:** [real tracker issue number (GitHub `#n` / GitLab `#iid`), added once one exists; omit entirely before that point rather than leaving a placeholder that looks like a real reference]

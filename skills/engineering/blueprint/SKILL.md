@@ -30,7 +30,7 @@ Stage 6 is cross-cutting: it fires from any stage when a premise changes.
 | 2 | Scope Restatement & Confirmation | Stage 1 draft exists | Explicit confirmation; saved as "Initial Scope Statement, confirmed [date]" |
 | 3 | Mechanism/Approach Decision | Stage 2 confirmed | Named options compared against real constraints and the Scope Statement; nothing locked around an Open Item |
 | 4 | Deep Research | Question too broad for memory, or deferred by Mechanism 6 | Structured artifact, checked against the Scope Statement before use as settled |
-| 5 | Iterative Discussion | Open questions remain | Every topic answered; sequenced queue empty if requested |
+| 5 | Iterative Discussion | Open questions remain | Every topic answered; asking runs in frontier rounds via `grilling`, ending with an empty frontier and the person's confirmation |
 | 6 | Scope-Driven Reconsideration | Any stage, premise changes | Decision re-argued from scratch; Scope Statement superseded with a dated note if affected |
 | 7 | Document Compilation | Enough decisions accumulated | Pre-Send Verification Pass; opens with the Scope Statement; every Details section has Origin; person explicitly confirms |
 | 8 | Task/Execution Planning | Stage 7 doc confirmed; phase > 1 also needs Stage 13 done | Phase Goal & Exit Criteria; six-field tasks; real dependency analysis; every section mapped or deferred; orphans get Origin |
@@ -53,6 +53,7 @@ Details in [references/guideline.md](references/guideline.md#standing-mechanisms
 - **AI-caution note:** auth, secrets, network exposure and data-access decisions need verification against current docs, at any confidence.
 - **Carry-over Gate:** a task leaves the phase only if `nice`, or reclassified with a written reason. Re-pitched next phase, never auto-inherited.
 - **Learnings Promotion:** promote general learnings when found, not at closeout.
+- **Glossary and ADRs:** root `GLOSSARY.md` and `docs/adr/`, written through `domain-modeling`, never by this skill. A term confirmed in chat confirms its glossary line. ADRs need the three-condition test and are immutable.
 - **Structured-choice escape hatch:** leave room for "other, let me explain" in every structured question.
 
 ## Closing check
@@ -77,6 +78,10 @@ Run before calling a session or phase done. Each line names the gate it audits.
 
 Factual correction: fix, verify, move on. Premise-invalidating revelation: Stage 6 or Stage 10. Person correcting your restatement: accept, restate, check whether the wrong version propagated into a draft. Always update the Changelog with what changed and why. See [Handling Corrections](references/guideline.md#handling-corrections-and-scope-changes).
 
+## Related skills
+
+Which skill to call at which stage, and what this skill needs installed: [references/related-skills.md](references/related-skills.md).
+
 ## Sources
 
-Provenance for the adopted standards (arc42, Nygard ADRs, Google design docs, Scrum, Shape Up, PMBOK): [references/sources.md](references/sources.md).
+Provenance for the adopted standards (arc42, ADRs, Google design docs, Scrum, Shape Up, PMBOK): [references/sources.md](references/sources.md).
