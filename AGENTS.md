@@ -8,7 +8,7 @@ Source repo for the `agent-skills` Claude Code plugin. `CLAUDE.md` is a one-line
 - `.claude-plugin/plugin.json`: ships exactly the skills listed in its `skills` array.
 - `.claude-plugin/marketplace.json`: this repo's own private marketplace.
 - `vendor.json`: skills copied from mattpocock/skills, with the upstream commit and whether each copy is patched.
-- `LICENSES/`: third-party license notices. Keep `mattpocock-skills.MIT` while any copied skill remains.
+- `LICENSES/`: third-party license notices. Keep `mattpocock-skills.MIT` while any copied skill or borrowed text remains.
 - `docs/<bucket>/<skill>.md`: human-facing page for each own skill. Copied skills link to Matt's published pages from `README.md` instead.
 
 ## Where new information belongs
