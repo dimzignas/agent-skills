@@ -9,6 +9,8 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
+If the repo has its own PR or MR template (`.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE/`, `.gitlab/merge_request_templates/`), that template is the backbone. Put the Summary visual in its "what changed" section and the Evidence under its verification or testing section. Add Merge Danger as a new section when the template has none. Issue metadata (`Closes #`, labels, links) belongs to the `issue-tracking` skill. With no repo template, use this one:
+
 Use this template for writing the PR body:
 
 ```markdown

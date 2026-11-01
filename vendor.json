@@ -9,7 +9,7 @@
     { "path": "skills/engineering/domain-modeling", "upstream_path": "skills/engineering/domain-modeling", "patched": false },
     { "path": "skills/engineering/research", "upstream_path": "skills/engineering/research", "patched": false },
     { "path": "skills/engineering/tdd", "upstream_path": "skills/engineering/tdd", "patched": true },
-    { "path": "skills/engineering/pr", "upstream_path": "skills/engineering/pr", "patched": false },
+    { "path": "skills/engineering/pr", "upstream_path": "skills/engineering/pr", "patched": true },
     { "path": "skills/productivity/grilling", "upstream_path": "skills/productivity/grilling", "patched": false },
     { "path": "skills/productivity/writing-for-agents", "upstream_path": "skills/productivity/writing-for-agents", "patched": false }
   ]
