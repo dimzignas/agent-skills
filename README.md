@@ -37,6 +37,12 @@ Type `/skill-map` in Claude Code to see what each skill is for and when to reach
 | [grilling](skills/productivity/grilling/SKILL.md) | mattpocock/skills |
 | [writing-for-agents](skills/productivity/writing-for-agents/SKILL.md) | mattpocock/skills |
 
+## Author
+
+Maintained by [dimzignas](https://github.com/dimzignas).
+
 ## Credits
 
 Copied skills come from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, MIT licensed. See [LICENSES/mattpocock-skills.MIT](LICENSES/mattpocock-skills.MIT) and [vendor.json](vendor.json).
+
+Thanks to Matt Pocock for the skills and ideas this plugin builds on: the frontier-round questioning, living glossary, ADR test, vertical slices and agent-environment retrospective are adapted from his work (see `blueprint`'s sources). Thanks also to Dex Horthy (HumanLayer), whose show-me skill is the basis of `pr`.
