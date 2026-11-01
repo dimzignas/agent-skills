@@ -1,0 +1,28 @@
+# blueprint
+
+## What it does
+
+Runs a gated planning session that takes a project, existing or blank, from a rough idea to a confirmed architecture doc. It works in 13 stages, each with an entry condition and an exit gate, so a known rule cannot be skipped under conversational momentum. It grounds itself in the real repo, restates the scope for your confirmation, compares real options, researches what memory cannot answer, asks questions in rounds, and compiles the architecture doc. Stages 8, 12 and 13 are run by `tasks`, `agent-guidance` and `phase-closeout`; `blueprint` keeps their gates and calls them. Terms go to a root `GLOSSARY.md` and hard-to-reverse decisions to `docs/adr/`, both written through `domain-modeling`.
+
+## When to reach for it
+
+- You want to plan or redesign a backend or system architecture.
+- You have a vague idea and are not sure what to build yet.
+- You have an ad-hoc architecture discussion to compile into docs.
+
+## Common questions
+
+**Why so many gates?** Each documented failure was a known rule skipped, not a missing rule. A gate is a structural stop, so skipping it means overriding it on purpose.
+
+**Does it write files without asking?** No. It drafts in chat and waits for your explicit confirmation. The one exception: a term you confirmed in chat is written to `GLOSSARY.md` straight away.
+
+**What if my answer depends on something nobody has decided?** The item is recorded as an Open Item or Not Yet Specified, and design that depends on it waits. The skill will not fill the gap with a plausible default.
+
+**Do I need the other skills installed?** Yes, install the whole plugin. `blueprint` calls `research`, `grilling`, `domain-modeling`, `codebase-design`, `tasks`, `issue-tracking`, `agent-guidance` and `phase-closeout`.
+
+## It's working if
+
+- The architecture doc opens with a Scope Statement you confirmed, and every Details section has an Origin.
+- Questions arrive as one numbered round at a time, each with a recommended answer, and business-process questions say "undocumented, your call".
+- Open items stay open until you resolve them, and nothing is built around them.
+- After a late correction, you see an audit of every earlier decision, not a patch to the newest section.
