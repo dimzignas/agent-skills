@@ -1,0 +1,43 @@
+name: sync-upstream
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync vendored skills
+        run: python3 scripts/sync_upstream.py --summary "$RUNNER_TEMP/body.md"
+
+      - name: Open or update the sync PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          sha=$(python3 -c "import json;print(json.load(open('vendor.json'))['upstream']['commit'][:7])")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C sync/upstream
+          git add -A
+          git commit -m "chore(vendor): sync mattpocock/skills to $sha"
+          git push --force origin sync/upstream
+          title="chore(vendor): sync mattpocock/skills to $sha"
+          if gh pr view sync/upstream --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit sync/upstream --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head sync/upstream --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
