@@ -19,23 +19,24 @@ Private repository: the machine needs git access to it (SSH key or a stored HTTP
 
 Type `/skill-map` in Claude Code to see what each skill is for and when to reach for it.
 
+| Skill | Docs | Source |
+|---|---|---|
+| [blueprint](skills/engineering/blueprint/SKILL.md) | [docs](docs/engineering/blueprint.md) | own |
+| [tasks](skills/engineering/tasks/SKILL.md) | [docs](docs/engineering/tasks.md) | own |
+| [agent-guidance](skills/engineering/agent-guidance/SKILL.md) | [docs](docs/engineering/agent-guidance.md) | own |
+| [phase-closeout](skills/engineering/phase-closeout/SKILL.md) | [docs](docs/engineering/phase-closeout.md) | own |
+| [issue-tracking](skills/tracking/issue-tracking/SKILL.md) | [docs](docs/tracking/issue-tracking.md) | own |
+| [writemd](skills/productivity/writemd/SKILL.md) | [docs](docs/productivity/writemd.md) | own |
+| [skill-map](skills/meta/skill-map/SKILL.md) | [docs](docs/meta/skill-map.md) | own |
+| [codebase-design](skills/engineering/codebase-design/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-codebase-design) | mattpocock/skills |
+| [domain-modeling](skills/engineering/domain-modeling/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-domain-modeling) | mattpocock/skills |
+| [research](skills/engineering/research/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-research) | mattpocock/skills |
+| [tdd](skills/engineering/tdd/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-tdd) | mattpocock/skills, patched |
+| [pr](skills/engineering/pr/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-pr) | mattpocock/skills, patched |
+| [grilling](skills/productivity/grilling/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-grilling) | mattpocock/skills |
+| [writing-for-agents](skills/productivity/writing-for-agents/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-writing-for-agents) | mattpocock/skills |
 
-| Skill | Source |
-|---|---|
-| [blueprint](skills/engineering/blueprint/SKILL.md) | own |
-| [tasks](skills/engineering/tasks/SKILL.md) | own |
-| [agent-guidance](skills/engineering/agent-guidance/SKILL.md) | own |
-| [phase-closeout](skills/engineering/phase-closeout/SKILL.md) | own |
-| [issue-tracking](skills/tracking/issue-tracking/SKILL.md) | own |
-| [writemd](skills/productivity/writemd/SKILL.md) | own |
-| [skill-map](skills/meta/skill-map/SKILL.md) | own |
-| [codebase-design](skills/engineering/codebase-design/SKILL.md) | mattpocock/skills |
-| [domain-modeling](skills/engineering/domain-modeling/SKILL.md) | mattpocock/skills |
-| [research](skills/engineering/research/SKILL.md) | mattpocock/skills |
-| [tdd](skills/engineering/tdd/SKILL.md) | mattpocock/skills |
-| [pr](skills/engineering/pr/SKILL.md) | mattpocock/skills |
-| [grilling](skills/productivity/grilling/SKILL.md) | mattpocock/skills |
-| [writing-for-agents](skills/productivity/writing-for-agents/SKILL.md) | mattpocock/skills |
+Patched copies differ from upstream by a few lines, described in the skill itself: `tdd` lists requirements before agreeing seams, and `pr` fits the repo's own PR template. `vendor.json` records which copies are patched.
 
 ## Author
 
