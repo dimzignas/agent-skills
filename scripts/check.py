@@ -73,6 +73,19 @@ for p in sorted(on_disk):
         if user_invoked != bool(implicit_off):
             fail(f"{p}: disable-model-invocation and agents/openai.yaml policy disagree")
 
+# skill-map router lists every other shipped skill
+MAP = "skills/meta/skill-map"
+if MAP in listed:
+    map_text = (ROOT / MAP / "SKILL.md").read_text()
+    for p in listed:
+        if p == MAP:
+            continue
+        target = "../../" + p.removeprefix("skills/") + "/SKILL.md"
+        if f"({target})" not in map_text:
+            fail(f"{MAP}/SKILL.md has no row linking {p}")
+else:
+    fail(f"plugin.json does not list {MAP}")
+
 # prose files for link and em-dash checks (copied skills are exempt from the dash rule)
 md_files = [p for p in ROOT.rglob("*.md")
             if not any(part in {".git", "coretan", "node_modules"} for part in p.parts)]
