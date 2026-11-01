@@ -62,7 +62,12 @@ for p in sorted(on_disk):
         fail(f"{p}/SKILL.md has no description")
     if f"({p}/SKILL.md)" not in readme:
         fail(f"README.md has no link to {p}/SKILL.md")
+    row = next((l for l in readme.splitlines() if f"({p}/SKILL.md)" in l), "")
+    if p in vendored and f"aihero.dev/skills-{name})" not in row:
+        fail(f"README.md row for {p} has no aihero.dev docs link")
     if p not in vendored:
+        if f"(docs/{Path(p).parent.name}/{name}.md)" not in row:
+            fail(f"README.md row for {p} has no docs page link")
         bucket = Path(p).parent.name
         if not (ROOT / "docs" / bucket / f"{name}.md").is_file():
             fail(f"own skill {p} has no docs/{bucket}/{name}.md")
