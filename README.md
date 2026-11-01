@@ -17,6 +17,9 @@ Private repository: the machine needs git access to it (SSH key or a stored HTTP
 
 ## Skills
 
+Type `/skill-map` in Claude Code to see what each skill is for and when to reach for it.
+
+
 | Skill | Source |
 |---|---|
 | [blueprint](skills/engineering/blueprint/SKILL.md) | own |
@@ -25,6 +28,7 @@ Private repository: the machine needs git access to it (SSH key or a stored HTTP
 | [phase-closeout](skills/engineering/phase-closeout/SKILL.md) | own |
 | [issue-tracking](skills/tracking/issue-tracking/SKILL.md) | own |
 | [writemd](skills/productivity/writemd/SKILL.md) | own |
+| [skill-map](skills/meta/skill-map/SKILL.md) | own |
 | [codebase-design](skills/engineering/codebase-design/SKILL.md) | mattpocock/skills |
 | [domain-modeling](skills/engineering/domain-modeling/SKILL.md) | mattpocock/skills |
 | [research](skills/engineering/research/SKILL.md) | mattpocock/skills |

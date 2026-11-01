@@ -4,11 +4,12 @@ Source repo for the `agent-skills` Claude Code plugin. `CLAUDE.md` is a one-line
 
 ## Layout
 
-- `skills/<bucket>/<skill>/`: one folder per skill. Buckets: `engineering` (daily code work), `productivity` (daily non-code workflow), `tracking` (issue and PR lifecycle).
+- `skills/<bucket>/<skill>/`: one folder per skill. Buckets: `engineering` (daily code work), `productivity` (daily non-code workflow), `tracking` (issue and PR lifecycle), `meta` (about the plugin itself).
 - `.claude-plugin/plugin.json`: ships exactly the skills listed in its `skills` array.
 - `.claude-plugin/marketplace.json`: this repo's own private marketplace.
 - `vendor.json`: skills copied from mattpocock/skills, with the upstream commit and whether each copy is patched.
 - `LICENSES/`: third-party license notices. Keep `mattpocock-skills.MIT` while any copied skill or borrowed text remains.
+- `skills/meta/skill-map/`: user-invoked router listing every shipped skill. `scripts/check.py` fails when a shipped skill has no row in it.
 - `docs/<bucket>/<skill>.md`: human-facing page for each own skill. Copied skills link to Matt's published pages from `README.md` instead.
 
 ## Where new information belongs

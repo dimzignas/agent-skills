@@ -20,6 +20,7 @@
     "./skills/productivity/grilling",
     "./skills/productivity/writing-for-agents",
     "./skills/productivity/writemd",
+    "./skills/meta/skill-map",
     "./skills/tracking/issue-tracking"
   ]
 }
