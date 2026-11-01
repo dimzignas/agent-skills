@@ -10,7 +10,7 @@ Development is assisted by AI coding agents (currently Claude, through Claude Co
 
 ```bash
 claude plugin marketplace add dimzignas/agent-skills
-claude plugin install agent-skills@agent-skills
+claude plugin install agent-skills@dimzignas
 ```
 
 Private repository: the machine needs git access to it (SSH key or a stored HTTPS credential).
