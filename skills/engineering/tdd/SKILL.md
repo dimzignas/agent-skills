@@ -15,6 +15,10 @@ Tests verify behavior through public interfaces, not implementation details. Cod
 
 See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
 
+## Requirements before seams
+
+Before proposing seams, list the requirements the work must meet: from the task's acceptance check and the architecture section it implements, or from the user's request when there is no task. Each test names the requirement it proves, in its name or a one-line comment. A requirement with no test is a gap: name it, never drop it silently.
+
 ## Seams: where tests go
 
 A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
