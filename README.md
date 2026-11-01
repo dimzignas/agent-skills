@@ -21,7 +21,7 @@ Private repository: the machine needs git access to it (SSH key or a stored HTTP
 |---|---|
 | [blueprint](skills/engineering/blueprint/SKILL.md) | own |
 | [issue-tracking](skills/tracking/issue-tracking/SKILL.md) | own |
-| [writeup](skills/productivity/writeup/SKILL.md) | own |
+| [writemd](skills/productivity/writemd/SKILL.md) | own |
 | [codebase-design](skills/engineering/codebase-design/SKILL.md) | mattpocock/skills |
 | [domain-modeling](skills/engineering/domain-modeling/SKILL.md) | mattpocock/skills |
 | [research](skills/engineering/research/SKILL.md) | mattpocock/skills |

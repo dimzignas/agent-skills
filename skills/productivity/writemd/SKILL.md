@@ -1,5 +1,5 @@
 ---
-name: writeup
+name: writemd
 description: Write a standalone Markdown document into a local or repo file. Use when the user names a .md file or path, or asks to save the document in the repo or project. For a shareable document with no file named, use docs. For Word files, use docx.
 ---
 

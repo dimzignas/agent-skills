@@ -1,4 +1,4 @@
-# writeup
+# writemd
 
 ## What it does
 
@@ -13,7 +13,7 @@ For a shareable or editable document with no file format named, ask for a doc in
 
 ## Common questions
 
-**Does it fire for "write me a report on X"?** No. With no file or path named, `docs` is the better fit, and `writeup` stays out of the way.
+**Does it fire for "write me a report on X"?** No. With no file or path named, `docs` is the better fit, and `writemd` stays out of the way.
 
 **Why does it ask questions first?** Language, images, sources, length, metadata and section prefix change the output. It asks once, and skips anything the conversation already answered.
 
