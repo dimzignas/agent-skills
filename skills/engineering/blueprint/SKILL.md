@@ -1,13 +1,13 @@
 ---
 name: blueprint
-description: Gated planning session from rough idea to architecture doc, parallelizable task breakdown and agent-guidance file. Use to plan or redesign a backend or system architecture, break an architecture into parallel tasks, create or update CLAUDE.md or AGENTS.md for a new phase, start a project from a vague idea, or compile an architecture discussion into docs.
+description: Gated planning session from rough idea to architecture doc, then hand-offs to task breakdown, agent guidance and phase closeout. Use to plan or redesign a backend or system architecture, start a project from a vague idea, or compile an architecture discussion into docs.
 ---
 
 # Blueprint
 
-Process and formatting for taking a project, existing or blank, from a rough idea to a documented architecture, a task breakdown several people or agents can execute, and an agent-guidance file that keeps later work aligned. Stack-agnostic.
+Process and formatting for taking a project, existing or blank, from a rough idea to a documented architecture, then through task breakdown, agent guidance and phase closeout. Stack-agnostic. Stages 8, 12 and 13 are run by the `tasks`, `agent-guidance` and `phase-closeout` skills: this skill keeps their gates and calls them.
 
-Every documented failure came from a *known* rule skipped under conversational momentum, not from a missing rule. So each stage has an entry condition and an exit gate. Skipping a step means overriding a gate. Full text, worked failures and rationale: [references/guideline.md](references/guideline.md). Read it in full before compiling an architecture doc or task breakdown, and before any scope correction.
+Every documented failure came from a *known* rule skipped under conversational momentum, not from a missing rule. So each stage has an entry condition and an exit gate. Skipping a step means overriding a gate. Full text, worked failures and rationale: [references/guideline.md](references/guideline.md). Read it in full before compiling an architecture doc and before any scope correction.
 
 ## Core principles
 
@@ -33,12 +33,12 @@ Stage 6 is cross-cutting: it fires from any stage when a premise changes.
 | 5 | Iterative Discussion | Open questions remain | Every topic answered; asking runs in frontier rounds via `grilling`, ending with an empty frontier and the person's confirmation |
 | 6 | Scope-Driven Reconsideration | Any stage, premise changes | Decision re-argued from scratch; Scope Statement superseded with a dated note if affected |
 | 7 | Document Compilation | Enough decisions accumulated | Pre-Send Verification Pass; opens with the Scope Statement; every Details section has Origin; person explicitly confirms |
-| 8 | Task/Execution Planning | Stage 7 doc confirmed; phase > 1 also needs Stage 13 done | Phase Goal & Exit Criteria; six-field tasks; real dependency analysis; every section mapped or deferred; orphans get Origin |
+| 8 | Task/Execution Planning | Stage 7 doc confirmed; phase > 1 also needs Stage 13 done | Run the `tasks` skill: its [exit gate](../tasks/SKILL.md#exit-gate) passed (Phase Goal, vertical-slice six-field tasks, real dependencies, every section mapped or deferred) |
 | 9 | Repo-Alignment | Person asks to commit docs | Readiness and existing conventions checked on disk; real issues only via a confirmed [rollout plan](../../tracking/issue-tracking/references/rollout-plan.md) |
 | 10 | Scope-Correction Pass | Late fact invalidates a premise | Audit of every prior decision (keep, revise, discard) before any file is touched |
 | 11 | Final Consistency Sweep | Restructure about to be presented | Grep pass run, result reported |
-| 12 | Handoff Artifacts | Work functionally done | Commit convention checked; guidance file meets [agent-guidance-requirements.md](references/agent-guidance-requirements.md); README confirmed from verified commands |
-| 13 | Phase Closeout | All `must` tasks closed, or the person explicitly declares the phase over | Exit criteria checked; carry-overs gated; retrospective confirmed, then learnings reset and per-task docs deleted; learnings promoted. Next Stage 8 blocked until done |
+| 12 | Handoff Artifacts | Work functionally done | Run the `agent-guidance` skill: its [exit gate](../agent-guidance/SKILL.md#exit-gate) passed; README confirmed from verified commands |
+| 13 | Phase Closeout | All `must` tasks closed, or the person explicitly declares the phase over | Run the `phase-closeout` skill: its [exit gate](../phase-closeout/SKILL.md#exit-gate) passed. Next Stage 8 blocked until done |
 
 ## Documents
 
@@ -51,8 +51,7 @@ Details in [references/guideline.md](references/guideline.md#standing-mechanisms
 - **Origin field:** one per architecture Details section. Task breakdown gets Origin only on orphan tasks.
 - **Pre-Send Verification Pass:** before presenting a draft, check quality and provenance. Mark every claim verified or assumed.
 - **AI-caution note:** auth, secrets, network exposure and data-access decisions need verification against current docs, at any confidence.
-- **Carry-over Gate:** a task leaves the phase only if `nice`, or reclassified with a written reason. Re-pitched next phase, never auto-inherited.
-- **Learnings Promotion:** promote general learnings when found, not at closeout.
+- **Carry-over Gate and Learnings Promotion:** owned by `phase-closeout`. Carry-overs are re-pitched, never auto-inherited. Promote learnings when found, not at closeout.
 - **Glossary and ADRs:** root `GLOSSARY.md` and `docs/adr/`, written through `domain-modeling`, never by this skill. A term confirmed in chat confirms its glossary line. ADRs need the three-condition test and are immutable.
 - **Structured-choice escape hatch:** leave room for "other, let me explain" in every structured question.
 
@@ -67,12 +66,12 @@ Run before calling a session or phase done. Each line names the gate it audits.
 - [ ] Batching followed unless sequencing was requested ([Topic Handling](references/guideline.md#topic-handling-mechanism-4))
 - [ ] Security-adjacent decisions were verified, not only labeled ([Mechanism 5](references/guideline.md#mechanism-5-ai-caution-note-security-adjacent-decisions))
 - [ ] Every draft passed the Pre-Send Verification Pass; every Details section has Origin ([Stage 7](references/guideline.md#stage-7-document-compilation))
-- [ ] Task breakdown: Phase Goal first, six-field tasks with Priority, real dependency analysis, Origin on orphans, Provenance table if renumbered ([Stage 8](references/guideline.md#stage-8-taskexecution-planning))
+- [ ] Task breakdown: Phase Goal first, six-field tasks with Priority, real dependency analysis, Origin on orphans, Provenance table if renumbered ([`tasks` gate](../tasks/SKILL.md#exit-gate))
 - [ ] Architecture and business process separated when they are different questions ([skeleton](templates/business-process-skeleton.md))
 - [ ] Existing conventions checked on disk; any issue rollout confirmed first ([Stage 9](references/guideline.md#stage-9-repo-alignment))
 - [ ] Full audit run if a premise was invalidated, then a consistency sweep with its result reported ([Stage 10](references/guideline.md#stage-10-scope-correction-pass), [Stage 11](references/guideline.md#stage-11-final-consistency-sweep))
-- [ ] Guidance file and README drafted and confirmed, any genuine gap named ([Stage 12](references/guideline.md#stage-12-handoff-artifacts))
-- [ ] Carry-overs gated and logged; learnings promoted when found; retrospective confirmed before reset and deletion ([Stage 13](references/guideline.md#stage-13-phase-closeout))
+- [ ] Guidance file and README drafted and confirmed, any genuine gap named ([`agent-guidance` gate](../agent-guidance/SKILL.md#exit-gate), [Stage 12](references/guideline.md#stage-12-handoff-artifacts))
+- [ ] Carry-overs gated and logged; learnings promoted when found; retrospective confirmed before reset and deletion ([`phase-closeout` gate](../phase-closeout/SKILL.md#exit-gate))
 
 ## Corrections
 

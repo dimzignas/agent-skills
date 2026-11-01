@@ -9,6 +9,9 @@
   "license": "MIT",
   "skills": [
     "./skills/engineering/blueprint",
+    "./skills/engineering/tasks",
+    "./skills/engineering/agent-guidance",
+    "./skills/engineering/phase-closeout",
     "./skills/engineering/codebase-design",
     "./skills/engineering/domain-modeling",
     "./skills/engineering/research",

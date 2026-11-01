@@ -1,6 +1,6 @@
 # Guideline: Architecture & Task-Planning Sessions
 
-> **Version:** 3.1.0 · **Last updated:** 2026-10-21 · **Status:** Approved, supersedes v3.0.0
+> **Version:** 3.2.0 · **Last updated:** 2026-11-01 · **Status:** Approved, supersedes v3.1.0
 
 Every stage below has an entry condition, an exit gate, and a named link back to the kind of failure it exists to prevent, drawn from real planning sessions and described generically. Skipping a step means overriding a gate, not forgetting a principle. Applies to any project that needs an architecture doc, a task breakdown and an agent-guidance file, on any stack.
 
@@ -127,17 +127,9 @@ Template: [../templates/architecture-doc.md](../templates/architecture-doc.md).
 
 ### Stage 8: Task/Execution Planning
 
-**Entry:** the person has explicitly confirmed Stage 7's architecture doc (not merely "stable"). For phase > 1 also: the previous phase's [Stage 13](#stage-13-phase-closeout) closeout is complete, the architecture doc is re-confirmed (or version-bumped with a Changelog row if it changed), and a new task-breakdown file `docs/tasks-<project>-phase-<N>.md` is started. Seed it by re-pitching the prior phase's Carry-over Log and its retrospective's "What to Change Next Phase": nothing is auto-inherited (see [Carry-over Gate](#carry-over-gate)). The prior phase's breakdown stays as a historical record.
+**Entry:** the person has explicitly confirmed Stage 7's architecture doc (not merely "stable"). For phase > 1 also: the previous phase's [Stage 13](#stage-13-phase-closeout) closeout is complete.
 
-**Exit gate:**
-- The breakdown opens with a Phase Goal & Exit Criteria section, confirmed before any task starts.
-- Every task uses the six-field structure: implements, blocked by, acceptance check, interface contract, priority (`must` or `nice`), docs.
-- Every architecture doc section maps to at least one task or is explicitly marked deferred (Task Index).
-- Real dependency analysis happens whenever parallelization is requested, not a relabeling of existing groups into "Person 1/2/3."
-- A task with no clean mapping to an architecture section gets its own **Origin** field (see [Mechanism 1](#mechanism-1-lightweight-requirements-traceability)), so it is not an untraceable orphan.
-- When a task was renumbered or regrouped from an earlier draft (a Stage 10 correction, a track split or merge), a Task ID Provenance table (old ID, new ID, reason) is included. Never renumber silently: an existing reference to the old ID, in a doc or in a tracker issue from an earlier Stage 9 pass, would go stale.
-
-Template: [../templates/task-breakdown.md](../templates/task-breakdown.md).
+**Exit gate and rules:** owned by the `tasks` skill, which this stage calls: [SKILL.md](../../tasks/SKILL.md). In short: a confirmed Phase Goal & Exit Criteria, vertical-slice tasks with six fields, real dependency analysis, every architecture section mapped or deferred, orphan tasks with Origin, a Provenance table when IDs change.
 
 *Prevents: a parallelization request answered by relabeling existing groups into "Person 1/2/3" without checking what actually blocks what. Real dependency analysis should be required by default, not only when the person pushes for it.*
 
@@ -172,31 +164,18 @@ When tasks will become real tracker issues, follow the `issue-tracking` skill's 
 **Entry:** the work is functionally done: docs compiled, tasks broken down, repo aligned.
 
 **Exit gate:**
-- Commit messages match the project's actual, checked conventions, not a generic default.
-- The agent-guidance file meets [agent-guidance-requirements.md](agent-guidance-requirements.md): current-phase intent first, pointers instead of inlined detail, and an explicit name for any genuine gap (for example business process versus architecture) instead of silence.
-- A README.md draft is presented and confirmed before being written, built from the project's verified commands and conventions (Stage 9's checked state), never generic boilerplate.
+- The agent-guidance file is drafted and confirmed through the `agent-guidance` skill, which this stage calls: [SKILL.md](../../agent-guidance/SKILL.md). It checks commit conventions and the file's requirements.
+- A README.md draft is presented and confirmed before being written, built from the project's verified commands and conventions (Stage 9's checked state), never generic boilerplate. Template: [../templates/readme.md](../templates/readme.md).
+- A genuine gap (business process versus architecture) is named instead of left silent. The `agent-guidance` gate covers the skeleton.
 - Issue and PR/MR template scaffolding belongs to Stage 9, not here.
 
-Templates: [../templates/agent-guidance-file.md](../templates/agent-guidance-file.md), [../templates/readme.md](../templates/readme.md).
-
-*Prevents: a generic-default commit message that does not match the project's convention and, more importantly, silence on a genuinely undefined layer (business process versus architecture) in place of an honest "I don't have this and shouldn't invent it." The gate locks in the second part: an explicit skeleton document is required instead of a guess ([../templates/business-process-skeleton.md](../templates/business-process-skeleton.md)).*
+*Prevents: a generic-default commit message that does not match the project's convention and, more importantly, silence on a genuinely undefined layer (business process versus architecture) in place of an honest "I don't have this and shouldn't invent it." The gate locks in the second part: an explicit skeleton document is required instead of a guess.*
 
 ### Stage 13: Phase Closeout
 
 **Entry:** every `must` task is closed, or the person explicitly declares the phase over.
 
-**Exit gate:**
-- (a) Each Phase Goal exit criterion is checked, pass or fail recorded.
-- (b) Every unfinished task passed the [Carry-over Gate](#carry-over-gate) and sits in the Carry-over Log.
-- (c) The Phase Retrospective (`docs/retrospectives/phase-<N>.md`) is compiled from `docs/learnings.md` and the Completion Records. Every "What's left" item and unchecked live-verification checkbox lands in its Outstanding section or is carried as an Open Item into the next phase. It records the pre-deletion commit SHA (`git show <sha>:docs/tasks/...` recovers any per-task doc).
-- (d) The person explicitly confirms the retrospective. Nothing is reset or deleted before this.
-- (e) Only then: reset `docs/learnings.md` and delete the phase's per-task docs (`docs/tasks/track-*/`). Never delete ADRs or `GLOSSARY.md`: they outlive the phase.
-- (f) Sweep live docs for `docs/tasks/track-` references, in the style of [Stage 11](#stage-11-final-consistency-sweep), and report the result. The historical task breakdown gets a one-line note pointing at the SHA. Tracker issue bodies may keep the dead path, since the retrospective records the SHA.
-- (g) Promote durable rules to the agent-guidance file and update its current-phase section.
-
-The next phase's Stage 8 cannot start until this gate passes.
-
-Templates: [../templates/phase-retrospective.md](../templates/phase-retrospective.md), [../templates/learnings-log.md](../templates/learnings-log.md), [../templates/task-completion-record.md](../templates/task-completion-record.md).
+**Exit gate and rules:** owned by the `phase-closeout` skill, which this stage calls: [SKILL.md](../../phase-closeout/SKILL.md). In short: exit criteria checked, carry-overs gated, retrospective confirmed, then (and only then) learnings reset and per-task docs deleted, and durable rules promoted. The next phase's Stage 8 cannot start until this gate passes.
 
 *Prevents: phase goals drifting into the next phase because scope was not fixed and nothing gated starting the next phase; per-task docs piling up with mixed lifespans (permanent verification, cross-task learnings, temporary decisions and gaps).*
 
@@ -262,19 +241,15 @@ This is a sharper version of "mark unconfirmed values explicitly". That rule gov
 
 ### Checkpoint Signal
 
-Any gate that requires explicit confirmation (Stage 2's restatement, Stage 3's mechanism lock, Stage 5's discussion loop, Stage 7's document draft, Stage 8's task-breakdown draft, Stage 13's retrospective) counts redraft cycles **without reaching confirmation**. After **3** unresolved cycles on the same gate, surface a soft signal. Each [frontier round](#frontier-rounds) that ends without the person's confirmation counts as one cycle.
+Any gate that requires explicit confirmation (Stage 2's restatement, Stage 3's mechanism lock, Stage 5's discussion loop, Stage 7's document draft, Stage 8's task-breakdown draft, Stage 12's guidance-file draft, Stage 13's retrospective) counts redraft cycles **without reaching confirmation**. After **3** unresolved cycles on the same gate, surface a soft signal. Each [frontier round](#frontier-rounds) that ends without the person's confirmation counts as one cycle.
 
 > "We've revised this a few times. Want to lock in what we have now and carry anything still unsettled forward as an explicit Open Item, or keep refining?"
 
 It is not a hard stop: the person can say "keep going". It forces an explicit choice instead of letting the loop run on the assumption that one more revision will land it. The risk is not only wasted time: the longer an ungrounded discussion runs, the likelier the agent fills gaps with plausible but unverified content instead of staying anchored to what has been confirmed.
 
-### Carry-over Gate
+### Carry-over Gate and Learnings Promotion
 
-A task leaves the current phase only if its Priority is `nice`, or it is reclassified from `must` with a written reason confirming the phase goal still holds. Otherwise the phase is not done. Every carry-over goes into the task breakdown's Carry-over Log. **Circuit breaker (Shape Up):** carried-over work is re-pitched in the next phase's Stage 8, not auto-inherited. It competes for scope like any new work.
-
-### Learnings Promotion
-
-During the phase, learnings go into `docs/learnings.md` (and optionally a task's Completion Record). Promote a general learning when it is found, not at closeout: rule-like goes to the agent-guidance file (CLAUDE.md or AGENTS.md), a decision goes to `decisions.md` or an ADR. Record the destination on the entry. Stage 13 compiles the log into the retrospective and resets it.
+Owned by the `phase-closeout` skill: [Carry-over Gate](../../phase-closeout/SKILL.md#carry-over-gate) and [Learnings Promotion](../../phase-closeout/SKILL.md#learnings-promotion). Promote general learnings when found, not at closeout. Carried-over work is re-pitched in the next phase's Stage 8, never auto-inherited.
 
 ### Structured-Choice Escape Hatch
 
@@ -316,6 +291,7 @@ In all three: update the relevant document's Changelog with what changed and why
 
 | Version | Date | Change |
 |---|---|---|
+| 3.2.0 | 2026-11-01 | Split three stages into their own skills, with no gate removed: Stage 8 into `tasks`, Stage 12's guidance file into `agent-guidance`, Stage 13 plus the Carry-over Gate and Learnings Promotion into `phase-closeout`. Why: each is used on its own (a new task breakdown, a CLAUDE.md update, a closeout), and loading all thirteen stages for one of them wasted context. This skill keeps the stage table and calls each skill at its stage. Added vertical-slice task rules to `tasks` (constraints on the six fields, Foundation tasks exempt) and an optional Agent Environment section to the retrospective, both borrowed from mattpocock/skills (see `sources.md`). |
 | 3.1.0 | 2026-10-21 | Added mechanisms borrowed from mattpocock/skills (see `sources.md`), with no gate removed. Frontier Rounds are the asking rule for Stage 5, so Stage 5's exit gate now also requires an empty frontier with the person's confirmation. Why: batching answers said nothing about how to ask, and a recommended answer on business process could settle intent nobody decided, so the rounds carry a guard that routes those to "your call". Living Glossary and ADR Significance Test delegate to `domain-modeling`: a root `GLOSSARY.md`, and ADRs as immutable separate files that replace the inline Nygard entries in section 8. The glossary has one exception to draft-before-writing, since a term confirmed in chat confirms its line. New architecture doc section, Not Yet Specified, blocks dependent design like an Open Item (Mechanism 6 and Principle 7 now say so). Added seam tests to Building Block View and the interface contract, a questionnaire structure for the business-process skeleton, and calls to `research` and `deep-research` in Stage 4. |
 | 3.0.0 | 2026-10-21 | Restructured by progressive disclosure, with no change to any gate. SKILL.md was a second copy of this guideline and carried the same rules in four places. It is now the always-loaded gate table, and everything else loads on the stage that needs it: Stage 1 detail moved to `stage-1-elicitation.md`, the document table and conventions to `document-set.md`, the agent-guidance requirements to `agent-guidance-requirements.md`, the external standards to `sources.md`, and each document template to its own file under `templates/`. Collaboration Rules was removed because every line duplicated a core principle. The checklist moved to SKILL.md as a compact closing check, one line per gate. Core Principle numbering now matches SKILL.md (open item is 7, confirmation loop is 8). Stage 9's rollout plan and its Issue Tracker Rollout Plan template moved to the `issue-tracking` skill. All prose rewritten without em-dashes. |
 | 2.6.0 | 2026-09-29 | Fixed seams an independent review found in the batched v2.3 to v2.5 edits. The task structure is counted as six fields (Priority had been added without updating the "five-field" references). Stage 13's per-task deletion conflicted with "never let unresolved things disappear", so the retrospective now captures outstanding items and the pre-deletion commit SHA, and live references are swept afterwards. Stage 13 compiled and reset learnings before confirmation, which violated draft-before-write: it now confirms first, then resets and deletes. The phase-to-phase handoff was undefined: it is now one breakdown file per phase, seeded from the carry-overs and the retrospective. Rollout labels were not phase-scoped: they are now `phase:`, `track:`, `priority:`. Also: promotion targets the agent-guidance file instead of AGENTS.md by name, the checklists are back in sync, and the Checkpoint Signal covers Stage 13. |

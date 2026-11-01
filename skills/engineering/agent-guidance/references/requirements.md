@@ -1,6 +1,6 @@
 # Agent-guidance file requirements
 
-Read before drafting CLAUDE.md or AGENTS.md (Stage 12, or any request to create or update one). Shape: [../templates/agent-guidance-file.md](../templates/agent-guidance-file.md).
+Read before drafting CLAUDE.md or AGENTS.md (any request to create or update one). Shape: [../templates/agent-guidance-file.md](../templates/agent-guidance-file.md).
 
 For the file to keep an agent aligned across a multi-phase or multi-person project, it generally needs the items below.
 
@@ -26,8 +26,8 @@ For the file to keep an agent aligned across a multi-phase or multi-person proje
 - **No second-person address** ("you", "your", "yours", "yourself") in project content. An agent working on the project is a team member, not an assistant addressing an external "you". Write in third person or team voice ("per an explicit team instruction", not "per your instruction"). This applies to tracked docs and code comments, not to verbatim titles or quotes from cited external sources.
 - **Ownership rules** for any shared resource that parallel workstreams might edit concurrently.
 - **Standing invariants stated once**, applicable everywhere (a security rule, a scope boundary), not repeated per section or left implicit.
-- **An explicit note on what is not yet defined.** Per Stage 12's gate, silence on a genuine gap is not acceptable.
+- **An explicit note on what is not yet defined.** Per the exit gate in [SKILL.md](../SKILL.md), silence on a genuine gap is not acceptable.
 - **A References section** for anything taken from an external source (official docs, a borrowed convention). Provenance must not disappear once it sits inside an agent-guidance file.
 - **A pointer to any process convention that must carry into the next phase's doc** (task granularity, Provenance-table format, labeling scheme). A convention living only in one phase's doc does not carry over on its own. Seen missing in practice.
 - **An "Agent skills" pointer** to the shared domain files: `GLOSSARY.md` (root by default) and `docs/adr/`. Record a location only when it differs from the default, so every skill that reads these files agrees.
-- **Phase conventions, as pointers:** the learnings log (`docs/learnings.md`) and its promotion rule, the retrospectives path (`docs/retrospectives/`), task-doc paths (`docs/tasks-<project>-phase-<N>.md`, `docs/tasks/track-<N>-<slug>/`), the Priority field, and the Carry-over Gate. Stage 13 updates the current-phase section.
+- **Phase conventions, as pointers:** the learnings log (`docs/learnings.md`) and its promotion rule, the retrospectives path (`docs/retrospectives/`), task-doc paths (`docs/tasks-<project>-phase-<N>.md`, `docs/tasks/track-<N>-<slug>/`), the Priority field, and the Carry-over Gate. `phase-closeout` updates the current-phase section.

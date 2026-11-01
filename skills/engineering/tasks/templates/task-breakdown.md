@@ -8,7 +8,7 @@ One file per build phase: `docs/tasks-<project>-phase-<N>.md`. For phase > 1 it 
 > **Version:** X.Y.Z · **Last updated:** [date] · **Status:** Ready for assignment [note if some tasks are blocked pending a decision]
 
 ## How to Use This Document
-Explain the per-task field structure (see below) and how AI-agent-assisted execution should use it. State the task-granularity rule explicitly, don't leave it implicit: **one task per page/feature surface, not per module, architecture section, or schema table**: this keeps individual tasks easy to assign/reassign as real issue-tracker issues (GitHub/GitLab) later. If a later build phase supersedes this doc with a new one, restate this rule (and the Provenance convention below) in the new doc's own "How to Use" section. Do not assume it carries over by precedent alone.
+Explain the per-task field structure (see below) and how AI-agent-assisted execution should use it. State the task-granularity rule explicitly, don't leave it implicit: **one task per page/feature surface, not per module, architecture section, or schema table**, and each task a vertical slice: it crosses every layer of its surface, is demoable alone, and fits one fresh agent context window: this keeps individual tasks easy to assign/reassign as real issue-tracker issues (GitHub/GitLab) later. If a later build phase supersedes this doc with a new one, restate this rule (and the Provenance convention below) in the new doc's own "How to Use" section. Do not assume it carries over by precedent alone.
 
 ## Phase Goal & Exit Criteria
 Written and confirmed **before any task starts**; fixed for the phase (scope is negotiable, the goal is not).
@@ -25,7 +25,7 @@ State explicitly how the plan degrades if fewer people are available than the nu
 Concrete, numbered rules: schema/shared-resource ownership, branch strategy, shared config/env-var pool, pre-commit/test gating, docs-per-task convention, standing security invariants.
 
 ## Phase 0 / Foundation (if there's a sequential prerequisite)
-Tasks that block everything else. Keep this phase as small as responsibly possible.
+Tasks that block everything else. Exempt from the vertical-slice rules 1 and 2, but each still has an acceptance check. Keep this phase as small as responsibly possible.
 
 ## Track N: [Name]
 **Owner:** [role/person, or "one person"]
@@ -36,7 +36,7 @@ Tasks that block everything else. Keep this phase as small as responsibly possib
 - **Acceptance check:** [a mechanically verifiable check, such as a command to run or a specific observable behavior, not "looks right"]
 - **Interface contract:** [only if this task exposes something another track consumes: the exact shape, published before dependents need it. In a code project, place it at the highest existing seam; see the `codebase-design` skill]
 - **Priority:** `must` (phase goal depends on it) or `nice`
-- **Docs:** `docs/tasks/track-<N>-<slug>/<task-id>/`: track numbers restart each phase; Stage 13 deletes the track folders, so reuse doesn't collide.
+- **Docs:** `docs/tasks/track-<N>-<slug>/<task-id>/`: track numbers restart each phase; Phase closeout deletes the track folders, so reuse doesn't collide.
 - **Issue:** [real tracker issue number (GitHub `#n` / GitLab `#iid`), added once one exists; omit entirely before that point rather than leaving a placeholder that looks like a real reference]
 - **Origin:** *(only if this task has no "Implements" mapping to any architecture doc section, e.g. added directly during a later planning stage.)* What triggered this task and when. Omit this field entirely for tasks that already trace back through "Implements" plus the Task Index below: adding it everywhere would duplicate what the index already gives.
 

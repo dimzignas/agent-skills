@@ -23,6 +23,8 @@ MIT licensed, pinned at commit `49dd158d1076134a641b33efb035946536778336`. Licen
 | `skills/productivity/grilling` | Frontier rounds in Stage 5 | Called |
 | `skills/engineering/codebase-design` | Seam vocabulary and the deletion test; "one adapter is a hypothetical seam" | Called |
 | `skills/engineering/research` | Stage 4 research | Called |
+| `skills/engineering/to-tickets` | Vertical-slice rules in `tasks`: every layer, demoable alone, one fresh context window, prefactoring first, expand-contract for wide refactors | Borrowed |
+| `skills/engineering/retro` | Agent Environment categories in the Phase Retrospective | Borrowed |
 | `skills/engineering/to-spec` | "Test at the highest existing seam" | Borrowed |
 | `skills/engineering/wayfinder` | The "Not yet specified" test (stateable versus answerable) behind the Not Yet Specified section | Borrowed |
 | `skills/productivity/to-questionnaire` | Questionnaire structure for the business-process skeleton (purpose, recipient, how to answer, themed questions most-important-first, answer stubs, closing "Anything else?") | Borrowed, structure followed closely |

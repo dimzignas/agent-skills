@@ -1,6 +1,6 @@
 # Phase Retrospective
 
-Produced at Stage 13 at `docs/retrospectives/phase-<N>.md`. Supersedes the phase's per-task docs. Draft, confirm, *then* reset `docs/learnings.md` and delete the per-task docs. The recorded commit SHA is the backup.
+Produced by the `phase-closeout` skill at `docs/retrospectives/phase-<N>.md`. Supersedes the phase's per-task docs. Draft, confirm, *then* reset `docs/learnings.md` and delete the per-task docs. The recorded commit SHA is the backup.
 
 ```markdown
 # Phase [N] Retrospective
@@ -33,6 +33,12 @@ Pre-deletion commit: `<sha>`: `git show <sha>:docs/tasks/track-<N>-<slug>/<task-
 [Each with where it now lives]
 
 ## What to Change Next Phase
+
+## Agent Environment (optional)
+What made agents' work harder this phase, by category: navigation, automated checks, coding standards, guidance-file bloat, tool economy, no-ops, information access. Each item names a fix. A mechanical violation gets a check, not another guidance line.
+
+| Category | Finding | Fix |
+|---|---|---|
 
 ## Changelog
 | Version | Date | Change |

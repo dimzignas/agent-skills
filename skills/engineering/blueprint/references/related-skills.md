@@ -16,6 +16,10 @@ Install the whole `agent-skills` plugin. `blueprint` on its own lacks the skills
 | Any stage, when a term resolves | `domain-modeling` | Writes `GLOSSARY.md` ([Living Glossary](guideline.md#living-glossary)) |
 | When a decision passes the test | `domain-modeling` | Writes ADRs once the draft containing them is confirmed, normally Stage 7 ([ADR Significance Test](guideline.md#adr-significance-test)) |
 | Stages 7 and 8, code projects | `codebase-design` | Seam vocabulary for Building Block View and interface contracts |
+| Stage 8 | `tasks` | Task breakdown: Phase Goal, vertical-slice tasks, dependencies, Task Index. Also writes Task Completion Records |
+| Stage 9, tasks become issues | `issue-tracking` | Rollout plan, real parent and blocking links |
+| Stage 12 | `agent-guidance` | CLAUDE.md or AGENTS.md. Calls `writing-for-agents` for how to write it |
+| Stage 13, and learnings during a phase | `phase-closeout` | Exit criteria, Carry-over Gate, retrospective, reset and deletion, Learnings Promotion |
 
 ## Not shipped here
 
