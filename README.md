@@ -15,6 +15,17 @@ claude plugin install agent-skills@dimzignas
 
 Private repository: the machine needs git access to it (SSH key or a stored HTTPS credential).
 
+### Update
+
+The plugin does not update on its own. Pull the latest version, then restart Claude Code:
+
+```bash
+claude plugin marketplace update dimzignas
+claude plugin update agent-skills@dimzignas
+```
+
+A skill change ships with a `plugin.json` version bump, so the update sees a new version.
+
 ## Skills
 
 Type `/skill-map` in Claude Code to see what each skill is for and when to reach for it.
