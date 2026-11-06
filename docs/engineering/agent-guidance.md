@@ -20,4 +20,4 @@ Creates or updates the project's `CLAUDE.md` or `AGENTS.md`. It checks which gui
 
 - The file is short, starts with the current phase, and points to detail instead of repeating it.
 - Any genuine gap, such as business process, is named instead of left silent.
-- Nothing was written before you confirmed the draft.
+- Nothing was written before you confirmed the draft, except a draft you asked to have written.

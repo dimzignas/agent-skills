@@ -14,7 +14,9 @@ Runs a gated planning session that takes a project, existing or blank, from a ro
 
 **Why so many gates?** Each documented failure was a known rule skipped, not a missing rule. A gate is a structural stop, so skipping it means overriding it on purpose.
 
-**Does it write files without asking?** No. It drafts in chat and waits for your explicit confirmation. The one exception: a term you confirmed in chat is written to `GLOSSARY.md` straight away.
+**Does it write files without asking?** No. It asks where full drafts go (chat, uncommitted repo files, or elsewhere) and waits for your explicit confirmation. The one exception: a term you confirmed in chat is written to `GLOSSARY.md` straight away.
+
+**Does it follow my repo's doc layout?** It asks. If your layout differs from the skill defaults, it shows both and uses the one you pick.
 
 **What if my answer depends on something nobody has decided?** The item is recorded as an Open Item or Not Yet Specified, and design that depends on it waits. The skill will not fill the gap with a plausible default.
 
