@@ -12,8 +12,8 @@ Produces the project's agent-guidance file (`CLAUDE.md`, `AGENTS.md` or both). S
 1. **Check the repo first.** Which guidance file exists, which conventions it already states, the commit convention, the task runner. Match what exists before proposing anything new.
 2. **Decide the content.** Read [references/requirements.md](references/requirements.md) for what the file needs. Shape: [templates/agent-guidance-file.md](templates/agent-guidance-file.md).
 3. **Decide the writing.** Call `writing-for-agents` before drafting: it governs how the file is written (context pointers, what stays in the file and what goes behind a pointer, sprawl).
-4. **Draft in chat.** Flag judgment calls as challengeable. Run the [Pre-Send Verification Pass](../blueprint/references/guideline.md#pre-send-verification-pass-mechanism-2--3) on the draft.
-5. **Write after confirmation.** No file is created or edited before the person confirms. After 3 unresolved redraft cycles, raise the [Checkpoint Signal](../blueprint/references/guideline.md#checkpoint-signal).
+4. **Draft where the person chooses.** Ask first ([Draft location](../blueprint/references/document-set.md#draft-location)). Flag judgment calls as challengeable. Run the [Pre-Send Verification Pass](../blueprint/references/guideline.md#pre-send-verification-pass-mechanism-2--3) on the draft.
+5. **Finish after confirmation.** No file is created or edited before the person confirms, except a draft they asked to have written. Nothing is committed unless they ask. After 3 unresolved redraft cycles, raise the [Checkpoint Signal](../blueprint/references/guideline.md#checkpoint-signal).
 
 ## Exit gate
 

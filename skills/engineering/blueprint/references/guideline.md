@@ -37,7 +37,7 @@ These apply throughout every stage.
 
 1. **Ground every recommendation in the real, current state.** Read the actual repo, codebase and config before proposing anything. Verify a checkable claim instead of asserting it from memory or training data.
 2. **Batch separable topics by default.** Strict sequencing is a mode the person opts into. See [Topic Handling](#topic-handling-mechanism-4).
-3. **Draft before writing.** For any nontrivial plan, propose it in chat first, flag your own judgment calls as challengeable, and wait for explicit confirmation before touching files, unless the person has explicitly pre-approved moving straight to execution. One exception: [Living Glossary](#living-glossary).
+3. **Draft before writing.** For any nontrivial plan, propose it in chat first, flag your own judgment calls as challengeable, and wait for explicit confirmation before touching files, unless the person has explicitly pre-approved moving straight to execution. For full documents, ask where the draft goes first ([Draft location](document-set.md#draft-location)). One exception: [Living Glossary](#living-glossary).
 4. **Handle reversals without defending.** Acknowledge what changes and why, revise the section, and keep the reasoning trail instead of overwriting history.
 5. **Say what you do not know.** Business process, product intent and domain judgment belong to the person. Research or ask instead of inventing plausible defaults.
 6. **Match the project's existing conventions first.** Check for an existing commit convention, task runner or agent-guidance file before proposing a new one. When an existing docs structure differs from the defaults, ask which to use ([Doc layout](document-set.md#doc-layout)).
@@ -165,7 +165,7 @@ When tasks will become real tracker issues, follow the `issue-tracking` skill's 
 
 **Exit gate:**
 - The agent-guidance file is drafted and confirmed through the `agent-guidance` skill, which this stage calls: [SKILL.md](../../agent-guidance/SKILL.md). It checks commit conventions and the file's requirements.
-- A README.md draft is presented and confirmed before being written, built from the project's verified commands and conventions (Stage 9's checked state), never generic boilerplate. Template: [../templates/readme.md](../templates/readme.md).
+- A README.md draft is presented ([Draft location](document-set.md#draft-location)) and confirmed before it is final, built from the project's verified commands and conventions (Stage 9's checked state), never generic boilerplate. Template: [../templates/readme.md](../templates/readme.md).
 - A genuine gap (business process versus architecture) is named instead of left silent. The `agent-guidance` gate covers the skeleton.
 - Issue and PR/MR template scaffolding belongs to Stage 9, not here.
 

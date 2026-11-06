@@ -13,7 +13,7 @@ Every documented failure came from a *known* rule skipped under conversational m
 
 1. **Ground in the real state.** Read the repo, config and code before proposing. Verify checkable claims instead of recalling them.
 2. **Batch by default.** Sequence only on explicit request ([Topic Handling](references/guideline.md#topic-handling-mechanism-4)).
-3. **Draft before writing.** Propose in chat, flag your judgment calls, get explicit confirmation before creating or editing files.
+3. **Draft before writing.** Propose in chat, flag your judgment calls, get explicit confirmation before creating or editing files. For full documents, [ask where the draft goes](references/document-set.md#draft-location).
 4. **Reopen on reversal.** Re-argue from scratch, update the Changelog, keep the reasoning trail.
 5. **Do not invent business process or product intent.** Say it is undocumented and produce an open-questions doc.
 6. **Match existing conventions first.** Check commit style, task runner and guidance file before proposing new ones. Docs layout is [asked, not assumed](references/document-set.md#doc-layout), when it differs from the defaults.

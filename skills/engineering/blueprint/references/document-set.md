@@ -22,6 +22,10 @@ Read before writing or updating any planning document (Stages 7, 8, 12, 13). Tem
 
 The paths in this file are defaults. If the repo already keeps planning docs in a layout that differs from them, show both side by side and ask which to use: the repo's, the skill's, or a named mix. Do not assume. Record the answer in the Initial Scope Statement and the guidance file. Later stages and skills use it without asking again.
 
+## Draft location
+
+Before the first full document draft in a session, ask where drafts go: chat, repo files left uncommitted, or anywhere else the person names. Do what they choose, and reuse the answer for the session. Until they answer, write no files. Short gates (scope restatement, mechanism choice, questions) stay in chat. Wherever a draft goes, it still needs explicit confirmation, and nothing is committed unless the person asks.
+
 ## Universal conventions
 
 Apply to every document above, except the Decisions Log, Learnings Log, Task Completion Record, ADRs and the glossary. Those are append-only logs, immutable records or living reference files, not versioned docs, and carry no metadata block or Changelog.

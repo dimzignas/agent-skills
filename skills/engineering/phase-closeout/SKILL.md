@@ -21,7 +21,7 @@ Every `must` task is closed, or the person explicitly declares the phase over.
 6. Sweep live docs for `docs/tasks/track-` references, as in [Stage 11](../blueprint/references/guideline.md#stage-11-final-consistency-sweep), and report the result. The historical task breakdown gets a one-line note pointing at the SHA. Tracker issue bodies may keep the dead path, since the retrospective records the SHA.
 7. Promote durable rules to the agent-guidance file (call `agent-guidance`) and update its current-phase section.
 
-Paths are defaults: use the recorded [doc layout](../blueprint/references/document-set.md#doc-layout), and ask if none is recorded.
+Paths are defaults: use the recorded [doc layout](../blueprint/references/document-set.md#doc-layout), and ask if none is recorded. Ask where the retrospective draft goes ([Draft location](../blueprint/references/document-set.md#draft-location)).
 
 Templates: [phase-retrospective.md](templates/phase-retrospective.md), [learnings-log.md](templates/learnings-log.md). The Completion Record template belongs to [tasks](../tasks/templates/task-completion-record.md).
 
