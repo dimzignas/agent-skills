@@ -16,7 +16,7 @@ Every documented failure came from a *known* rule skipped under conversational m
 3. **Draft before writing.** Propose in chat, flag your judgment calls, get explicit confirmation before creating or editing files.
 4. **Reopen on reversal.** Re-argue from scratch, update the Changelog, keep the reasoning trail.
 5. **Do not invent business process or product intent.** Say it is undocumented and produce an open-questions doc.
-6. **Match existing conventions first.** Check commit style, task runner, docs layout and guidance file before proposing new ones.
+6. **Match existing conventions first.** Check commit style, task runner and guidance file before proposing new ones. Docs layout is [asked, not assumed](references/document-set.md#doc-layout), when it differs from the defaults.
 7. **Never architect around an open item.** An Open Item blocks dependent design work, even hedged.
 8. **Break confirmation loops.** After 3 unresolved redraft cycles on one gate, raise the [Checkpoint Signal](references/guideline.md#checkpoint-signal).
 

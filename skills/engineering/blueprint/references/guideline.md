@@ -40,7 +40,7 @@ These apply throughout every stage.
 3. **Draft before writing.** For any nontrivial plan, propose it in chat first, flag your own judgment calls as challengeable, and wait for explicit confirmation before touching files, unless the person has explicitly pre-approved moving straight to execution. One exception: [Living Glossary](#living-glossary).
 4. **Handle reversals without defending.** Acknowledge what changes and why, revise the section, and keep the reasoning trail instead of overwriting history.
 5. **Say what you do not know.** Business process, product intent and domain judgment belong to the person. Research or ask instead of inventing plausible defaults.
-6. **Match the project's existing conventions first.** Check for an existing commit convention, task runner, docs structure or agent-guidance file before proposing a new one.
+6. **Match the project's existing conventions first.** Check for an existing commit convention, task runner or agent-guidance file before proposing a new one. When an existing docs structure differs from the defaults, ask which to use ([Doc layout](document-set.md#doc-layout)).
 7. **Never architect around an open item.** See [Mechanism 6](#mechanism-6-dont-architect-around-an-open-item). An unresolved question (an Open Item or a Not Yet Specified item) anywhere in the confirmed record blocks concrete design work that depends on it, even hedged, even "just as a starting point."
 8. **Do not let a confirmation loop run forever.** See [Checkpoint Signal](#checkpoint-signal). An endlessly revising, ungrounded discussion is a quality risk: the longer it runs without landing, the likelier a plausible but unverified answer fills the gap.
 
@@ -52,7 +52,7 @@ Stage 6 is a standing, cross-cutting pattern that can trigger from any other sta
 
 **Entry:** the start of any planning session, before technical discussion begins.
 
-**Exit gate:** real files read (existing project), or a confirmed 5W+1H draft (greenfield). Paths, sizing and the inline inconsistency rule: [stage-1-elicitation.md](stage-1-elicitation.md). Also check for an existing `GLOSSARY.md`, `docs/adr/` and docs layout, and record any location override ([Living Glossary](#living-glossary)). All paths converge into Stage 2.
+**Exit gate:** real files read (existing project), or a confirmed 5W+1H draft (greenfield). Paths, sizing and the inline inconsistency rule: [stage-1-elicitation.md](stage-1-elicitation.md). Also check for an existing `GLOSSARY.md`, `docs/adr/` and docs layout, record any location override ([Living Glossary](#living-glossary)), and ask about any layout difference ([Doc layout](document-set.md#doc-layout)). All paths converge into Stage 2.
 
 ### Stage 2: Scope Restatement & Confirmation
 
