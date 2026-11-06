@@ -16,6 +16,7 @@ Every skill in the `agent-skills` plugin, and when to reach for it. This map onl
 | [tasks](../../engineering/tasks/SKILL.md) | Turning a confirmed architecture doc into a task breakdown, starting a new phase's breakdown, or writing a task completion record | model |
 | [agent-guidance](../../engineering/agent-guidance/SKILL.md) | Creating, updating or auditing CLAUDE.md or AGENTS.md | model |
 | [phase-closeout](../../engineering/phase-closeout/SKILL.md) | Closing a build phase, or promoting a learning during one | model |
+| [build-loop-setup](../../engineering/build-loop-setup/SKILL.md) | Generating or updating the file a project attaches to run a task with plan gates, delegation and QC/QA | user |
 | [codebase-design](../../engineering/codebase-design/SKILL.md) | Designing a module's interface, seams or depth | model |
 | [domain-modeling](../../engineering/domain-modeling/SKILL.md) | Pinning down terminology (`GLOSSARY.md`) or recording a hard-to-reverse decision (ADR) | model |
 | [research](../../engineering/research/SKILL.md) | Answering a question from primary sources into one cited file | model |
@@ -39,7 +40,7 @@ Every skill in the `agent-skills` plugin, and when to reach for it. This map onl
 ## Typical flows
 
 - **Planning a project:** `blueprint`, which calls `research`, `grilling` and `domain-modeling` as it goes, then `tasks`, `issue-tracking`, `agent-guidance`. At the end of each phase, `phase-closeout`, then `tasks` again for the next phase.
-- **Building a task:** `tdd`, then `pr`, with `issue-tracking` for the issue and PR metadata.
+- **Building a task:** `tdd`, then `pr`, with `issue-tracking` for the issue and PR metadata. For a gated, delegated run, generate the file once with `build-loop-setup`, then attach it per task.
 - **Writing docs:** `writemd` for a Markdown file a person reads, `writing-for-agents` for one an agent reads.
 
 Related skills not shipped in this plugin: [blueprint's related-skills list](../../engineering/blueprint/references/related-skills.md#not-shipped-here).

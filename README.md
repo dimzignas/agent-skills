@@ -36,6 +36,7 @@ Type `/skill-map` in Claude Code to see what each skill is for and when to reach
 | [tasks](skills/engineering/tasks/SKILL.md) | [docs](docs/engineering/tasks.md) | own |
 | [agent-guidance](skills/engineering/agent-guidance/SKILL.md) | [docs](docs/engineering/agent-guidance.md) | own |
 | [phase-closeout](skills/engineering/phase-closeout/SKILL.md) | [docs](docs/engineering/phase-closeout.md) | own |
+| [build-loop-setup](skills/engineering/build-loop-setup/SKILL.md) | [docs](docs/engineering/build-loop-setup.md) | own |
 | [issue-tracking](skills/tracking/issue-tracking/SKILL.md) | [docs](docs/tracking/issue-tracking.md) | own |
 | [writemd](skills/productivity/writemd/SKILL.md) | [docs](docs/productivity/writemd.md) | own |
 | [skill-map](skills/meta/skill-map/SKILL.md) | [docs](docs/meta/skill-map.md) | own |
