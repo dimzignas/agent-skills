@@ -34,6 +34,15 @@ Use it for a shared contract change, three or more areas, a data migration, or a
 
 **Why does it not use `/loop`?** Every item waits for your OK, so your reply moves the work. In one test, a `/loop` waiting at a gate never woke up. The record holds state, so you can resume in a new session.
 
+## Limitations
+
+- Rule re-reads are voluntary. The agent cannot reliably detect compaction, so the rules are re-read at every item.
+- Generated files get template fixes only when you run the skill again.
+- Nothing reads the run log automatically. `phase-closeout` does not use it yet, so review it by hand.
+- The heavy mode cost is an estimate from its stage tables, not from real use.
+- Dropping `/loop` rests on one test. The design does not depend on it, because your reply drives the work.
+- Attended only. Every item needs a person, and unattended runs are not supported.
+
 ## It's working if
 
 - No file is edited before an OK at the plan gate.
