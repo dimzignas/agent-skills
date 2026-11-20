@@ -30,6 +30,8 @@ Use it for a shared contract change, three or more areas, a data migration, or a
 
 **Do plugin updates change my files?** No. Run the skill again to get template changes.
 
+**Which tracker tool does it use?** The one you pick, for GitHub or GitLab: a CLI (`gh`, `glab`), an MCP server, or one of each for reads and writes. It detects the host from the git remote and records the tool names and the token variable name, never the token. Permission rules for write commands are offered, not required.
+
 **When does it commit?** One local commit per passed item, after your OK. It never pushes without your go-ahead.
 
 **Why does it not use `/loop`?** Every item waits for your OK, so your reply moves the work. In one test, a `/loop` waiting at a gate never woke up. The record holds state, so you can resume in a new session.
