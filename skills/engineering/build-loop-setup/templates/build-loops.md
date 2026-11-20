@@ -16,7 +16,10 @@ To resume, do the same (see "Resume"). Your reply at each plan gate moves the wo
 - **Branch:** {{branch-pattern}}, off `{{base-branch}}`, with `--no-track`
 - **Record:** {{record-location}}
 - **Read at setup:** {{setup-reading}}
-- **Tracker tool:** {{tracker-tool}}
+- **Tracker host:** {{tracker-host}}
+- **Tracker reads:** {{tracker-read}}
+- **Tracker writes:** {{tracker-write}}
+- **Token variable:** {{tracker-token}}
 - **Models:** {{models}}
 - **Heavy mode file:** {{heavy-file-or-none}}
 
@@ -53,9 +56,9 @@ If a record exists, skip Setup. Check out its branch and read `git status`. Repo
 
 ### Setup (once per task)
 
-1. Read the files under "Read at setup", the task entry and what it implements. The issue line may be labelled `Issue` or `GitHub Issue`. If the task has no issue, ask before continuing.
+1. Read the files under "Read at setup", the task entry and what it implements. The issue line may carry any label, such as `Issue` or `GitHub Issue`. If the task has no issue, ask before continuing.
 2. Stop and ask if the task is deferred, or if the QC command is `none yet`.
-3. Confirm every blocker is closed, by live lookup. Apply any setup checks under "Plan gate and setup additions".
+3. Confirm every blocker is closed, by live lookup with the tracker tools above. Prefer structured output with only the fields needed (for example `--json` with `--jq` for `gh`). If a call fails, use the other tool listed, or ask. If the tracker is `none`, ask. Apply any setup checks under "Plan gate and setup additions".
 4. Re-verify the task's scope against current source. Record any drift.
 5. If the task has any of these, propose heavy mode: a shared contract change, three or more areas touched, a data migration, an auth or data-access boundary. If the heavy mode file is missing, say so and offer to generate it with `build-loop-setup`. The person decides.
 6. Show the planned branch, the record, and numbered acceptance items (split the task's acceptance check if it is one sentence). Wait for an OK. Then branch off an up-to-date base.
@@ -91,13 +94,13 @@ If a record exists, skip Setup. Check out its branch and read `git status`. Repo
 
 ### Close-out (after every item has a pass result)
 
-Each push, PR and merge needs the person's go-ahead.
+Each push, change request and merge needs the person's go-ahead.
 
 1. Commit remaining work, with docs separate. Regroup checkpoint commits by intent only with the person's OK.
 2. Write the task's completion record. Anything a later task must know goes where that task will read it.
 3. Follow "Close-out steps".
 4. Push with an explicit refspec, then confirm with `git ls-remote`.
-5. Open the PR using the `pr` and `issue-tracking` skills, with `Closes #<issue>`. Unchecked boxes stay unchecked, with a reason, and each deferred live step is listed.
+5. Open the change request (PR or MR) using the `pr` and `issue-tracking` skills, with the host's closing keyword for the issue. Unchecked boxes stay unchecked, with a reason, and each deferred live step is listed.
 6. After merge, confirm the issue closed and delete the branch.
 
 ### Stop rules
@@ -105,7 +108,7 @@ Each push, PR and merge needs the person's go-ahead.
 - A plan gate, live test or checkpoint OK is waiting for the person.
 - A blocker needs a decision, or the task is deferred.
 - An item failed three attempts.
-- Every item is checked. Report, listing deferred live steps. The PR opens only after any required live test and the person's OK.
+- Every item is checked. Report, listing deferred live steps. The change request opens only after any required live test and the person's OK.
 
 ### Run log
 
