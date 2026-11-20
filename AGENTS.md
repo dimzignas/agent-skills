@@ -41,4 +41,5 @@ No em-dashes in any prose: skills, docs, `README.md`, comments. Rewrite the sent
 
 ## Commands
 
+- `git config core.hooksPath .githooks` once per clone. The `pre-push` hook runs `scripts/check.py`. CI runs only on pull requests and by hand, because GitHub Actions minutes are limited.
 - `claude plugin validate .` after touching either manifest. One warning is expected: root `CLAUDE.md` is not loaded as plugin context. Fix anything else.
