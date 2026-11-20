@@ -1,0 +1,3 @@
+#!/bin/sh
+# Run the repo checks before every push. Skip with git push --no-verify.
+exec python3 scripts/check.py
