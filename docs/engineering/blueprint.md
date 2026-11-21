@@ -16,7 +16,7 @@ Runs a gated planning session that takes a project, existing or blank, from a ro
 
 **Does it write files without asking?** No. It asks where full drafts go (chat, uncommitted repo files, or elsewhere) and waits for your explicit confirmation. The one exception: a term you confirmed in chat is written to `GLOSSARY.md` straight away.
 
-**Does it follow my repo's doc layout?** It asks. If your layout differs from the skill defaults, it shows both and uses the one you pick.
+**Does it follow my repo's doc layout?** It asks, before the first full draft, even if the session started from an existing handoff note. If your layout differs from the skill defaults, it shows a table per document type and uses the one you pick for each.
 
 **What if my answer depends on something nobody has decided?** The item is recorded as an Open Item or Not Yet Specified, and design that depends on it waits. The skill will not fill the gap with a plausible default.
 

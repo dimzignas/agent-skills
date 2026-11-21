@@ -1,6 +1,6 @@
 # Guideline: Architecture & Task-Planning Sessions
 
-> **Version:** 3.2.0 · **Last updated:** 2026-11-01 · **Status:** Approved, supersedes v3.1.0
+> **Version:** 3.2.1 · **Last updated:** 2026-11-21 · **Status:** Approved, supersedes v3.2.0
 
 Every stage below has an entry condition, an exit gate, and a named link back to the kind of failure it exists to prevent, drawn from real planning sessions and described generically. Skipping a step means overriding a gate, not forgetting a principle. Applies to any project that needs an architecture doc, a task breakdown and an agent-guidance file, on any stack.
 
@@ -115,6 +115,7 @@ Stage 6 is a standing, cross-cutting pattern that can trigger from any other sta
 **Entry:** enough decisions have accumulated that a real document is needed, not only chat answers.
 
 **Exit gate:** the draft cannot be presented until it:
+- has its [doc layout](document-set.md#doc-layout) confirmed, or no difference from the defaults was found, with the answer recorded in the Initial Scope Statement. A session that skipped Stage 1 still owes this check;
 - passed the [Pre-Send Verification Pass](#pre-send-verification-pass-mechanism-2--3), both lenses, covering any `docs/adr/` and `GLOSSARY.md` content drafted alongside;
 - opens with the Initial Scope Statement, verbatim or lightly cleaned;
 - gives every Details section a non-empty **Origin** field (see [Mechanism 1](#mechanism-1-lightweight-requirements-traceability)).
@@ -291,6 +292,7 @@ In all three: update the relevant document's Changelog with what changed and why
 
 | Version | Date | Change |
 |---|---|---|
+| 3.2.1 | 2026-11-21 | Stage 7's exit gate now requires the doc layout to be confirmed. Why: in a real session that began from a handoff note, Stage 1 was skipped, so its layout check never ran, and the architecture doc was compiled in the repo's layout without asking. Added a per-document layout table and a migration rule to `document-set.md`. |
 | 3.2.0 | 2026-11-01 | Split three stages into their own skills, with no gate removed: Stage 8 into `tasks`, Stage 12's guidance file into `agent-guidance`, Stage 13 plus the Carry-over Gate and Learnings Promotion into `phase-closeout`. Why: each is used on its own (a new task breakdown, a CLAUDE.md update, a closeout), and loading all thirteen stages for one of them wasted context. This skill keeps the stage table and calls each skill at its stage. Added vertical-slice task rules to `tasks` (constraints on the six fields, Foundation tasks exempt) and an optional Agent Environment section to the retrospective, both borrowed from mattpocock/skills (see `sources.md`). |
 | 3.1.0 | 2026-10-21 | Added mechanisms borrowed from mattpocock/skills (see `sources.md`), with no gate removed. Frontier Rounds are the asking rule for Stage 5, so Stage 5's exit gate now also requires an empty frontier with the person's confirmation. Why: batching answers said nothing about how to ask, and a recommended answer on business process could settle intent nobody decided, so the rounds carry a guard that routes those to "your call". Living Glossary and ADR Significance Test delegate to `domain-modeling`: a root `GLOSSARY.md`, and ADRs as immutable separate files that replace the inline Nygard entries in section 8. The glossary has one exception to draft-before-writing, since a term confirmed in chat confirms its line. New architecture doc section, Not Yet Specified, blocks dependent design like an Open Item (Mechanism 6 and Principle 7 now say so). Added seam tests to Building Block View and the interface contract, a questionnaire structure for the business-process skeleton, and calls to `research` and `deep-research` in Stage 4. |
 | 3.0.0 | 2026-10-21 | Restructured by progressive disclosure, with no change to any gate. SKILL.md was a second copy of this guideline and carried the same rules in four places. It is now the always-loaded gate table, and everything else loads on the stage that needs it: Stage 1 detail moved to `stage-1-elicitation.md`, the document table and conventions to `document-set.md`, the agent-guidance requirements to `agent-guidance-requirements.md`, the external standards to `sources.md`, and each document template to its own file under `templates/`. Collaboration Rules was removed because every line duplicated a core principle. The checklist moved to SKILL.md as a compact closing check, one line per gate. Core Principle numbering now matches SKILL.md (open item is 7, confirmation loop is 8). Stage 9's rollout plan and its Issue Tracker Rollout Plan template moved to the `issue-tracking` skill. All prose rewritten without em-dashes. |

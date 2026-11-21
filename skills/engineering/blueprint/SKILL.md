@@ -32,7 +32,7 @@ Stage 6 is cross-cutting: it fires from any stage when a premise changes.
 | 4 | Deep Research | Question too broad for memory, or deferred by Mechanism 6 | Structured artifact, checked against the Scope Statement before use as settled |
 | 5 | Iterative Discussion | Open questions remain | Every topic answered; asking runs in frontier rounds via `grilling`, ending with an empty frontier and the person's confirmation |
 | 6 | Scope-Driven Reconsideration | Any stage, premise changes | Decision re-argued from scratch; Scope Statement superseded with a dated note if affected |
-| 7 | Document Compilation | Enough decisions accumulated | Pre-Send Verification Pass; opens with the Scope Statement; every Details section has Origin; person explicitly confirms |
+| 7 | Document Compilation | Enough decisions accumulated | Doc layout confirmed; Pre-Send Verification Pass; opens with the Scope Statement; every Details section has Origin; person explicitly confirms |
 | 8 | Task/Execution Planning | Stage 7 doc confirmed; phase > 1 also needs Stage 13 done | Run the `tasks` skill: its [exit gate](../tasks/SKILL.md#exit-gate) passed (Phase Goal, vertical-slice six-field tasks, real dependencies, every section mapped or deferred) |
 | 9 | Repo-Alignment | Person asks to commit docs | Readiness and existing conventions checked on disk; real issues only via a confirmed [rollout plan](../../tracking/issue-tracking/references/rollout-plan.md) |
 | 10 | Scope-Correction Pass | Late fact invalidates a premise | Audit of every prior decision (keep, revise, discard) before any file is touched |
@@ -65,6 +65,7 @@ Run before calling a session or phase done. Each line names the gate it audits.
 - [ ] Broad questions went to research instead of a guess; checkable claims were verified, not recalled ([Stage 4](references/guideline.md#stage-4-deep-research))
 - [ ] Batching followed unless sequencing was requested ([Topic Handling](references/guideline.md#topic-handling-mechanism-4))
 - [ ] Security-adjacent decisions were verified, not only labeled ([Mechanism 5](references/guideline.md#mechanism-5-ai-caution-note-security-adjacent-decisions))
+- [ ] Doc layout confirmed before the first full draft, even if Stage 1 was skipped ([Doc layout](references/document-set.md#doc-layout))
 - [ ] Every draft passed the Pre-Send Verification Pass; every Details section has Origin ([Stage 7](references/guideline.md#stage-7-document-compilation))
 - [ ] Task breakdown: Phase Goal first, six-field tasks with Priority, real dependency analysis, Origin on orphans, Provenance table if renumbered ([`tasks` gate](../tasks/SKILL.md#exit-gate))
 - [ ] Architecture and business process separated when they are different questions ([skeleton](templates/business-process-skeleton.md))
