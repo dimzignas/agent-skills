@@ -14,13 +14,29 @@ Runs a gated planning session that takes a project, existing or blank, from a ro
 
 **Why so many gates?** Each documented failure was a known rule skipped, not a missing rule. A gate is a structural stop, so skipping it means overriding it on purpose.
 
-**Does it write files without asking?** No. It asks where full drafts go (chat, uncommitted repo files, or elsewhere) and waits for your explicit confirmation. The one exception: a term you confirmed in chat is written to `GLOSSARY.md` straight away.
+**Does it write files without asking?** No. It asks where full drafts go (chat, uncommitted repo files, or elsewhere) and waits for your explicit confirmation. The one exception: a term you confirmed in chat is written to `GLOSSARY.md` straight away, unless you chose chat for drafts or there is no repo.
 
-**Does it follow my repo's doc layout?** It asks, before the first full draft, even if the session started from an existing handoff note. If your layout differs from the skill defaults, it shows a table per document type and uses the one you pick for each.
+**Does it follow my repo's doc layout?** It asks, before the first full draft, even if the session started from an existing handoff note. If your layout differs from the skill defaults, it shows one table, a row per document type, and uses the one you pick for each.
+
+**What if I answer the layout question late?** If docs are already written to files in the other layout, the skill relays them out first, as a draft you confirm, before any other doc edit. If nothing is written yet, it drafts in your layout and queues any migration as a task.
+
+**Can I start from a handoff note?** Yes. Before stopping mid-plan, the skill writes each gate into the note as passed, owed, waived by you, or not applicable. A session that starts from it runs the owed gates first. Without that list, it names the gates it will rely on and tells you which are unverified.
+
+**In what order does it finish?** Repo alignment, then the consistency sweep, then the guidance file, each where it applies. A step with nothing to do is recorded as not applicable.
+
+**Whose versioning rule wins?** Yours. If your guidance file sets its own version or Changelog rule, the skill follows it instead of its defaults.
 
 **What if my answer depends on something nobody has decided?** The item is recorded as an Open Item or Not Yet Specified, and design that depends on it waits. The skill will not fill the gap with a plausible default.
 
 **Do I need the other skills installed?** Yes, install the whole plugin. `blueprint` calls `research`, `grilling`, `domain-modeling`, `codebase-design`, `tasks`, `issue-tracking`, `agent-guidance` and `phase-closeout`.
+
+## Limitations
+
+- A handoff note with no gate list makes the next session re-run the gates it relies on.
+- A breakdown made without `tasks` has no Priority field. At closeout every task counts as `must` and must be finished, reclassified with a reason, or recorded under a missed goal.
+- Stage 7 starts on judgment ("enough decisions accumulated"). Open Items and the open-item rule catch a compile that starts too early.
+- The Pre-Send Verification Pass is an internal check, not shown to you.
+- Stage 3 compares named options before a mechanism locks, which can feel like ceremony if you have already decided.
 
 ## It's working if
 

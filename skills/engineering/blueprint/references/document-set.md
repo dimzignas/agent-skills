@@ -20,7 +20,7 @@ Read before writing or updating any planning document (Stages 7, 8, 12, 13). Tem
 
 ## Doc layout
 
-The paths in this file are defaults. If the repo already keeps planning docs in a layout that differs from them, show both side by side and ask which to use: the repo's, the skill's, or a named mix. Do not assume. Record the answer in the Initial Scope Statement and the guidance file. Later stages and skills use it without asking again.
+The paths in this file are defaults. If the repo already keeps planning docs in a layout that differs from them, show both side by side and ask which to use: the repo's, the skill's, or a named mix. Do not assume. Record the answer as a dated Doc layout note under the Initial Scope Statement (an addendum, not a supersede) and in the handoff note. Always write the note, as "skill defaults" when there is no difference. An answer given before the Scope Statement exists stays in chat and the handoff note, and is attached when Stage 2 saves the statement. Stage 12 copies it into the guidance file. Later stages and skills look for it in this session's chat, then the guidance file, then the architecture doc, then the handoff note, and use it without asking again.
 
 The choice is per document type, so show a table and take one answer per row:
 
@@ -28,7 +28,7 @@ The choice is per document type, so show a table and take one answer per row:
 |---|---|---|---|
 | (one row per differing document, for example ADRs, glossary, retrospective, per-task notes) | | | repo, skill or mix |
 
-The same applies to names, such as the word for a work period. If the answer moves a document that the repo keeps elsewhere (for example ADRs kept inline in the architecture doc, where the skill uses `docs/adr/` files), record the decision now and queue the migration as a task in the next breakdown. Do not move files during the planning session.
+The same applies to names, such as the word for a work period. If the answer moves a document that the repo keeps elsewhere (for example ADRs kept inline in the architecture doc, where the skill uses `docs/adr/` files), record the decision now. If no document is compiled yet, compile in the chosen layout and queue any migration of older files as a task in the next breakdown. If a document is already compiled to files in the other layout, do the relayout first, before any other edit to the documents, because every later reference to the old paths adds to the rework. Show the relayout as a draft and wait for confirmation like any other edit. Discussion can continue in chat meanwhile, and file edits wait for the relayout. A draft that exists only in chat has no files to move.
 
 This check is owed before the first full document draft, even when Stage 1 was skipped. Ask it in the same turn as the draft location question below if it is still open.
 
@@ -38,7 +38,7 @@ Before the first full document draft in a session, ask where drafts go: chat, re
 
 ## Universal conventions
 
-Apply to every document above, except the Decisions Log, Learnings Log, Task Completion Record, ADRs and the glossary. Those are append-only logs, immutable records or living reference files, not versioned docs, and carry no metadata block or Changelog.
+Apply to every document above, except the Decisions Log, Learnings Log, Task Completion Record, ADRs, the glossary, the README and the agent-guidance file. Those are append-only logs, immutable records or living reference files, not versioned docs, and carry no metadata block or Changelog.
 
 - **Metadata block** (version, last-updated date, status) at the very top.
 - **Changelog table** at the bottom. Every entry explains *why* something changed, not only *that* it changed.
@@ -46,5 +46,5 @@ Apply to every document above, except the Decisions Log, Learnings Log, Task Com
 - **Cross-reference by name and section** instead of duplicating content across documents.
 - **Mark unconfirmed or placeholder values as unconfirmed.** A plausible-looking example value must never read as settled fact. When a downstream task depends on an unconfirmed value, block that task explicitly instead of letting it proceed against a guess. This is [Mechanism 6](guideline.md#mechanism-6-dont-architect-around-an-open-item) at document level: an Open Item in one document is never quietly treated as resolved in another.
 - **Cite only what was verified** (a search, a fetched doc) in References.
-- **Semantic versioning** (MAJOR.MINOR.PATCH) for doc versions. MINOR for a genuine decision (a new, changed or reversed choice, an Open Item resolved). PATCH for a non-decision correction a reader should still know about (a wrong command or value fixed). MAJOR when it is effectively a different document. A typo or cross-reference fix gets **no bump and no Changelog row**, only a mention in the commit message, matching the agent-guidance file's version-bump rule.
+- **Semantic versioning** (MAJOR.MINOR.PATCH) for doc versions. MINOR for a genuine decision (a new, changed or reversed choice, an Open Item resolved). PATCH for a non-decision correction a reader should still know about (a wrong command or value fixed). MAJOR when it is effectively a different document. A typo or cross-reference fix gets **no bump and no Changelog row**, only a mention in the commit message. A project rule that differs from these defaults wins (for example, fold revisions into an unmerged version with no new row). Check the project's guidance file before telling the person a Changelog row is needed.
 - **The architecture doc opens with the Stage 2 Initial Scope Statement**, confirmed and dated, not a paraphrase written fresh at compile time. This preserves the reasoning trail.

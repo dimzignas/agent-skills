@@ -1,6 +1,6 @@
 # Task Breakdown
 
-One file per build phase: `docs/tasks-<project>-phase-<N>.md`. For phase > 1 it starts only after the architecture doc is re-confirmed (or version-bumped), seeded by re-pitching the prior phase's Carry-over Log and its retrospective's "What to Change Next Phase". The prior phase's file stays as a historical record (never deleted); after Stage 13 its `Docs:` paths resolve via the SHA recorded in that phase's retrospective.
+One file per build phase: `docs/tasks-<project>-phase-<N>.md`. For phase > 1 it starts only after the architecture doc is re-confirmed (and version-bumped if it changed, unless the project's own versioning rule says otherwise), seeded by re-pitching the prior phase's Carry-over Log and its retrospective's "What to Change Next Phase". The prior phase's file stays as a historical record (never deleted); after Stage 13 its `Docs:` paths resolve via the SHA recorded in that phase's retrospective.
 
 ```markdown
 # [Project] Task Breakdown & Parallel Execution Plan

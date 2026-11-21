@@ -25,8 +25,8 @@ Ask which path applies, as a structured choice that always leaves room for free 
 
 ## Path C: greenfield, needs elicitation
 
-- Before any content question, ask one meta-question: batch a few questions together, or one at a time? Use the structured-choice tool.
-- Elicit 5W+1H in the chosen mode, batched sensibly: never all six in one round.
+- Batch a few questions per round by default. Go one at a time only if the person asks.
+- Elicit 5W+1H batched sensibly: never all six in one round.
 - Exit: same as Path B.
 
 ## Inline inconsistency flagging (all paths)
@@ -35,7 +35,7 @@ When an answer contradicts or surprises what is already established, not only wh
 
 ## Domain files
 
-Check for an existing `GLOSSARY.md`, `docs/adr/` and docs layout. Record any location that differs from the defaults (root `GLOSSARY.md`, `docs/adr/`). Stage 12 writes the override into the agent-guidance file.
+Check for an existing `GLOSSARY.md`, `docs/adr/` and docs layout. Ask about any layout difference ([Doc layout](document-set.md#doc-layout)). Hold the answer in chat and the handoff note until Stage 2 saves the Scope Statement, then attach it there. Record any location that differs from the defaults (root `GLOSSARY.md`, `docs/adr/`). Stage 12 writes the override into the agent-guidance file.
 
 ## Exit
 

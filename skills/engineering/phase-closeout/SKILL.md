@@ -15,19 +15,19 @@ Every `must` task is closed, or the person explicitly declares the phase over.
 
 1. Each Phase Goal exit criterion is checked, pass or fail recorded.
 2. Every unfinished task passed the [Carry-over Gate](#carry-over-gate) and sits in the Carry-over Log.
-3. The Phase Retrospective (`docs/retrospectives/phase-<N>.md`) is compiled from `docs/learnings.md` and the Completion Records. Every "What's left" item and unchecked live-verification box lands in its Outstanding section or is carried as an Open Item into the next phase. It records the pre-deletion commit SHA (`git show <sha>:docs/tasks/...` recovers any per-task doc).
+3. The Phase Retrospective (`docs/retrospectives/phase-<N>.md`) is compiled from `docs/learnings.md` and the Completion Records. Every "What's left" item and unchecked live-verification box lands in its Outstanding section or is carried as an Open Item into the next phase. It records the pre-deletion commit SHA (`git show <sha>:docs/tasks/...` recovers any per-task doc). Before drafting, offer to commit any uncommitted per-task docs so that SHA exists. If the person declines, the draft records "no recovery SHA", and with no git it records "no git".
 4. The person explicitly confirms the retrospective. Nothing is reset or deleted before this. After 3 unresolved redraft cycles, raise the [Checkpoint Signal](../blueprint/references/guideline.md#checkpoint-signal).
-5. Only then: reset `docs/learnings.md` and delete the phase's per-task docs (`docs/tasks/track-*/`). Never delete ADRs or `GLOSSARY.md`: they outlive the phase.
+5. Only then: reset `docs/learnings.md` and delete the phase's per-task docs (`docs/tasks/track-*/`). Delete docs that are still uncommitted only with the person's explicit consent, given when they confirmed the retrospective. With no git, skip the deletion and record why. Never delete ADRs or `GLOSSARY.md`: they outlive the phase.
 6. Sweep live docs for `docs/tasks/track-` references, as in [Stage 11](../blueprint/references/guideline.md#stage-11-final-consistency-sweep), and report the result. The historical task breakdown gets a one-line note pointing at the SHA. Tracker issue bodies may keep the dead path, since the retrospective records the SHA.
 7. Promote durable rules to the agent-guidance file (call `agent-guidance`) and update its current-phase section.
 
-Paths are defaults: use the recorded [doc layout](../blueprint/references/document-set.md#doc-layout), and ask if none is recorded. Ask where the retrospective draft goes ([Draft location](../blueprint/references/document-set.md#draft-location)).
+Paths are defaults: use the recorded [doc layout](../blueprint/references/document-set.md#doc-layout) (this session's chat counts), and ask if none is recorded. Ask where the retrospective draft goes, unless already answered this session ([Draft location](../blueprint/references/document-set.md#draft-location)).
 
 Templates: [phase-retrospective.md](templates/phase-retrospective.md), [learnings-log.md](templates/learnings-log.md). The Completion Record template belongs to [tasks](../tasks/templates/task-completion-record.md).
 
 ## Carry-over Gate
 
-A task leaves the phase only if its Priority is `nice`, or it is reclassified from `must` with a written reason confirming the phase goal still holds. Otherwise the phase is not done. Every carry-over goes into the task breakdown's Carry-over Log. Carried-over work is re-pitched in the next phase's `tasks` run, never auto-inherited: it competes for scope like any new work (Shape Up's circuit breaker).
+A task with no Priority counts as `must`. A task leaves the phase only if its Priority is `nice`, or it is reclassified from `must` with a written reason confirming the phase goal still holds, or the person declares the goal missed, recorded as a failed exit criterion with the reason. Otherwise the phase is not done. Every carry-over goes into the task breakdown's Carry-over Log. Carried-over work is re-pitched in the next phase's `tasks` run, never auto-inherited: it competes for scope like any new work (Shape Up's circuit breaker).
 
 ## Learnings Promotion
 

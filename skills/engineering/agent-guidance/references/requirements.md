@@ -2,7 +2,7 @@
 
 Read before drafting CLAUDE.md or AGENTS.md (any request to create or update one). Shape: [../templates/agent-guidance-file.md](../templates/agent-guidance-file.md).
 
-For the file to keep an agent aligned across a multi-phase or multi-person project, it generally needs the items below.
+For the file to keep an agent aligned across a multi-phase or multi-person project, it generally needs the items below. Where the project's checked convention differs from an item, the project wins. Name the conflict in the draft.
 
 **Which file.** Ask whether to produce `CLAUDE.md`, `AGENTS.md`, or both. Claude Code reads `CLAUDE.md` natively, not `AGENTS.md` (confirmed against Anthropic's docs on 2026-08-28; re-verify if much time has passed). When both are wanted, `CLAUDE.md` starts with `@AGENTS.md` (import) and adds Claude-specific content below it, or is a symlink to `AGENTS.md` when there is none.
 
@@ -22,7 +22,8 @@ For the file to keep an agent aligned across a multi-phase or multi-person proje
   - Surface the AI-attribution trailer (for example `Co-Authored-By: Claude...`) as an explicit question. Some conventions reject it, so default neither way.
   - State a `type(scope):` header as a followed convention even when tooling does not enforce it. "Not enforced" must not read as "not a convention."
 - **A branch-naming and lifecycle convention**, when feature branches are used: the naming pattern, the base branch, and whether merged branches are deleted (locally and on origin). State what exists. Propose `<type>/<short-slug>` only when nothing does.
-- **Doc version-bump discipline:** bump an architecture or task-breakdown doc only for a genuine decision (a new, changed or reversed choice, or a resolved Open Item). A typo or cross-reference fix gets no bump and no Changelog row, only a mention in the commit. Without this rule, versions churn on trivial edits.
+- **Doc version-bump discipline:** bump a versioned planning doc MINOR for a genuine decision (a new, changed or reversed choice, or a resolved Open Item) and PATCH for a non-decision correction a reader should still know about (a wrong command or value fixed). A typo or cross-reference fix gets no bump and no Changelog row, only a mention in the commit. Without this rule, versions churn on trivial edits.
+- **Doc layout:** state the recorded per-document layout (or "skill defaults") so later sessions and skills do not ask again. Copy it from the Doc layout note kept under the Initial Scope Statement or in the handoff note.
 - **No second-person address** ("you", "your", "yours", "yourself") in project content. An agent working on the project is a team member, not an assistant addressing an external "you". Write in third person or team voice ("per an explicit team instruction", not "per your instruction"). This applies to tracked docs and code comments, not to verbatim titles or quotes from cited external sources.
 - **Ownership rules** for any shared resource that parallel workstreams might edit concurrently.
 - **Standing invariants stated once**, applicable everywhere (a security rule, a scope boundary), not repeated per section or left implicit.

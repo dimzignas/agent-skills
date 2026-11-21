@@ -14,7 +14,7 @@ The person has explicitly confirmed the architecture doc. "Stable" does not coun
 For phase > 1 also:
 
 - The previous phase passed its closeout (`phase-closeout`).
-- The architecture doc is re-confirmed, or version-bumped with a Changelog row if it changed.
+- The architecture doc is re-confirmed. If it changed, it is also version-bumped with a Changelog row, unless the project's own versioning rule says otherwise.
 - A new file `docs/tasks-<project>-phase-<N>.md` is started. The prior phase's file stays as a historical record.
 - Seed the new file by re-pitching the prior phase's Carry-over Log and its retrospective's "What to Change Next Phase". Nothing is auto-inherited ([Carry-over Gate](../phase-closeout/SKILL.md#carry-over-gate)).
 
@@ -28,7 +28,7 @@ For phase > 1 also:
 - A renumbered or regrouped task has a Task ID Provenance row (old ID, new ID, reason). Never renumber silently: a reference to the old ID in a doc or an earlier tracker issue would go stale.
 - The draft passed the [Pre-Send Verification Pass](../blueprint/references/guideline.md#pre-send-verification-pass-mechanism-2--3) and the person confirmed it. After 3 unresolved redraft cycles, raise the [Checkpoint Signal](../blueprint/references/guideline.md#checkpoint-signal).
 
-Paths are defaults: use the recorded [doc layout](../blueprint/references/document-set.md#doc-layout), and ask if none is recorded. Ask where the draft goes ([Draft location](../blueprint/references/document-set.md#draft-location)).
+Paths are defaults: use the recorded [doc layout](../blueprint/references/document-set.md#doc-layout) (this session's chat counts), and ask if none is recorded. Ask where the draft goes, unless already answered this session ([Draft location](../blueprint/references/document-set.md#draft-location)).
 
 Template: [templates/task-breakdown.md](templates/task-breakdown.md). Document conventions (metadata block, Changelog, semantic versioning): [document-set.md](../blueprint/references/document-set.md#universal-conventions).
 

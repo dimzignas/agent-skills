@@ -18,6 +18,7 @@ Produces the project's agent-guidance file (`CLAUDE.md`, `AGENTS.md` or both). S
 ## Exit gate
 
 - The file meets [requirements.md](references/requirements.md): current-phase intent first, pointers instead of inlined detail, and an explicit name for any genuine gap (for example business process versus architecture) instead of silence.
+- It states the recorded doc layout, or "skill defaults".
 - The commit-message convention in it matches the project's checked convention, not a generic default.
 - Task-specific workflow rules sit in a skill with a one-line pointer left behind, not inlined.
 - The person confirmed the draft.

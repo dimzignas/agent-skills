@@ -28,4 +28,4 @@ The real hosting mechanism, build/serve stages, and CI/CD pipeline: what runs on
 E.g. a feature tour, tech stack table, design system: whatever a new contributor actually needs to get oriented, not padding restating the architecture doc.
 ```
 
-Verify every command/version/convention in this template against the real repo (Stage 9's exit gate) before drafting. A README with an unverified command is worse than no README, since a new contributor will actually run it.
+Verify every command/version/convention in this template against the real repo (Stage 9's exit gate, or a fresh on-disk check when Stage 9 did not run) before drafting. A command not yet defined is written as "not yet defined", never guessed. A README with an unverified command is worse than no README, since a new contributor will actually run it.

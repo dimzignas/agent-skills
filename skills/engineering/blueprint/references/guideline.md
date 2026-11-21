@@ -1,6 +1,6 @@
 # Guideline: Architecture & Task-Planning Sessions
 
-> **Version:** 3.2.1 · **Last updated:** 2026-11-21 · **Status:** Approved, supersedes v3.2.0
+> **Version:** 3.3.0 · **Last updated:** 2026-11-21 · **Status:** Approved, supersedes v3.2.1
 
 Every stage below has an entry condition, an exit gate, and a named link back to the kind of failure it exists to prevent, drawn from real planning sessions and described generically. Skipping a step means overriding a gate, not forgetting a principle. Applies to any project that needs an architecture doc, a task breakdown and an agent-guidance file, on any stack.
 
@@ -70,7 +70,7 @@ Stage 6 is a standing, cross-cutting pattern that can trigger from any other sta
 
 **Exit gate:** an explicit, affirmative confirmation. Silence or a change of topic does not count.
 
-**Exit artifact:** the confirmed restatement, saved as an **Initial Scope Statement, confirmed [date]**. It becomes the opening section of the architecture doc (Stage 7). If reopened later via Stage 6 or Stage 10, supersede the old statement with a dated note and never delete it.
+**Exit artifact:** the confirmed restatement, saved as an **Initial Scope Statement, confirmed [date]**. It becomes the opening section of the architecture doc (Stage 7). If a doc layout answer was held from Stage 1, attach it under the statement as the dated Doc layout note ([Doc layout](document-set.md#doc-layout)). If reopened later via Stage 6 or Stage 10, supersede the old statement with a dated note and never delete it.
 
 **Loop protection:** after 3 unresolved redraft cycles, invoke the [Checkpoint Signal](#checkpoint-signal).
 
@@ -115,7 +115,7 @@ Stage 6 is a standing, cross-cutting pattern that can trigger from any other sta
 **Entry:** enough decisions have accumulated that a real document is needed, not only chat answers.
 
 **Exit gate:** the draft cannot be presented until it:
-- has its [doc layout](document-set.md#doc-layout) confirmed, or no difference from the defaults was found, with the answer recorded in the Initial Scope Statement. A session that skipped Stage 1 still owes this check;
+- has its [doc layout](document-set.md#doc-layout) confirmed, with the answer ("skill defaults" when there is no difference) recorded as a dated Doc layout note under the Initial Scope Statement (an addendum, not a supersede). A session that skipped Stage 1 still owes this check;
 - passed the [Pre-Send Verification Pass](#pre-send-verification-pass-mechanism-2--3), both lenses, covering any `docs/adr/` and `GLOSSARY.md` content drafted alongside;
 - opens with the Initial Scope Statement, verbatim or lightly cleaned;
 - gives every Details section a non-empty **Origin** field (see [Mechanism 1](#mechanism-1-lightweight-requirements-traceability)).
@@ -128,7 +128,7 @@ Template: [../templates/architecture-doc.md](../templates/architecture-doc.md).
 
 ### Stage 8: Task/Execution Planning
 
-**Entry:** the person has explicitly confirmed Stage 7's architecture doc (not merely "stable"). For phase > 1 also: the previous phase's [Stage 13](#stage-13-phase-closeout) closeout is complete.
+**Entry:** the person has explicitly confirmed Stage 7's architecture doc (not merely "stable"). For phase > 1 also: the previous phase's [Stage 13](#stage-13-phase-closeout) closeout is complete, and the architecture doc is re-confirmed. If it changed, it is also version-bumped with a Changelog row, unless the project's own versioning rule says otherwise.
 
 **Exit gate and rules:** owned by the `tasks` skill, which this stage calls: [SKILL.md](../../tasks/SKILL.md). In short: a confirmed Phase Goal & Exit Criteria, vertical-slice tasks with six fields, real dependency analysis, every architecture section mapped or deferred, orphan tasks with Origin, a Provenance table when IDs change.
 
@@ -136,7 +136,7 @@ Template: [../templates/architecture-doc.md](../templates/architecture-doc.md).
 
 ### Stage 9: Repo-Alignment
 
-**Entry:** the person asks to place or commit the drafted docs into the repo.
+**Entry:** the person asks to place or commit the drafted docs into the repo, or Stage 12 asks and the person says yes. On a no, record Stage 9 as not applicable.
 
 **Exit gate:** two things are **checked on disk**, never assumed, before answering: (a) whether the docs are ready to commit as they are, versus merely "reasonable"; (b) which naming, placement and agent-guidance-file conventions already exist in the repo. Answering "yes, ready" or picking a filename without checking either violates the gate.
 
@@ -146,7 +146,7 @@ When tasks will become real tracker issues, follow the `issue-tracking` skill's 
 
 ### Stage 10: Scope-Correction Pass
 
-**Entry:** a late-surfacing fact changes the shape of the project: genuinely premise-invalidating, not a simple factual correction (those are handled inline, see [Handling Corrections and Scope Changes](#handling-corrections-and-scope-changes)).
+**Entry:** a late-surfacing fact changes the shape of the project: genuinely premise-invalidating, not a simple factual correction (those are handled inline, see [Handling Corrections and Scope Changes](#handling-corrections-and-scope-changes)). Use Stage 10 once any confirmed document or written file holds a decision built on the premise, otherwise Stage 6.
 
 **Exit gate:** patching the newest section does not satisfy it. Run an explicit audit: every prior decision checked against the corrected scope and marked keep, revise or discard with a reason, before any file is touched. Supersede a decision recorded as an ADR with a new ADR, and set or add the old one's Status frontmatter to `superseded by ADR-NNNN` and change nothing else; never rewrite it. Re-verify every security-adjacent decision the audit touches per [Mechanism 5](#mechanism-5-ai-caution-note-security-adjacent-decisions). If [Mechanism 6](#mechanism-6-dont-architect-around-an-open-item) was applied earlier, the audit may correctly conclude "nothing breaks", because nothing was built on the shaky premise. That is a good outcome of a real audit, not a sign the audit was unneeded.
 
@@ -162,11 +162,11 @@ When tasks will become real tracker issues, follow the `issue-tracking` skill's 
 
 ### Stage 12: Handoff Artifacts
 
-**Entry:** the work is functionally done: docs compiled, tasks broken down, repo aligned.
+**Entry:** the work is functionally done: docs compiled, tasks broken down, repo aligned ([Stage 9](#stage-9-repo-alignment)) and the consistency sweep reported ([Stage 11](#stage-11-final-consistency-sweep)), each where it applies. Within a blueprint session the order is 9, 11, 12, because the guidance file records paths and conventions that Stage 9 may still change. If Stage 9 has not run, ask whether the docs go into the repo, and run it on a yes. On a no, record Stage 9 as not applicable. If Stage 11 has no restructure to sweep, record "not applicable" and go on. A standalone `agent-guidance` run checks the repo's conventions on disk itself. Copy the Doc layout note into the guidance file.
 
 **Exit gate:**
 - The agent-guidance file is drafted and confirmed through the `agent-guidance` skill, which this stage calls: [SKILL.md](../../agent-guidance/SKILL.md). It checks commit conventions and the file's requirements.
-- A README.md draft is presented ([Draft location](document-set.md#draft-location)) and confirmed before it is final, built from the project's verified commands and conventions (Stage 9's checked state), never generic boilerplate. Template: [../templates/readme.md](../templates/readme.md).
+- A README.md draft is presented ([Draft location](document-set.md#draft-location)) and confirmed before it is final, built from the project's verified commands and conventions (Stage 9's checked state, or a fresh on-disk check when Stage 9 did not run; a command not yet defined is written as "not yet defined"), never generic boilerplate. Template: [../templates/readme.md](../templates/readme.md).
 - A genuine gap (business process versus architecture) is named instead of left silent. The `agent-guidance` gate covers the skeleton.
 - Issue and PR/MR template scaffolding belongs to Stage 9, not here.
 
@@ -198,7 +198,7 @@ This is deliberately **not** a full bidirectional requirements-traceability matr
 
 ### Pre-Send Verification Pass (Mechanism 2 + 3)
 
-Fires once, immediately before presenting any draft (architecture doc, task breakdown, agent-guidance file). It is folded into "draft before writing", not a separate step. Two lenses, in sequence:
+Fires once, immediately before presenting any draft (architecture doc, task breakdown, agent-guidance file, README, retrospective). It is folded into "draft before writing", not a separate step. Two lenses, in sequence:
 
 - **Quality lens:** unsupported claims, missing ruled-out alternatives, thin reasoning relative to the conclusion, a corrected premise that crept back in.
 - **Provenance lens:** every checkable claim is verified this session or explicitly marked assumed. Verify assumed items on the spot, or flag them as unconfirmed in the document. Never present them as settled. Do not flag legitimate person-decisions (a stated preference) as needing verification, only factual and technical claims.
@@ -269,7 +269,7 @@ Any structured-choice question, especially during Stage 1 or Stage 5 elicitation
 
 - **File:** `GLOSSARY.md` at the repo root by default. Stage 1 records any override, and Stage 12 writes it into the agent-guidance file's "Agent skills" section.
 - **Written through the `domain-modeling` skill** (format: [GLOSSARY-FORMAT.md](../../domain-modeling/GLOSSARY-FORMAT.md)): created when the first term resolves, updated the moment any stage resolves a term, project-specific terms only. Blueprint does not write the glossary itself.
-- **Confirmation:** a term the person confirmed in chat counts as confirmation for its glossary line. This is the one exception to draft-before-writing ([Principle 3](#core-principles)). Nothing else in the file is written unconfirmed.
+- **Confirmation:** a term the person confirmed in chat counts as confirmation for its glossary line. This is the one exception to draft-before-writing ([Principle 3](#core-principles)). Nothing else in the file is written unconfirmed. The line still follows the draft location: with chat chosen or no repo, keep the term in the chat draft.
 - Architecture doc section 11 points to the file.
 
 ### ADR Significance Test
@@ -283,15 +283,16 @@ Any structured-choice question, especially during Stage 1 or Stage 5 elicitation
 Three patterns, each with its own response, not one generic "apologize and redo":
 
 1. **A factual or technical correction** (a wrong number, a misremembered library behavior). Fix it directly, verify if possible, move on.
-2. **A premise-invalidating revelation.** A stop-and-reassess moment: [Stage 6](#stage-6-scope-driven-reconsideration) or [Stage 10](#stage-10-scope-correction-pass), depending on how far along the session is. Lay out the trade-offs plainly and audit prior decisions against the corrected scope. Do not patch only the newest section.
+2. **A premise-invalidating revelation.** A stop-and-reassess moment: [Stage 6](#stage-6-scope-driven-reconsideration) or [Stage 10](#stage-10-scope-correction-pass), Stage 10 once any confirmed document or written file contains a decision built on the premise, otherwise Stage 6. Lay out the trade-offs plainly and audit prior decisions against the corrected scope. Do not patch only the newest section.
 3. **A person correcting your restatement of their own point.** Accept immediately, restate correctly, and check whether the wrong version already propagated into a drafted document. It usually needs fixing in more than one place.
 
-In all three: update the relevant document's Changelog with what changed and why, instead of silently overwriting the earlier reasoning.
+In all three: update the relevant document's Changelog with what changed and why, per the versioning rule in [document-set.md](document-set.md#universal-conventions) (or the project's own rule), instead of silently overwriting the earlier reasoning.
 
 ## Changelog
 
 | Version | Date | Change |
 |---|---|---|
+| 3.3.0 | 2026-11-21 | Four fixes from a real planning run that began from a handoff note. (1) A layout answer that arrives after docs are compiled means relayout first, before any other doc edit. Deferral applies only when nothing is compiled yet. The 3.2.1 rule deferred in both cases, which cost a migration task and a later edit of every reference. (2) Stage 12's entry now names Stages 9 and 11 and the order 9, 11, 12. Stage 12 had run before Stage 9. (3) A handoff note lists gates passed and owed. (4) The project's own versioning and Changelog rule wins over the defaults in `document-set.md`. A blind review then fixed: the layout answer is a dated addendum under the Scope Statement, not an edit of it; Stage 6 versus Stage 10 is decided by whether a document already holds a decision built on the premise; a failed phase goal can close out; closeout asks before deleting uncommitted task docs; the guidance template and `requirements.md` carry the MINOR and PATCH rule; README joins the unversioned documents; Path C batches by default. Also: Stage 1 asks the layout question and holds the answer until Stage 2 saves the Scope Statement; the note is always written, and lookup starts with the session's chat; Stage 8 for phase > 1 needs the architecture doc re-confirmed, and version-bumped if it changed; Stage 2's entry is "Stage 1 exit gate passed"; Stage 9 can be started by Stage 12 asking, and a no is recorded as not applicable; the glossary line follows the draft location; the Pre-Send Pass covers any draft; the README may use a fresh on-disk check and "not yet defined"; the Closing check gains a line for Stages 3, 5 and 6; a project's checked convention wins over `requirements.md`; a waived gate is marked "waived by person". |
 | 3.2.1 | 2026-11-21 | Stage 7's exit gate now requires the doc layout to be confirmed. Why: in a real session that began from a handoff note, Stage 1 was skipped, so its layout check never ran, and the architecture doc was compiled in the repo's layout without asking. Added a per-document layout table and a migration rule to `document-set.md`. |
 | 3.2.0 | 2026-11-01 | Split three stages into their own skills, with no gate removed: Stage 8 into `tasks`, Stage 12's guidance file into `agent-guidance`, Stage 13 plus the Carry-over Gate and Learnings Promotion into `phase-closeout`. Why: each is used on its own (a new task breakdown, a CLAUDE.md update, a closeout), and loading all thirteen stages for one of them wasted context. This skill keeps the stage table and calls each skill at its stage. Added vertical-slice task rules to `tasks` (constraints on the six fields, Foundation tasks exempt) and an optional Agent Environment section to the retrospective, both borrowed from mattpocock/skills (see `sources.md`). |
 | 3.1.0 | 2026-10-21 | Added mechanisms borrowed from mattpocock/skills (see `sources.md`), with no gate removed. Frontier Rounds are the asking rule for Stage 5, so Stage 5's exit gate now also requires an empty frontier with the person's confirmation. Why: batching answers said nothing about how to ask, and a recommended answer on business process could settle intent nobody decided, so the rounds carry a guard that routes those to "your call". Living Glossary and ADR Significance Test delegate to `domain-modeling`: a root `GLOSSARY.md`, and ADRs as immutable separate files that replace the inline Nygard entries in section 8. The glossary has one exception to draft-before-writing, since a term confirmed in chat confirms its line. New architecture doc section, Not Yet Specified, blocks dependent design like an Open Item (Mechanism 6 and Principle 7 now say so). Added seam tests to Building Block View and the interface contract, a questionnaire structure for the business-process skeleton, and calls to `research` and `deep-research` in Stage 4. |
