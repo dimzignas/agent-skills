@@ -43,6 +43,18 @@ for p in listed:
 for p in sorted(on_disk - set(listed)):
     fail(f"{p} exists but is not listed in plugin.json")
 
+# CHANGELOG.md has an Unreleased section and an entry for the current version
+changelog = ROOT / "CHANGELOG.md"
+version = plugin.get("version", "")
+if not changelog.is_file():
+    fail("CHANGELOG.md is missing")
+else:
+    log_text = changelog.read_text()
+    if "## [Unreleased]" not in log_text:
+        fail("CHANGELOG.md has no '## [Unreleased]' section")
+    if not re.search(rf"^## \[{re.escape(version)}\] - \d{{4}}-\d{{2}}-\d{{2}}$", log_text, re.M):
+        fail(f"CHANGELOG.md has no '## [{version}] - YYYY-MM-DD' heading")
+
 # vendor.json
 for p in sorted(vendored):
     if p not in on_disk:
