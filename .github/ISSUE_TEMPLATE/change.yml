@@ -1,0 +1,36 @@
+name: Change or new skill
+description: A change to an existing skill, a new skill idea, or a question about how a skill should work.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem, not the fix. Short, one idea per issue. See [CONTRIBUTING.md](https://github.com/dimzignas/agent-skills/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Which skill this is about, or "new skill".
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you were doing, what the skill did or lacks, and why that costs you something.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea (optional)
+      description: One short paragraph. No rewritten SKILL.md files or full specs.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This issue is about one thing.
+          required: true
+        - label: I searched open and closed issues for a duplicate.
+          required: true
