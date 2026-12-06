@@ -48,6 +48,10 @@ Type `/agent-skills:skill-map` in Claude Code to see what each skill is for and 
 
 Patched copies differ from upstream by a few lines, described in the skill itself: `tdd` lists requirements before agreeing seams, and `pr` fits the repo's own PR template. `vendor.json` records which copies are patched.
 
+## Contributing
+
+Open an issue first. See [CONTRIBUTING.md](CONTRIBUTING.md) for where each request goes, and [SECURITY.md](SECURITY.md) for security problems.
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Copied skills keep their own notice, see Credits.
