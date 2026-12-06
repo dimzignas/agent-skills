@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   sync:
+    # Skip forks: the schedule would otherwise run in every fork with Actions on.
+    if: github.repository == 'dimzignas/agent-skills'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
