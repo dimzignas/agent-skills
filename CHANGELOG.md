@@ -1,0 +1,125 @@
+# Changelog
+
+All notable changes to this plugin are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/). Before 1.0.0, a minor bump means a new skill or a breaking change to an existing one, and a patch bump means a fix or a clarification.
+
+## [Unreleased]
+
+### Added
+
+- `CHANGELOG.md`, with a check that the current `plugin.json` version has an entry.
+- The `Assisted-by:` commit trailer rule for commits an agent helped write, in `AGENTS.md`.
+
+### Changed
+
+- The weekly upstream sync no longer runs in forks.
+
+## [0.3.4] - 2026-12-06
+
+### Added
+
+- A root MIT `LICENSE` for this repo's own code.
+- The HumanLayer MIT notice for the `show-me` text that `pr` adapts, and a `notices` entry for it in `vendor.json`.
+
+### Changed
+
+- `pr/CREDITS.md` links the real `show-me` source, `humanlayer/skills`.
+- README: a license section, a pre-1.0 note, the namespaced `/agent-skills:skill-map` command, and wording that covers the upstream sync PRs. The private-repository note is gone.
+- The marketplace description no longer says "private".
+
+## [0.3.3] - 2026-11-21
+
+### Changed
+
+- `blueprint`: the doc layout answer is saved as a dated Doc layout note under the Scope Statement, and it is always written ("skill defaults" when nothing differs). Later skills look for it in this order: session chat, guidance file, architecture doc, handoff note.
+- `blueprint`: a layout answer that arrives after docs are written to files means relayout first, as a confirmed draft, before any other doc edit.
+- `blueprint`: Stage 12 follows Stage 9 and Stage 11, each where it applies. A no to Stage 9, and a Stage 11 with nothing to sweep, are recorded as not applicable.
+- `blueprint`: a handoff note lists each gate as passed, owed, waived by person or not applicable.
+- `blueprint`: after an invalidated premise, use Stage 10 once a confirmed document or written file holds a decision built on it, otherwise Stage 6.
+- `blueprint`: a project's own versioning rule wins over the defaults. The MINOR and PATCH wording matches in the `agent-guidance` template and requirements.
+- `blueprint`: Path C batches questions by default. A glossary term confirmed in chat follows the draft location. The Pre-Send Verification Pass covers any draft.
+- `phase-closeout`: a missed phase goal can close out, a task with no Priority counts as `must`, and uncommitted task docs get an offer to commit before the retrospective draft and need consent to delete.
+- `agent-guidance`: the file states the recorded doc layout. A project's checked convention wins over the requirements.
+- `docs/engineering/blueprint.md`: new questions, and a Limitations section.
+
+## [0.3.2] - 2026-11-21
+
+### Added
+
+- A `pre-push` hook that runs `scripts/check.py` (enable it with `git config core.hooksPath .githooks`).
+
+### Changed
+
+- `blueprint`: Stage 7 requires the doc layout to be confirmed before the first full draft, even when Stage 1 was skipped. A per-document layout table shows the choices.
+- CI runs only on pull requests and by hand, and Dependabot checks monthly, because GitHub Actions minutes ran out.
+
+## [0.3.1] - 2026-11-20
+
+### Added
+
+- `build-loop-setup` adapts to the tracker tools a project uses: the host, a read tool, a write tool and the token variable name. It works with `gh`, `glab` or an MCP server, and never records a token.
+
+### Changed
+
+- `build-loop-setup` docs record its limitations.
+
+## [0.3.0] - 2026-11-06
+
+### Added
+
+- `build-loop-setup`: a user-invoked skill that generates `build-loops.md` and an optional `heavy-addons.md`, and updates them on a re-run without overwriting edits.
+
+### Changed
+
+- `blueprint` asks where full document drafts go (chat, repo files, or elsewhere) before writing any file.
+
+## [0.2.1] - 2026-11-06
+
+### Added
+
+- `skill-map`: a user-invoked router that lists every shipped skill, in a new `meta` bucket. A check fails when a shipped skill has no row in it.
+- A weekly upstream sync that opens one pull request for the copied skills, and Dependabot for GitHub Actions versions.
+
+### Changed
+
+- The marketplace is named `dimzignas`, so the install is `agent-skills@dimzignas`.
+- `tdd`: tests are derived from requirements before the seams are agreed (a patch on the upstream copy).
+- `pr`: the repo's own PR or MR template is the backbone (a patch on the upstream copy).
+- The copied skills are synced to upstream `4ae2317`.
+- README: author and thanks, a docs link for every skill, and update steps.
+
+### Fixed
+
+- `blueprint` asks which doc layout to use, and no longer assumes the skill defaults.
+
+## [0.2.0] - 2026-11-01
+
+### Added
+
+- `tasks`, `agent-guidance` and `phase-closeout`, split out of `blueprint` as skills of their own, each with a docs page. `blueprint` keeps the gates and calls them at their stages.
+- Static checks (`scripts/check.py`), a CI workflow, a README and an `AGENTS.md`.
+- `blueprint`: frontier rounds, a living glossary, the ADR significance test, and a "not yet specified" status for open items.
+
+### Changed
+
+- `writeup` is renamed `writemd`, and its scope narrows to local Markdown files, with separate rules for long documents.
+- `issue-tracking` merges the GitHub and GitLab conventions into one rule set, with a shared rollout plan.
+- `blueprint` is restructured by progressive disclosure, so a session loads only the stage it needs.
+- The licence rule covers borrowed text as well as copied skills.
+
+## [0.1.0] - 2026-10-18
+
+### Added
+
+- First release. The own skills `blueprint` (gated architecture planning), `writeup` and `issue-tracking`.
+- Seven skills copied from `mattpocock/skills`: `codebase-design`, `domain-modeling`, `research`, `tdd`, `pr`, `grilling` and `writing-for-agents`.
+- The plugin and marketplace manifests, a README and agent guidance.
+
+[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.3.4...HEAD
+[0.3.4]: https://github.com/dimzignas/agent-skills/compare/v0.3.3...v0.3.4
+[0.3.3]: https://github.com/dimzignas/agent-skills/compare/v0.3.2...v0.3.3
+[0.3.2]: https://github.com/dimzignas/agent-skills/compare/v0.3.1...v0.3.2
+[0.3.1]: https://github.com/dimzignas/agent-skills/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/dimzignas/agent-skills/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/dimzignas/agent-skills/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/dimzignas/agent-skills/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/dimzignas/agent-skills/releases/tag/v0.1.0
