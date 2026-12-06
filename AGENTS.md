@@ -38,16 +38,16 @@ No em-dashes in any prose: skills, docs, `README.md`, comments. Rewrite the sent
 - Group commits by intent. Docs-only changes get their own commit. Unrelated fixes get their own commit.
 - Every commit where an agent wrote or edited the content ends with the trailer `Assisted-by: <agent>` (for example `Assisted-by: Claude Code`). Do not use `Co-Authored-By` for an agent, and never add `Signed-off-by` on an agent's behalf: the human is the author and is accountable. Write PR descriptions by hand. No session links and no "Generated with <tool>" footers, on commits or PRs.
 - Bump the `plugin.json` version only for a real change. Fold changes from one working session into one bump.
-- Work lands directly on `main`. PRs come from the upstream sync workflow.
+- Work lands through pull requests. Branch off `main`, push the branch, open a PR, and merge with "Rebase and merge" so the intent-grouped commits stay as written. A ruleset on `main` blocks direct pushes, force pushes and deletion, and requires the `check` job to pass. The upstream sync workflow opens its own PRs.
 
 ## Releases
 
 - `CHANGELOG.md` follows Keep a Changelog. Add each notable change for plugin users under `## [Unreleased]` in the same commit as the change. Use only Added, Changed, Deprecated, Removed, Fixed and Security, and omit empty ones. Write for people, never paste the commit log.
 - At a version bump, rename `[Unreleased]` to `[x.y.z] - YYYY-MM-DD`, add a new empty `[Unreleased]`, update the link references, and bump `plugin.json` in the same commit. `plugin.json` is the only place the version lives.
 - Before 1.0.0: a minor bump for a new skill or a breaking change to a skill (rename, removal, invocation, file layout), and a patch bump for a fix or a clarification. Go to 1.0.0 when skill names and invocation have settled and others rely on them.
-- Tag each bump commit with an annotated tag, `git tag -a vX.Y.Z -m "..."`, and push it with the commit. Never move a published tag: ship a new version instead.
+- After the PR with a version bump merges, tag the bump commit on `main` with an annotated tag, `git tag -a vX.Y.Z -m "..."`, and push the tag. Tag after the merge, because a rebase merge gives the commits new SHAs. Never move a published tag: ship a new version instead.
 
 ## Commands
 
-- `git config core.hooksPath .githooks` once per clone. The `pre-push` hook runs `scripts/check.py`. CI runs only on pull requests and by hand, because GitHub Actions minutes are limited.
+- `git config core.hooksPath .githooks` once per clone. The `pre-push` hook runs `scripts/check.py`. CI runs on pull requests and by hand.
 - `claude plugin validate .` after touching either manifest. One warning is expected: root `CLAUDE.md` is not loaded as plugin context. Fix anything else.
