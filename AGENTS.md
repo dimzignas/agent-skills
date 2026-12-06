@@ -35,7 +35,7 @@ No em-dashes in any prose: skills, docs, `README.md`, comments. Rewrite the sent
 
 - Conventional Commits with a scope: `type(scope): description`. Scope is the skill name, or `plugin`, `vendor`, `docs`, `ci`, `repo`.
 - Group commits by intent. Docs-only changes get their own commit. Unrelated fixes get their own commit.
-- An AI co-author trailer naming the agent or model is fine (for example `Co-Authored-By: <model> <noreply email>`). No session links and no "Generated with <tool>" footers, on commits or PRs.
+- Every commit where an agent wrote or edited the content ends with the trailer `Assisted-by: <agent>` (for example `Assisted-by: Claude Code`). Do not use `Co-Authored-By` for an agent, and never add `Signed-off-by` on an agent's behalf: the human is the author and is accountable. Write PR descriptions by hand. No session links and no "Generated with <tool>" footers, on commits or PRs.
 - Bump the `plugin.json` version only for a real change. Fold changes from one working session into one bump.
 - Work lands directly on `main`. PRs come from the upstream sync workflow.
 

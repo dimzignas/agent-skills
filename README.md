@@ -4,7 +4,7 @@ Agent skills for gated architecture planning, task breakdown and issue tracking,
 
 > Pre-1.0: skill behaviour may change between versions.
 
-Development is assisted by AI coding agents (currently Claude, through Claude Code), working under the rules in [`AGENTS.md`](AGENTS.md). The maintainer reviews every change before it lands, including the weekly upstream sync pull requests.
+Development is assisted by AI coding agents (currently Claude, through Claude Code), working under the rules in [`AGENTS.md`](AGENTS.md). Commits written with an agent carry an `Assisted-by:` trailer. The maintainer reviews every change before it lands, including the weekly upstream sync pull requests.
 
 ## Install (Claude Code)
 
