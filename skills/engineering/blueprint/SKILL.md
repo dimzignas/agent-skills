@@ -52,7 +52,7 @@ Details in [references/guideline.md](references/guideline.md#standing-mechanisms
 - **Pre-Send Verification Pass:** before presenting a draft, check quality and provenance. Mark every claim verified or assumed.
 - **AI-caution note:** auth, secrets, network exposure and data-access decisions need verification against current docs, at any confidence.
 - **Carry-over Gate and Learnings Promotion:** owned by `phase-closeout`. Carry-overs are re-pitched, never auto-inherited. Promote learnings when found, not at closeout.
-- **Glossary and ADRs:** root `GLOSSARY.md` and `docs/adr/`, written through `domain-modeling`, never by this skill. A term confirmed in chat confirms its glossary line. ADRs need the three-condition test and are immutable.
+- **Glossary and ADRs:** root `GLOSSARY.md` and `docs/adr/`, written through `domain-modeling`, never by this skill. A term confirmed in chat confirms its glossary line. ADRs need the three-condition test and are immutable unless the person chooses to delete a superseded one (default keep, see [Doc layout](references/document-set.md#doc-layout)).
 - **Structured-choice escape hatch:** leave room for "other, let me explain" in every structured question.
 
 ## Closing check

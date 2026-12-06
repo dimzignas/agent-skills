@@ -9,7 +9,7 @@
 State plainly which version/generation of the plan is live right now. Point to detailed docs; do not inline architecture detail here.
 
 ## Repository layout
-Short list of what each major doc/directory is for, including pointers to architecture docs. State the recorded doc layout: the per-document choice, or "skill defaults".
+Short list of what each major doc/directory is for, including pointers to architecture docs. State the recorded doc layout: the per-document choice, or "skill defaults", and whether a superseded ADR is kept and marked or deleted.
 
 ## Working in this repo as an agent
 The project's real, specific working rules: approval-before-writing (if applicable), commit grouping/message conventions, a branch-naming/lifecycle convention (if feature branches are used), shared-resource ownership, standing security invariants, and no second-person address ("you"/"your"/"yours"/"yourself") in project content: an agent working on the project is a team member on it, not an assistant addressing an external "you" (exception: verbatim titles/quotes from external sources being cited).

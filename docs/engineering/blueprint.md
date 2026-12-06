@@ -18,6 +18,8 @@ Runs a gated planning session that takes a project, existing or blank, from a ro
 
 **Does it follow my repo's doc layout?** It asks, before the first full draft, even if the session started from an existing handoff note. If your layout differs from the skill defaults, it shows one table, a row per document type, and uses the one you pick for each.
 
+**Are old ADRs kept or deleted when a decision changes?** You choose. The skill asks once, with the layout question: keep the old ADR and mark it `superseded by ADR-NNNN` (the default), or delete it and replace it with the new ADR, listing the old approach under Considered Options (git keeps it). The `domain-modeling` skill describes the delete route, so this choice settles it. If you do not answer, or nobody is there to ask, the ADR is kept.
+
 **What if I answer the layout question late?** If docs are already written to files in the other layout, the skill relays them out first, as a draft you confirm, before any other doc edit. If nothing is written yet, it drafts in your layout and queues any migration as a task.
 
 **Can I start from a handoff note?** Yes. Before stopping mid-plan, the skill writes each gate into the note as passed, owed, waived by you, or not applicable. A session that starts from it runs the owed gates first. Without that list, it names the gates it will rely on and tells you which are unverified.

@@ -22,6 +22,8 @@ Read before writing or updating any planning document (Stages 7, 8, 12, 13). Tem
 
 The paths in this file are defaults. If the repo already keeps planning docs in a layout that differs from them, show both side by side and ask which to use: the repo's, the skill's, or a named mix. Do not assume. Record the answer as a dated Doc layout note under the Initial Scope Statement (an addendum, not a supersede) and in the handoff note. Always write the note, as "skill defaults" when there is no difference. An answer given before the Scope Statement exists stays in chat and the handoff note, and is attached when Stage 2 saves the statement. Stage 12 copies it into the guidance file. Later stages and skills look for it in this session's chat, then the guidance file, then the architecture doc, then the handoff note, and use it without asking again.
 
+Ask one more question in the same turn: when a decision changes, should the old ADR be kept and marked `superseded by ADR-NNNN`, or deleted and replaced by the new one (git keeps it)? Record it in the same note as "ADR on supersede: keep" or "delete". Unanswered, or an unattended session, means keep. A convention the repo already follows wins.
+
 The choice is per document type, so show a table and take one answer per row:
 
 | Document | Repo path | Skill path | Choice |
