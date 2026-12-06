@@ -4,14 +4,21 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
 ### Added
 
+- `blueprint` asks whether a superseded ADR is kept and marked `superseded by ADR-NNNN` (the default) or deleted and replaced by the new ADR. It asks once with the doc layout question, records the answer in the Doc layout note, and `agent-guidance` carries it into the guidance file. Unanswered or unattended means keep, and a convention the repo already follows wins.
 - `CHANGELOG.md`, with a check that the current `plugin.json` version has an entry.
-- The `Assisted-by:` commit trailer rule for commits an agent helped write, in `AGENTS.md`.
+- `CONTRIBUTING.md`, `SECURITY.md` and issue forms for bugs and changes. Open an issue first, and report security problems privately.
+- The `Assisted-by:` commit trailer rule, and an AI-assistance line at the end of PR descriptions, in `AGENTS.md` and `CONTRIBUTING.md`.
 
 ### Changed
 
+- The copied skills are synced to upstream `f72828b`. `domain-modeling` bolds other glossary terms inside a definition, links the DDD bounded context, and its ADR format now suggests deleting a superseded ADR instead of marking it (see the `blueprint` change above). `grilling` no longer says to keep asking while a sub-agent explores.
+- Work lands through pull requests with rebase merges, behind a ruleset on `main`.
 - The weekly upstream sync no longer runs in forks.
+- CI uses `actions/checkout` v7.
 
 ## [0.3.4] - 2026-12-06
 
@@ -114,7 +121,8 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 - Seven skills copied from `mattpocock/skills`: `codebase-design`, `domain-modeling`, `research`, `tdd`, `pr`, `grilling` and `writing-for-agents`.
 - The plugin and marketplace manifests, a README and agent guidance.
 
-[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.3.4...HEAD
+[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/dimzignas/agent-skills/compare/v0.3.4...v0.4.0
 [0.3.4]: https://github.com/dimzignas/agent-skills/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/dimzignas/agent-skills/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/dimzignas/agent-skills/compare/v0.3.1...v0.3.2
