@@ -35,7 +35,7 @@ When an answer contradicts or surprises what is already established, not only wh
 
 ## Domain files
 
-Check for an existing `GLOSSARY.md`, `docs/adr/` and docs layout. Ask about any layout difference ([Doc layout](document-set.md#doc-layout)). Hold the answer in chat and the handoff note until Stage 2 saves the Scope Statement, then attach it there. Record any location that differs from the defaults (root `GLOSSARY.md`, `docs/adr/`). Stage 12 writes the override into the agent-guidance file.
+Check for an existing `GLOSSARY.md`, `docs/adr/` and docs layout. Ask about any layout difference, and whether a superseded ADR is kept and marked or deleted ([Doc layout](document-set.md#doc-layout)). Hold the answer in chat and the handoff note until Stage 2 saves the Scope Statement, then attach it there. Record any location that differs from the defaults (root `GLOSSARY.md`, `docs/adr/`). Stage 12 writes the override into the agent-guidance file.
 
 ## Exit
 
