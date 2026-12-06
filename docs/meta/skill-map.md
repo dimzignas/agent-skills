@@ -9,7 +9,7 @@ Shows every skill in the plugin, grouped by bucket, with when to reach for each 
 - You forgot which skill does what.
 - You want to know which skill comes next in a flow, for example after `blueprint`.
 
-Type `/skill-map`. The agent never loads it on its own, so it costs no context.
+Type `/agent-skills:skill-map`. The agent never loads it on its own, so it costs no context.
 
 ## Common questions
 
@@ -20,4 +20,4 @@ Type `/skill-map`. The agent never loads it on its own, so it costs no context.
 ## It's working if
 
 - Every shipped skill appears once, with a working link.
-- It appears only when you type `/skill-map`.
+- It appears only when you type `/agent-skills:skill-map`.

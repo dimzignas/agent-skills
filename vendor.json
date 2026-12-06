@@ -4,6 +4,14 @@
     "commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
     "license": "LICENSES/mattpocock-skills.MIT"
   },
+  "notices": [
+    {
+      "applies_to": "skills/engineering/pr",
+      "what": "Summary section visuals, adapted from the show-me skill through the upstream copy",
+      "source": "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md",
+      "license": "LICENSES/humanlayer-show-me.MIT"
+    }
+  ],
   "skills": [
     { "path": "skills/engineering/codebase-design", "upstream_path": "skills/engineering/codebase-design", "patched": false },
     { "path": "skills/engineering/domain-modeling", "upstream_path": "skills/engineering/domain-modeling", "patched": false },

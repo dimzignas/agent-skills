@@ -2,9 +2,9 @@
 
 Agent skills for gated architecture planning, task breakdown and issue tracking, plus a curated set of skills from [mattpocock/skills](https://github.com/mattpocock/skills).
 
-> Work in progress.
+> Pre-1.0: skill behaviour may change between versions.
 
-Development is assisted by AI coding agents (currently Claude, through Claude Code), working under the rules in [`AGENTS.md`](AGENTS.md). The maintainer reviews and confirms every change before it lands.
+Development is assisted by AI coding agents (currently Claude, through Claude Code), working under the rules in [`AGENTS.md`](AGENTS.md). The maintainer reviews every change before it lands, including the weekly upstream sync pull requests.
 
 ## Install (Claude Code)
 
@@ -12,8 +12,6 @@ Development is assisted by AI coding agents (currently Claude, through Claude Co
 claude plugin marketplace add dimzignas/agent-skills
 claude plugin install agent-skills@dimzignas
 ```
-
-Private repository: the machine needs git access to it (SSH key or a stored HTTPS credential).
 
 ### Update
 
@@ -28,7 +26,7 @@ A skill change ships with a `plugin.json` version bump, so the update sees a new
 
 ## Skills
 
-Type `/skill-map` in Claude Code to see what each skill is for and when to reach for it.
+Type `/agent-skills:skill-map` in Claude Code to see what each skill is for and when to reach for it.
 
 | Skill | Docs | Source |
 |---|---|---|
@@ -50,6 +48,10 @@ Type `/skill-map` in Claude Code to see what each skill is for and when to reach
 
 Patched copies differ from upstream by a few lines, described in the skill itself: `tdd` lists requirements before agreeing seams, and `pr` fits the repo's own PR template. `vendor.json` records which copies are patched.
 
+## License
+
+MIT. See [LICENSE](LICENSE). Copied skills keep their own notice, see Credits.
+
 ## Author
 
 Maintained by [dimzignas](https://github.com/dimzignas).
@@ -58,4 +60,4 @@ Maintained by [dimzignas](https://github.com/dimzignas).
 
 Copied skills come from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, MIT licensed. See [LICENSES/mattpocock-skills.MIT](LICENSES/mattpocock-skills.MIT) and [vendor.json](vendor.json).
 
-Thanks to Matt Pocock for the skills and ideas this plugin builds on: the frontier-round questioning, living glossary, ADR test, vertical slices and agent-environment retrospective are adapted from his work (see `blueprint`'s sources). Thanks also to Dex Horthy (HumanLayer), whose show-me skill is the basis of `pr`.
+Thanks to Matt Pocock for the skills and ideas this plugin builds on: the frontier-round questioning, living glossary, ADR test, vertical slices and agent-environment retrospective are adapted from his work (see `blueprint`'s sources). Thanks also to Dex Horthy (HumanLayer), whose [show-me](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md) skill (MIT, Copyright (c) 2026 HumanLayer, see [LICENSES/humanlayer-show-me.MIT](LICENSES/humanlayer-show-me.MIT)) is the basis of the `pr` Summary visuals.

@@ -6,7 +6,7 @@ Source repo for the `agent-skills` Claude Code plugin. `CLAUDE.md` is a one-line
 
 - `skills/<bucket>/<skill>/`: one folder per skill. Buckets: `engineering` (daily code work), `productivity` (daily non-code workflow), `tracking` (issue and PR lifecycle), `meta` (about the plugin itself).
 - `.claude-plugin/plugin.json`: ships exactly the skills listed in its `skills` array.
-- `.claude-plugin/marketplace.json`: this repo's own private marketplace.
+- `.claude-plugin/marketplace.json`: this repo's own marketplace.
 - `vendor.json`: skills copied from mattpocock/skills, with the upstream commit and whether each copy is patched.
 - `scripts/sync_upstream.py` and `.github/workflows/sync-upstream.yml`: weekly sync of copied skills from upstream into one `sync/upstream` PR. Patched skills get a three-way merge; conflicts keep their markers for review. Try it locally with `--dry-run`.
 - `LICENSES/`: third-party license notices. Keep `mattpocock-skills.MIT` while any copied skill or borrowed text remains.
