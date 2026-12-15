@@ -4,9 +4,15 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-15
+
 ### Added
 
 - `build-loop-setup`: the generated loop file has a `batch` mode beside the existing `step` mode. In `batch`, the loop plans all acceptance items once, posts every open question with the plan, and waits for one OK. Items then build and check without a gate between them, and live tests that need the person wait until the end. A drifted item re-opens a gate for itself only. The loop asks the mode at the start of each task, and the file holds a default mode, which `build-loop-setup` asks at generation. Heavy mode tasks default to `step`.
+
+### Changed
+
+- The copied skills are synced to upstream `665a2d0`. `tdd` adds a mock-drift anti-pattern, and `grilling` also requires every fact to be looked up before the session ends.
 
 ## [0.4.0] - 2026-12-06
 
@@ -125,7 +131,8 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 - Seven skills copied from `mattpocock/skills`: `codebase-design`, `domain-modeling`, `research`, `tdd`, `pr`, `grilling` and `writing-for-agents`.
 - The plugin and marketplace manifests, a README and agent guidance.
 
-[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/dimzignas/agent-skills/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/dimzignas/agent-skills/compare/v0.3.4...v0.4.0
 [0.3.4]: https://github.com/dimzignas/agent-skills/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/dimzignas/agent-skills/compare/v0.3.2...v0.3.3
