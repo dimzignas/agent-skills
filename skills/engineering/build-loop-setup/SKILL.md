@@ -1,6 +1,6 @@
 ---
 name: build-loop-setup
-description: Generate or update a project's build-loop instruction file, and optional heavy add-ons, for running one task at a time with plan gates, delegation and QC/QA.
+description: Generate or update a project's build-loop instruction file, and optional heavy add-ons, for running one task at a time with plan gates (per item or per batch), delegation and QC/QA.
 disable-model-invocation: true
 ---
 
@@ -21,6 +21,7 @@ First search for the stamp and for `build-loops.md`. If either exists, use Updat
    - record location (a run file per task, or the task's notes file)
    - tracker: host, read tool, write tool, token variable (see step 3)
    - QC command and QC checklist. An unknown command is written as `none yet`, never guessed. Setup stops until it is set.
+   - default mode: `step` (a plan gate per item) or `batch` (one plan for all items, open questions asked up front). Explain both in one line each. The person still confirms the mode for each task.
    - stop-and-ask list, review triggers, close-out steps
    - setup checks and plan gate additions (for example an issue owner check, or a design board or measurement to name)
    - output folder for the generated files, with no default

@@ -4,6 +4,10 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Added
+
+- `build-loop-setup`: the generated loop file has a `batch` mode beside the existing `step` mode. In `batch`, the loop plans all acceptance items once, posts every open question with the plan, and waits for one OK. Items then build and check without a gate between them, and live tests that need the person wait until the end. A drifted item re-opens a gate for itself only. The loop asks the mode at the start of each task, and the file holds a default mode, which `build-loop-setup` asks at generation. Heavy mode tasks default to `step`.
+
 ## [0.4.0] - 2026-12-06
 
 ### Added
