@@ -49,5 +49,6 @@ No em-dashes in any prose: skills, docs, `README.md`, comments. Rewrite the sent
 
 ## Commands
 
+- `python3 -m unittest discover -s tests` after changing `scripts/sync_upstream.py`. The tests need no network, and CI runs them.
 - `git config core.hooksPath .githooks` once per clone. The `pre-push` hook runs `scripts/check.py`. CI runs on pull requests and by hand.
 - `claude plugin validate .` after touching either manifest. One warning is expected: root `CLAUDE.md` is not loaded as plugin context. Fix anything else.
