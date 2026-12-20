@@ -52,6 +52,9 @@ def main():
     git("worktree", "add", "--quiet", "--detach", str(base), old, cwd=up)
     git("checkout", "--quiet", new, cwd=up)
 
+    empty = tmp / "empty"
+    empty.touch()
+
     conflicts, changed, notes = [], [], []
     for s in vendor["skills"]:
         local, rel = ROOT / s["path"], s["upstream_path"]
@@ -65,17 +68,19 @@ def main():
             if f in theirs and f in basef and t.read_bytes() == b.read_bytes():
                 continue  # upstream did not change this file
             touched = True
-            merge = s["patched"] and f in ours and f in theirs and f in basef
+            merge = s["patched"] and f in ours and f in theirs
             if args.dry_run and not merge:
                 continue
             if f not in theirs:  # removed upstream
                 if f in ours and (not s["patched"] or o.read_bytes() == b.read_bytes()):
                     o.unlink()
                 continue
-            if not s["patched"] or f not in ours or f not in basef:
+            if not merge:
                 o.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(t, o)
                 continue
+            if f not in basef:  # added on both sides: merge against an empty base
+                b = empty
             r = subprocess.run(["git", "merge-file", *(["-p"] if args.dry_run else []),
                                 "-L", "local", "-L", "base", "-L", "upstream",
                                 str(o), str(b), str(t)], capture_output=True)
