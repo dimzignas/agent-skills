@@ -4,6 +4,8 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-23
+
 ### Added
 
 - `build-loop-setup`: a `Commits` project value sets when the loop commits: `per-item` (recommended, as before), `at-end` or `on-request`. The skill asks for it at generation, or when you update an existing file.
@@ -139,7 +141,8 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 - Seven skills copied from `mattpocock/skills`: `codebase-design`, `domain-modeling`, `research`, `tdd`, `pr`, `grilling` and `writing-for-agents`.
 - The plugin and marketplace manifests, a README and agent guidance.
 
-[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/dimzignas/agent-skills/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/dimzignas/agent-skills/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/dimzignas/agent-skills/compare/v0.3.4...v0.4.0
 [0.3.4]: https://github.com/dimzignas/agent-skills/compare/v0.3.3...v0.3.4
