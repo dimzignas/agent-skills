@@ -22,6 +22,7 @@ First search for the stamp and for `build-loops.md`. If either exists, use Updat
    - tracker: host, read tool, write tool, token variable (see step 3)
    - QC command and QC checklist. An unknown command is written as `none yet`, never guessed. Setup stops until it is set.
    - default mode: `step` (a plan gate per item) or `batch` (one plan for all items, open questions asked up front). Explain both in one line each. The person still confirms the mode for each task.
+   - commit timing: `per-item` (one local commit per passed item, recommended: easy to undo and resume), `at-end` (none until close-out) or `on-request` (only when the person asks). Write it into `{{commit-timing}}`.
    - stop-and-ask list, review triggers, close-out steps
    - setup checks and plan gate additions (for example an issue owner check, or a design board or measurement to name)
    - output folder for the generated files, with no default

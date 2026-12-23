@@ -21,6 +21,7 @@ To resume, do the same (see "Resume"). Your reply at each plan gate moves the wo
 - **Tracker writes:** {{tracker-write}}
 - **Token variable:** {{tracker-token}}
 - **Default mode:** {{default-mode}} (`step` or `batch`; the person confirms it for each task)
+- **Commits:** {{commit-timing}} (`per-item`, `at-end` or `on-request`)
 - **Models:** {{models}}
 - **Heavy mode file:** {{heavy-file-or-none}}
 
@@ -74,7 +75,7 @@ Runs once, after Setup. Skip it in `step` mode.
 1. Read the code for every item. Per item, write files, approach, checks, who does what, and anything under "Plan gate and setup additions".
 2. Collect every open question the planning found (unclear spec, a choice between approaches, a missing fact that only the person knows). Look up facts yourself first. Post the questions as one list with the plan, then stop.
 3. Edit no file before an explicit OK on the whole plan. Fold the answers in and save the approved plan, per item, in the record.
-4. The OK covers the local checkpoint commits of every item, and no push. It also accepts `pass, live deferred` for an item whose live test the person must do: record that result, and run the test after the last item passes, unless a later item depends on its result. List every deferred live test at that point.
+4. With "Commits" set to `per-item`, the OK covers the local checkpoint commits of every item. It never covers a push. It also accepts `pass, live deferred` for an item whose live test the person must do: record that result, and run the test after the last item passes, unless a later item depends on its result. List every deferred live test at that point.
 5. Re-open a gate for the affected items only, and stop, when an item drifts from the approved plan: an unplanned file, an item that no longer fits, an answer that changes the approach, or a new open question. The other items keep their approval.
 
 ### Per item
@@ -92,7 +93,10 @@ Runs once, after Setup. Skip it in `step` mode.
    - **Code before model:** a check with one correct answer runs as a script.
 6. **Correction:** a failure returns to this item only, with the reason and the evidence. Log each attempt in the record. Stop and report after three attempts. Never weaken a check to obtain a pass.
 7. **Record:** real output only. Each item records `pass`, `pass, live deferred`, `fail` or `unresolved`, plus evidence: a file path or actual output. Missing evidence stays visible as `unresolved`. Tick the item on either pass result. Note any divergence from the spec as "Correction found during implementation". List the agents' decisions and assumptions. Show them to the person at the checkpoint in `step` mode, or in the final report in `batch` mode.
-8. **Checkpoint:** after a pass, make one local commit for the item, including the record. In `step` mode wait for the person's OK first. In `batch` mode the batch OK covers it. No push.
+8. **Checkpoint:** in `step` mode, stop after a pass and wait for the person's OK before the commit, if any, and the next item. In `batch` mode the batch OK covers it. Then follow "Commits". Never push here.
+   - `per-item`: make one local commit for the item, including the record.
+   - `at-end`: make no commit until close-out.
+   - `on-request`: commit only when the person asks. Say at each checkpoint which items are uncommitted.
 
 ### Delegation
 
@@ -111,7 +115,7 @@ Runs once, after Setup. Skip it in `step` mode.
 
 Each push, change request and merge needs the person's go-ahead.
 
-1. Commit remaining work, with docs separate. Regroup checkpoint commits by intent only with the person's OK.
+1. Commit remaining work, with docs separate. If "Commits" is `at-end` or `on-request`, propose the commit grouping and wait for the person's OK first. Regroup checkpoint commits by intent only with the person's OK.
 2. Write the task's completion record. Anything a later task must know goes where that task will read it.
 3. Follow "Close-out steps".
 4. Push with an explicit refspec, then confirm with `git ls-remote`.
