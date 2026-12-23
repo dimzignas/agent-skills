@@ -39,7 +39,7 @@ When a field is added, search every load and save site. Code that copies fields 
 
 ## Stage 2: QC (main session)
 
-Run the QC list. Search for leftovers of renamed or removed names. A failure goes back to the lane that owns the file. When green, and with the person's OK, make a local checkpoint commit before QA.
+Run the QC list. Search for leftovers of renamed or removed names. A failure goes back to the lane that owns the file. When green, and with the person's OK, make a local checkpoint commit before QA. If "Commits" in `build-loops.md` is `at-end` or `on-request`, skip that commit unless the person asks for it, and run no other agent in parallel with QA1.
 
 ## Stage 3: QA
 
