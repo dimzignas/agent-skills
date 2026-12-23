@@ -40,4 +40,6 @@ Commands use `glab`; `glab api` resolves `:id` to the current project. Tier fact
 
 ## Templates
 
-Check first: `find .gitlab -type f`. Issue templates go in `.gitlab/issue_templates/*.md` and MR templates in `.gitlab/merge_request_templates/*.md`. Markdown only: GitLab has no YAML form equivalent. Templates must be on the default branch to appear, and `Default.md` auto-applies. Quick actions at the bottom of a template set labels and milestone on submit, GitLab's substitute for a form's default labels: `/label ~"phase:3" ~"track:1-auth" ~"priority:must"`, `/milestone %"Phase 3"`. The closing reminder is `Closes #<iid>`.
+Check first: `find .gitlab -type f`. Issue templates go in `.gitlab/issue_templates/*.md` and MR templates in `.gitlab/merge_request_templates/*.md`. Markdown only: GitLab has no YAML form equivalent. Templates must be on the default branch to appear, and `Default.md` auto-applies. Quick actions at the bottom of a template set labels and milestone on submit, GitLab's substitute for a form's default labels: `/label ~"phase:3"`, `/milestone %"Phase 3"`. The closing reminder is `Closes #<iid>`.
+
+Write the [shared templates](../SKILL.md#templates) as `task.md`, `bug_report.md` and `feature_request.md` in the issue template folder, and `change-request.md` as `merge_request_templates/Default.md`. Add no YAML header. Put quick actions last, each on its own line and outside comments, and only for labels every issue of that type shares. A phase label or milestone needs an update at each new phase.
