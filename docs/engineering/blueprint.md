@@ -30,6 +30,8 @@ Runs a gated planning session that takes a project, existing or blank, from a ro
 
 **What if my answer depends on something nobody has decided?** The item is recorded as an Open Item or Not Yet Specified, and design that depends on it waits. The skill will not fill the gap with a plausible default.
 
+**Where do the numbers in the doc come from?** Each stated value, such as a limit or a timeout, names its source: a measurement, primary docs, or a decision with who made it and when. A value with no source is marked unconfirmed, and work that depends on it waits. You can accept a provisional value, and the doc records that as your decision.
+
 **Do I need the other skills installed?** Yes, install the whole plugin. `blueprint` calls `research`, `grilling`, `domain-modeling`, `codebase-design`, `tasks`, `issue-tracking`, `agent-guidance` and `phase-closeout`.
 
 ## Limitations
@@ -44,5 +46,6 @@ Runs a gated planning session that takes a project, existing or blank, from a ro
 
 - The architecture doc opens with a Scope Statement you confirmed, and every Details section has an Origin.
 - Questions arrive as one numbered round at a time, each with a recommended answer, and business-process questions say "undocumented, your call".
+- Every stated value has a source beside it, or says "unconfirmed".
 - Open items stay open until you resolve them, and nothing is built around them.
 - After a late correction, you see an audit of every earlier decision, not a patch to the newest section.
