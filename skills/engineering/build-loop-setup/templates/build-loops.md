@@ -51,6 +51,8 @@ To resume, do the same (see "Resume"). Your reply at each plan gate moves the wo
 
 Re-read this section at the start of every item, and after any compaction.
 
+Every decision question to the person carries the options, your recommendation and the reason for it. If you have no basis to recommend, say so and name what is missing.
+
 ### Resume
 
 If a record exists, skip Setup. Read the mode from the record. Check out its branch and read `git status`. Report any uncommitted diff against the first unchecked item, and read its saved plan and attempt count, before planning.
@@ -89,7 +91,7 @@ Runs once, after Setup. Skip it in `step` mode.
    - **Pass rule:** QC is green, no finding blocks, and, where the item has a live step, the live test matches its wording. If the live step cannot run yet and the person accepts at the gate, the result is `pass, live deferred`. Otherwise record `fail` or `unresolved`, with the reason.
    - **Code before model:** a check with one correct answer runs as a script.
 6. **Correction:** a failure returns to this item only, with the reason and the evidence. Log each attempt in the record. Stop and report after three attempts. Never weaken a check to obtain a pass.
-7. **Record:** real output only. Each item records `pass`, `pass, live deferred`, `fail` or `unresolved`, plus evidence: a file path or actual output. Missing evidence stays visible as `unresolved`. Tick the item on either pass result. Note any divergence from the spec as "Correction found during implementation".
+7. **Record:** real output only. Each item records `pass`, `pass, live deferred`, `fail` or `unresolved`, plus evidence: a file path or actual output. Missing evidence stays visible as `unresolved`. Tick the item on either pass result. Note any divergence from the spec as "Correction found during implementation". List the agents' decisions and assumptions. Show them to the person at the checkpoint in `step` mode, or in the final report in `batch` mode.
 8. **Checkpoint:** after a pass, make one local commit for the item, including the record. In `step` mode wait for the person's OK first. In `batch` mode the batch OK covers it. No push.
 
 ### Delegation
@@ -97,8 +99,10 @@ Runs once, after Setup. Skip it in `step` mode.
 - **Separate builder and checker:** no agent grades its own work. For an inline build, the main session may run mechanical QC. Any review or mutation check goes to a fresh agent, or the plan gate states it is skipped and the person accepts.
 - **Evidence, not reports:** read the diff and rerun the checks in the main session. An agent's report is data, not approval.
 - **Tight brief:** exact files, item ID, what not to touch, and the check that proves done. If you cannot write this, do not delegate yet.
+- **Decisions come back:** put this rule and the next one in every brief. The agent ends its report with: decisions made and why, options rejected, assumptions, open questions, and evidence. "None" is a valid entry, a missing one is not.
+- **Unplanned choice:** the agent stops and returns the question, with options and a recommendation, when the approved plan does not settle a choice that changes behaviour, an interface, stored data, a dependency, or a file outside the brief. It decides smaller choices itself and reports them. The main session asks the person, adding its own recommendation if it differs, then continues the same agent with the answer, or briefs a new one.
 - **Small edits stay inline:** a cold-start agent costs more than a small fix.
-- **Fresh reviewer:** give the reviewer the spec and the diff, not the builder's reasoning. The diff is everything since the base, including uncommitted changes and new untracked files.
+- **Fresh reviewer:** give the reviewer the spec and the diff, not the builder's reasoning. The diff is everything since the base, including uncommitted changes and new untracked files. The decision report goes to the person and the record, not to the reviewer.
 - **Models:** set the model on every agent call. If "Models" lists allowed models, use only those. If it has no list, ask which models are allowed before delegating, and record the answer there. Never assume a model is available.
 - **Parallel work:** disjoint files per agent. Agents never commit. Follow any user-level agent instructions.
 - **Failure:** retry with the evidence, escalate one listed tier, or finish in the main session. Log it.
@@ -119,6 +123,7 @@ Each push, change request and merge needs the person's go-ahead.
 - A plan gate (per item in `step` mode, the batch gate in `batch` mode), live test or checkpoint OK is waiting for the person.
 - In `batch` mode, an item drifted from the approved plan (see "Batch plan gate"), or a "Stop and ask before" case came up.
 - A blocker needs a decision, or the task is deferred.
+- An agent returned an unplanned choice (see "Delegation"). In `batch` mode, this re-opens the gate for the affected items.
 - An item failed three attempts.
 - Every item is checked. Report, listing deferred live steps. The change request opens only after any required live test and the person's OK.
 

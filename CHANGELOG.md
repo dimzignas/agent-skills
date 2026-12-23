@@ -4,6 +4,10 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Changed
+
+- `build-loop-setup`: in the generated loop file, delegated agents report their decisions, rejected options, assumptions and open questions. An agent that meets a choice the plan does not settle stops and returns it, and the main session asks you. Every decision question carries options, a recommendation and the reason. Run `build-loop-setup` again to add this to an existing loop file.
+
 ## [0.4.1] - 2026-12-15
 
 ### Added
