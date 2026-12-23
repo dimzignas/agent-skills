@@ -20,6 +20,8 @@ Structured as **named sections modeled on arc42** (the standard, technology-agno
 
 **Every subsection below still needs a non-empty Origin field**: what triggered this content: the Initial Scope Statement, a specific Stage 4 research finding, or a Stage 10 scope-correction, referenced by stage/date rather than re-explained. This is a gate, not a nice-to-have (see the guideline's Stage 7 exit condition), and it applies uniformly across the named sections below.
 
+**Every stated value names its source beside it**, or says "unconfirmed" and appears in Open Items. For example: "Timeout: 30 s (slowest of 200 requests took 21 s, `<command>`, [date])".
+
 If a section's content depends on something still listed in Open Items or Not Yet Specified below, say so explicitly in the section itself rather than presenting the decision as fully settled. Do not let the Open Items or Not Yet Specified list be the only place a real gap shows up.
 
 ### 1. Context & Scope

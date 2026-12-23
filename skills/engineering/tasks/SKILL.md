@@ -22,6 +22,7 @@ For phase > 1 also:
 
 - The breakdown opens with a Phase Goal & Exit Criteria section, confirmed before any task starts.
 - Every task has the six fields: implements, blocked by, acceptance check, interface contract, priority (`must` or `nice`), docs.
+- A task that states a value (limit, timeout, size, threshold, version) carries its source in an Evidence line, copied from the architecture doc where it has one. A provisional value the person accepted counts as a decision and does not block. A task that depends on an unconfirmed value stays blocked ([Values carry evidence](../blueprint/references/document-set.md#universal-conventions)).
 - Every architecture doc section maps to at least one task or is marked deferred (Task Index).
 - Dependency analysis is real: what actually blocks what, never existing groups relabeled "Person 1/2/3".
 - A task with no clean mapping to an architecture section has its own Origin field ([Mechanism 1](../blueprint/references/guideline.md#mechanism-1-lightweight-requirements-traceability)).

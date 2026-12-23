@@ -67,7 +67,7 @@ Run before calling a session or phase done. Each line names the gate it audits. 
 - [ ] Batching followed unless sequencing was requested ([Topic Handling](references/guideline.md#topic-handling-mechanism-4))
 - [ ] Security-adjacent decisions were verified, not only labeled ([Mechanism 5](references/guideline.md#mechanism-5-ai-caution-note-security-adjacent-decisions))
 - [ ] Doc layout confirmed before the first full draft, even if Stage 1 was skipped, and any relayout done before other doc edits ([Doc layout](references/document-set.md#doc-layout))
-- [ ] Every draft passed the Pre-Send Verification Pass; every Details section has Origin ([Stage 7](references/guideline.md#stage-7-document-compilation))
+- [ ] Every draft passed the Pre-Send Verification Pass; every Details section has Origin; every stated value has a source or is marked unconfirmed ([Stage 7](references/guideline.md#stage-7-document-compilation), [Values carry evidence](references/document-set.md#universal-conventions))
 - [ ] Task breakdown: Phase Goal first, six-field tasks with Priority, real dependency analysis, Origin on orphans, Provenance table if renumbered ([`tasks` gate](../tasks/SKILL.md#exit-gate))
 - [ ] Architecture and business process separated when they are different questions ([skeleton](templates/business-process-skeleton.md))
 - [ ] Existing conventions checked on disk; any issue rollout confirmed first ([Stage 9](references/guideline.md#stage-9-repo-alignment))
