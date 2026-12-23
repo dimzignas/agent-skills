@@ -15,14 +15,14 @@ The task breakdown stays the source of truth. Re-derive from it when it changes,
 ## Steps
 
 1. **Labels and milestones first**, so issues carry them from creation. Labels: `phase:<N>` (one per phase, persists), `track:<M>-<slug>` (short, restarts per phase, description "Build Phase N Track M"), `priority:must` and `priority:nice`. Every task issue gets all three. Milestones, for example one per phase, are optional.
-2. **Create every task issue**, in any order. The body is the task's six-field structure (implements, blocked by, acceptance check, interface contract, priority, docs). Record each real number: `#<number>` on GitHub, the `#<iid>` on GitLab (plus the global `id` when epics are in play).
+2. **Create every task issue**, in any order. The body follows [task.md](../templates/task.md): the task's six fields (implements, blocked by, acceptance check, interface contract, priority, docs), plus its optional sections where they apply. Fill every placeholder and drop the guidance comments. Record each real number: `#<number>` on GitHub, the `#<iid>` on GitLab (plus the global `id` when epics are in play).
 3. **Create one tracking issue per track.** The body is a checklist of literal `- [ ] #<real-number>` lines, real references and not descriptive text.
 4. **Link each task issue to its track as a real relation**, not only the checklist line. Use the host's parent link: [GitHub sub-issue](github.md#real-links), or on GitLab an epic (Premium and Ultimate) or `relates_to` links ([GitLab links](gitlab.md#real-links)). State plainly in the plan where no rollup exists.
-5. **Wire each `Blocked by` as a real blocking link**, per the host file. Where the tier has none (GitLab Free), use `relates_to` plus the text, and say that blocking status must be checked by hand.
+5. **Wire each `Blocked by` as a real blocking link**, per the host file. Where the tier has none (GitLab Free), use `relates_to` plus the text, and say that blocking status must be checked by hand. A blocker with no issue, such as an unconfirmed value, stays as text.
 6. **Rewrite each issue's `Blocked by` text** to real issue numbers once they exist (`gh issue edit` or `glab issue update --description-file`).
 7. **Write each real issue number back** into the task breakdown's `Issue` field.
 8. **Keep the checklist and text too.** They are the human-readable summary. The real relations make status live and queryable.
-9. **Scaffold templates** if the repo has none. Check first, never assume. They make an issue or change request filed by hand through the host UI match the shape an agent would create. Issue template: the six task fields as body sections (priority included, so must or nice reaches the tracker), defaulting to the labels from step 1. Change-request template: a Summary section, a test-plan checklist, and a closing-keyword reminder. Template paths and the default-label mechanism are in the host files. Skip this step for a project that does not use its host's tracker for tasks.
+9. **Scaffold missing templates.** Check first, never assume. They make an issue or change request filed by hand through the host UI match the shape an agent would create. Follow [Templates](../SKILL.md#templates), which holds the ready-made files. Template paths and the default-label mechanism are in the host files. Skip this step for a project that does not use its host's tracker for tasks.
 
 ## Plan document template
 
@@ -42,13 +42,13 @@ Ready-to-run [`gh` | `glab`] commands that turn the task breakdown's tasks into 
 [commands]
 
 ## Setup: Issue & PR/MR Templates
-[the two file contents, once confirmed]
+[the filled template files, once confirmed]
 
 ## Per-Track Tracking Issues
 [commands, plus a "Done, [date]" status block recording real numbers once run]
 
 ## Track N: [Name]
-[one create command per task, body = the six-field structure, labels = phase, track and priority, then that task's blocking-link command]
+[one create command per task, body = task.md, filled, labels = phase, track and priority, then that task's blocking-link command]
 
 ## Changelog
 | Version | Date | Change |

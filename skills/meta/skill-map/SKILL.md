@@ -35,7 +35,7 @@ Every skill in the `agent-skills` plugin, and when to reach for it. This map onl
 
 | Skill | Reach for it when | Invocation |
 |---|---|---|
-| [issue-tracking](../../tracking/issue-tracking/SKILL.md) | Creating or editing an issue or PR/MR on GitHub or GitLab, or turning tasks into issues | model |
+| [issue-tracking](../../tracking/issue-tracking/SKILL.md) | Creating or editing an issue or PR/MR on GitHub or GitLab, adding issue or PR/MR templates, or turning tasks into issues | model |
 
 ## Typical flows
 

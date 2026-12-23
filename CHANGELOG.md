@@ -4,6 +4,15 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Added
+
+- `issue-tracking`: ready-made templates for tasks, bugs, feature requests and PRs/MRs, for GitHub and GitLab. The skill fills them from the project, shows them before writing, and never overwrites existing ones.
+
+### Changed
+
+- `issue-tracking`: a value stated in an issue or PR/MR, such as a limit or a timeout, names its source or is marked "unconfirmed". The task and PR/MR templates have an Evidence section for this.
+- `blueprint` and `tasks`: the same rule applies where values are first decided. The architecture doc names a source beside each stated value, tasks carry it in an Evidence line, and a task that depends on an unconfirmed value stays blocked. You can accept a provisional value, recorded as your decision.
+
 ## [0.4.2] - 2026-12-23
 
 ### Added

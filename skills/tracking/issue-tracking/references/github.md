@@ -28,4 +28,18 @@ Both calls take the issue's **database id**, not its number: `gh api repos/:owne
 
 ## Templates
 
-Check first: `find .github -type f`. Issue templates live in `.github/ISSUE_TEMPLATE/` as `*.md` or `*.yml` (structured forms). The PR template is `.github/pull_request_template.md`. Its closing reminder is `Closes #<n>`.
+Check first: `find .github -type f`, and look for `pull_request_template.*` in the repo root and `docs/`, in any letter case. Issue templates live in `.github/ISSUE_TEMPLATE/` as `*.md` or `*.yml` (structured forms). The PR template is `.github/pull_request_template.md`. Its closing reminder is `Closes #<n>`.
+
+Write the [shared templates](../SKILL.md#templates) as `task.md`, `bug_report.md` and `feature_request.md` in the issue template folder, and `change-request.md` as the PR template. Each issue template starts with this header, and the PR template has none:
+
+```yaml
+---
+name: Bug report
+about: Something does not work as expected
+title: ""
+labels: bug
+assignees: ""
+---
+```
+
+Default only the labels every issue of that type shares. A `phase:<N>` default needs an update at each new phase. `gh issue create --body` skips the template, so an agent fills in the same sections itself.
