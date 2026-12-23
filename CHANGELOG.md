@@ -4,6 +4,8 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-23
+
 ### Added
 
 - `issue-tracking`: ready-made templates for tasks, bugs, feature requests and PRs/MRs, for GitHub and GitLab. The skill fills them from the project, shows them before writing, and never overwrites existing ones.
@@ -150,7 +152,8 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 - Seven skills copied from `mattpocock/skills`: `codebase-design`, `domain-modeling`, `research`, `tdd`, `pr`, `grilling` and `writing-for-agents`.
 - The plugin and marketplace manifests, a README and agent guidance.
 
-[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.4.3...HEAD
+[0.4.3]: https://github.com/dimzignas/agent-skills/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/dimzignas/agent-skills/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/dimzignas/agent-skills/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/dimzignas/agent-skills/compare/v0.3.4...v0.4.0
