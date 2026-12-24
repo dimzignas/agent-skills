@@ -1,7 +1,7 @@
 {
   "upstream": {
     "repo": "https://github.com/mattpocock/skills",
-    "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
     "license": "LICENSES/mattpocock-skills.MIT"
   },
   "notices": [
