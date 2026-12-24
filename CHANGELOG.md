@@ -4,6 +4,28 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+These changes come from real use in three projects. Run `build-loop-setup` again to add them to an existing loop file.
+
+### Added
+
+- `build-loop-setup`: review levels. The plan proposes a fresh agent, `/code-review medium` or `/code-review high` by risk, and you confirm.
+- `build-loop-setup`: `batch` mode can group items that share code, with one check, review and commit per group.
+- `build-loop-setup`: a `Record commits` project value keeps the task record out of code commits when your repo separates docs and code.
+- `build-loop-setup`: tests for new logic come from numbered spec statements, before the code or from an agent that has not seen it. Live test samples are tried through the real entry point before the plan gate, and visible work is checked for each role.
+- `build-loop-setup`: an urgent finding stops the work, even outside the task. Other outside findings are listed, and you place them at close-out.
+
+### Changed
+
+- `build-loop-setup`: a task uses the default mode without asking again, and you can change commit timing for one task.
+- `build-loop-setup`: a question from you at a gate is never taken as approval. A fix made after a review is reviewed or marked as not reviewed. You decide on each deferred live test at close-out.
+- `build-loop-setup`: the run log has one row per group, fixed values, and columns for review findings and mutation results.
+- `build-loop-setup`: an update points out project values that contradict a core rule.
+
+### Fixed
+
+- `build-loop-setup`: drafts are saved beside the target file, so a cleared temporary folder no longer loses them.
+- `build-loop-setup`: the heavy mode file names the project's real main file, and paths numbered by phase use a pattern instead of the current phase.
+
 ## [0.4.3] - 2026-12-23
 
 ### Added
