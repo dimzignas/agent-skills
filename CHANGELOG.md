@@ -4,6 +4,8 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-24
+
 These changes come from real use in three projects. Run `build-loop-setup` again to add them to an existing loop file.
 
 ### Added
@@ -174,7 +176,8 @@ These changes come from real use in three projects. Run `build-loop-setup` again
 - Seven skills copied from `mattpocock/skills`: `codebase-design`, `domain-modeling`, `research`, `tdd`, `pr`, `grilling` and `writing-for-agents`.
 - The plugin and marketplace manifests, a README and agent guidance.
 
-[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.4.3...HEAD
+[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.4.4...HEAD
+[0.4.4]: https://github.com/dimzignas/agent-skills/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/dimzignas/agent-skills/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/dimzignas/agent-skills/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/dimzignas/agent-skills/compare/v0.4.0...v0.4.1
