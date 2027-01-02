@@ -2,7 +2,7 @@
 
 ## Implements
 
-<!-- Architecture sections or ADRs this task builds, or "none" plus the Origin section. Never an issue number: GitLab reads "Implements" before an issue number as a closing keyword. -->
+<!-- Architecture sections, ADRs, or spec stories (by number) this task builds, or "none" plus the Origin section. Never an issue number: GitLab reads "Implements" before an issue number as a closing keyword. -->
 
 ## Blocked by
 

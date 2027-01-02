@@ -40,4 +40,4 @@ When the person asks for issue or change request templates, or a rollout reaches
 
 ## Rolling tasks out as issues
 
-When a confirmed task breakdown becomes real issues, draft and confirm a rollout plan first. Creating dozens of issues is visible and hard to reverse. Follow [references/rollout-plan.md](references/rollout-plan.md).
+When a confirmed task breakdown becomes real issues, draft and confirm a rollout plan first. A single feature takes the [light rollout](references/rollout-plan.md#light-rollout). Creating dozens of issues is visible and hard to reverse. Follow [references/rollout-plan.md](references/rollout-plan.md).

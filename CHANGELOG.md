@@ -14,6 +14,7 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 ### Changed
 
 - `tasks`: accepts a confirmed feature spec as well as an architecture doc, with a shorter format for a single feature. It also updates unbuilt tasks when a change makes them wrong.
+- `issue-tracking`: a light rollout for a single feature, with type and priority labels only. The spec issue becomes the parent when there is one.
 
 ## [0.4.4] - 2026-12-24
 

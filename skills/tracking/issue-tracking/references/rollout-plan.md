@@ -4,6 +4,8 @@ Turns a confirmed task breakdown into real tracker issues. Draft the plan, get i
 
 Applies only when tasks will be represented as real issues. Not every project wants task-level issues. Skip the plan otherwise.
 
+For a feature breakdown made from a spec, use the [light rollout](#light-rollout) instead of the full steps.
+
 The task breakdown stays the source of truth. Re-derive from it when it changes, so the plan and the tracker do not drift apart.
 
 ## Before drafting
@@ -23,6 +25,15 @@ The task breakdown stays the source of truth. Re-derive from it when it changes,
 7. **Write each real issue number back** into the task breakdown's `Issue` field.
 8. **Keep the checklist and text too.** They are the human-readable summary. The real relations make status live and queryable.
 9. **Scaffold missing templates.** Check first, never assume. They make an issue or change request filed by hand through the host UI match the shape an agent would create. Follow [Templates](../SKILL.md#templates), which holds the ready-made files. Template paths and the default-label mechanism are in the host files. Skip this step for a project that does not use its host's tracker for tasks.
+
+## Light rollout
+
+For one feature, with no phase or tracks. Show the plan in chat, with no plan document: every issue title, its labels, its blockers, and any label or milestone to create. Wait for an OK, then run it.
+
+1. **Labels:** the type label and `priority:must` or `priority:nice`. No `phase:` or `track:` label. Create a missing one only if the plan listed it.
+2. **Milestone:** only if the person wants one.
+3. **Parent:** the spec's own issue, when the spec was published as one, linked for real (step 4). Otherwise none. No tracking issue either way.
+4. **Issues, links and text:** steps 2 and 5 to 8 above, unchanged.
 
 ## Plan document template
 
