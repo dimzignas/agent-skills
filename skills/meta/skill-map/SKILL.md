@@ -15,7 +15,7 @@ Every skill in the `agent-skills` plugin, and when to reach for it. This map onl
 | [blueprint](../../engineering/blueprint/SKILL.md) | Planning or redesigning a system architecture, starting from a vague idea, or compiling an architecture discussion into docs | model |
 | [tasks](../../engineering/tasks/SKILL.md) | Turning a confirmed architecture doc or feature spec into a task breakdown, updating unbuilt tasks after a change, starting a new phase's breakdown, or writing a task completion record | model |
 | [agent-guidance](../../engineering/agent-guidance/SKILL.md) | Creating, updating or auditing CLAUDE.md or AGENTS.md | model |
-| [phase-closeout](../../engineering/phase-closeout/SKILL.md) | Closing a build phase, or promoting a learning during one | model |
+| [phase-closeout](../../engineering/phase-closeout/SKILL.md) | Closing a build phase, including triage of the findings it left, or promoting a learning during one | model |
 | [build-loop-setup](../../engineering/build-loop-setup/SKILL.md) | Generating or updating the file a project attaches to run a task with plan gates, delegation and QC/QA | user |
 | [codebase-design](../../engineering/codebase-design/SKILL.md) | Designing a module's interface, seams or depth | model |
 | [domain-modeling](../../engineering/domain-modeling/SKILL.md) | Pinning down terminology (`GLOSSARY.md`) or recording a hard-to-reverse decision (ADR) | model |
@@ -38,7 +38,7 @@ Every skill in the `agent-skills` plugin, and when to reach for it. This map onl
 
 | Skill | Reach for it when | Invocation |
 |---|---|---|
-| [issue-tracking](../../tracking/issue-tracking/SKILL.md) | Creating or editing an issue or PR/MR on GitHub or GitLab, adding issue or PR/MR templates, or turning tasks into issues | model |
+| [issue-tracking](../../tracking/issue-tracking/SKILL.md) | Creating or editing an issue or PR/MR on GitHub or GitLab, recording or triaging a finding, adding issue or PR/MR templates, or turning tasks into issues | model |
 
 ## Which planning route
 

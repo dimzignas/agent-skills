@@ -76,7 +76,7 @@ Run before calling a session or phase done. Each line names the gate it audits. 
 - [ ] Existing conventions checked on disk; any issue rollout confirmed first ([Stage 9](references/guideline.md#stage-9-repo-alignment))
 - [ ] Stage 6 re-argument, or a full Stage 10 audit once any confirmed document or written file holds a decision built on the invalidated premise, then a consistency sweep with its result reported ([Stage 10](references/guideline.md#stage-10-scope-correction-pass), [Stage 11](references/guideline.md#stage-11-final-consistency-sweep))
 - [ ] Guidance file and README drafted and confirmed, any genuine gap named ([`agent-guidance` gate](../agent-guidance/SKILL.md#exit-gate), [Stage 12](references/guideline.md#stage-12-handoff-artifacts))
-- [ ] Carry-overs gated and logged; learnings promoted when found; retrospective confirmed before reset and deletion ([`phase-closeout` gate](../phase-closeout/SKILL.md#exit-gate))
+- [ ] Carry-overs gated and logged; findings triaged, none left waiting; learnings promoted when found; retrospective confirmed before reset and deletion ([`phase-closeout` gate](../phase-closeout/SKILL.md#exit-gate))
 
 ## Handing off
 

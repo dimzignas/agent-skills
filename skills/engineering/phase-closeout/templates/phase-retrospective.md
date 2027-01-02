@@ -23,6 +23,11 @@ Produced by the `phase-closeout` skill at `docs/retrospectives/phase-<N>.md`. Su
 Every Completion Record "What's left" item and unchecked live-verification checkbox, resolved here or carried as an Open Item into Phase [N+1].
 | Item | Source task | Resolution / carried to |
 
+## Findings Triaged
+Every finding that was waiting for triage at closeout. None is left undecided.
+| Finding | Type | Decision (schedule, later, close) | Reason, and target phase if scheduled |
+|---|---|---|---|
+
 ## Per-Task Docs Archive
 Pre-deletion commit: `<sha>`: `git show <sha>:docs/tasks/track-<N>-<slug>/<task-id>/...` recovers any deleted doc.
 

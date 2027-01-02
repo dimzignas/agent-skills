@@ -18,7 +18,7 @@ For phase > 1 also:
 - The previous phase passed its closeout (`phase-closeout`).
 - The architecture doc is re-confirmed. If it changed, it is also version-bumped with a Changelog row, unless the project's own versioning rule says otherwise.
 - A new file `docs/tasks-<project>-phase-<N>.md` is started. The prior phase's file stays as a historical record.
-- Seed the new file by re-pitching the prior phase's Carry-over Log and its retrospective's "What to Change Next Phase". Nothing is auto-inherited ([Carry-over Gate](../phase-closeout/SKILL.md#carry-over-gate)).
+- Seed the new file by re-pitching the prior phase's Carry-over Log and its retrospective's "What to Change Next Phase", plus the findings scheduled for this phase. Look again at the ones marked later. Nothing is auto-inherited ([Carry-over Gate](../phase-closeout/SKILL.md#carry-over-gate)).
 
 ## Exit gate
 

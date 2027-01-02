@@ -18,6 +18,9 @@ The actual checks run: test suite output, manual verification steps, what was co
 ## What's left
 Anything the task's own acceptance check flagged as deferred (e.g. a live/manual-only check that needs real credentials not yet available): explicit, not silently dropped. State plainly if there's genuinely nothing left.
 
+## Findings (optional)
+- [what was discovered outside this task]: [issue number, `docs/findings.md`, or dropped with the reason]
+
 ## Learnings (optional)
 - [learning]: promoted to [agent-guidance file (CLAUDE.md/AGENTS.md) / decisions.md / ADR-n / docs/learnings.md] | task-local
 ```
