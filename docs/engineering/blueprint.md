@@ -27,7 +27,7 @@ For a feature that changes no confirmed decision, use `to-spec` instead. See [Wh
 
 **Why so many gates?** Each documented failure was a known rule skipped, not a missing rule. A gate is a structural stop, so skipping it means overriding it on purpose.
 
-**What if I picked the wrong skill?** It checks at the start whether the work changes a confirmed decision. If not, it recommends the lighter route, and you choose.
+**What if I picked the wrong skill?** It checks at the start whether the work contradicts a confirmed decision. If not, it recommends the lighter route, and you choose.
 
 **Something came up after the docs were confirmed. Do I start over?** No. It enters at the correction stage: every earlier decision is marked keep, revise or discard before any file changes.
 

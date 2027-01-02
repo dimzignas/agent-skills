@@ -9,13 +9,14 @@ What to type, and what you get, when a piece of work crosses several skills. The
 
 ## Which route do I need?
 
-Ask one question: **does this make a confirmed decision wrong?** Size does not matter. A one-line idea can break the architecture, and a large feature can leave it alone.
+Ask one question: **does this make a confirmed decision wrong?** Size does not matter. A one-line idea can break the architecture, and a large feature can leave it alone. Adding something new is fine as long as every confirmed decision stays true.
 
 | The work | Start with |
 |---|---|
 | A new system, or a vague idea for one | `blueprint` |
 | You cannot tell yet | `/agent-skills:grill-with-docs` |
-| Changes a business rule, the architecture, or a decision other work relies on | `blueprint` |
+| Changes only what one feature's spec decided | Edit the spec, then `tasks` to update its breakdown |
+| Contradicts a confirmed business rule, architecture choice, or decision other work relies on | `blueprint` |
 | Makes only unbuilt tasks wrong | `tasks`, to update the breakdown |
 | Breaks nothing, needs several tasks | `/agent-skills:to-spec` |
 | Breaks nothing, fits one task | One issue, then build it |
@@ -66,7 +67,7 @@ You see the plan first: titles, labels, blockers, and anything to create. After 
 
 > Build issue 21 test-first.
 
-Then ask for the PR, which closes the issue when it merges into the default branch.
+Then ask for the PR, which closes the issue when it merges into the default branch. After the last `must` task, the breakdown is marked done, the spec's issue is closed if it has one, and you are offered a triage of any findings.
 
 ## A whole project
 
@@ -112,7 +113,7 @@ You decide on carry-overs, open items and findings, confirm the retrospective, t
 
 You planned an older project, and each task you build turns up new bugs, gaps and ideas.
 
-**During the task,** they are listed in the task's record, and the task continues. Three kinds do not wait: a security, data-loss or broken-build problem, one that blocks the phase goal, and one that makes an unbuilt task wrong.
+**During the task,** they are listed in the task's record, and the task continues. Three kinds do not wait: a security, data-loss or broken-build problem, one that blocks the phase goal, and one that makes a confirmed decision or an unbuilt task wrong.
 
 **When the task closes,** you keep or drop each one. The kept ones become issues labelled `needs-triage`, or entries in `docs/findings.md` if the project has no tracker.
 
@@ -120,13 +121,13 @@ You planned an older project, and each task you build turns up new bugs, gaps an
 
 > Show me the findings waiting for triage, with a recommendation for each.
 
-For each, you choose: schedule it, leave it for later with a reason, or close it. Phase closeout does the same for any still waiting.
+For each, you choose: schedule it, leave it for later with a reason (labelled `later`), or close it. Phase closeout does the same for any still waiting, and so does finishing a feature.
 
 **When several have one fix:**
 
 > Findings 11, 12 and 13 can all be solved by moving the export to a background job. Group them under one task.
 
-You get one task issue with the three findings as its children. They stay open until the PR merges, and the PR closes each one it solved. If two findings are the same problem, one is kept and the other is closed as a duplicate.
+You get one task issue with the three findings as its children. They stay open until the PR merges, and the PR closes each one it solved. One it did not solve goes back to waiting for triage. If two findings are the same problem, one is kept and the other is closed as a duplicate.
 
 **When one changes the plan:**
 

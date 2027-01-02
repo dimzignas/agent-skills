@@ -14,7 +14,7 @@ Applies one set of conventions whenever an agent creates or edits an issue or a 
 
 ## Labels
 
-Two questions, two kinds of label. **What is it?** One of `task`, `bug` or `enhancement`. **Has someone decided on it?** `needs-triage` until you do. A project that already tells types apart another way keeps its own. Missing labels are created only after your OK.
+Two questions, two kinds of label. **What is it?** One of `task`, `bug` or `enhancement`. **Has someone decided on it?** `needs-triage` until you do, or `later` if you postpone it. A project that already tells types apart another way keeps its own. Missing labels are created only after your OK.
 
 ## Findings
 
@@ -22,7 +22,7 @@ A finding is anything you discover while doing other work. It is captured now an
 
 Each project keeps them in one place: issues labelled `needs-triage` by default, or `docs/findings.md` without a tracker. One line in the guidance file says which, so every new session knows. For each finding you choose to schedule it, leave it for later with a reason, or close it.
 
-When one task solves several findings, they become children of that task and close with its PR. See [Findings while you build](../walkthroughs.md#findings-while-you-build).
+When one task solves several findings, they become children of that task and close with its PR. One that the PR did not solve stays open and waits for triage again. See [Findings while you build](../walkthroughs.md#findings-while-you-build).
 
 ## Templates
 

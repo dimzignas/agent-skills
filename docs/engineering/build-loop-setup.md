@@ -57,7 +57,7 @@ A fix made after the review is reviewed too, or marked as not reviewed. `/code-r
 
 ## Findings and leftovers
 
-A security problem, data loss, or a broken build or release stops the work at once, even outside the task. A finding that blocks the phase goal, or makes an unbuilt task wrong, is reported at once too, and the affected task waits. Other outside findings are listed in the record. At close-out the loop recommends keeping or dropping each one, and you decide. Kept ones go to the project's findings home: issues labelled `needs-triage`, or `docs/findings.md` without a tracker. You also decide whether each deferred live test is dropped or carried to a named task.
+A security problem, data loss, or a broken build or release stops the work at once, even outside the task. A finding that blocks the phase goal, or makes a confirmed decision or an unbuilt task wrong, is reported at once too, and the tasks that rest on it wait. Other outside findings are listed in the record. At close-out the loop recommends keeping or dropping each one, and you decide. Kept ones go to the project's findings home: issues labelled `needs-triage`, or `docs/findings.md` without a tracker. You also decide whether each deferred live test is dropped or carried to a named task.
 
 ## Heavy mode
 

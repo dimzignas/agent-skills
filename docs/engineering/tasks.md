@@ -28,7 +28,7 @@ Turns a confirmed architecture doc into a task breakdown for one build phase, or
 
 **What are Foundation tasks?** Phase 0 work such as scaffolding or CI, which is horizontal by nature. They are exempt from the slice rules but still need an acceptance check.
 
-**What is different for a single feature?** The file is shorter: no phases, tracks or closeout. Tasks map to the spec's user stories instead of architecture sections. The six fields and the slice rules stay the same. If the feature belongs to the current phase, its tasks can go into that breakdown instead.
+**What is different for a single feature?** The file is shorter: no phases, tracks or closeout. Tasks map to the spec's user stories instead of architecture sections. The six fields and the slice rules stay the same. If the feature belongs to the current phase, its tasks can go into that breakdown instead. When the feature is done, the spec's issue is closed, and you are offered a triage of any findings still waiting.
 
 **Does it create tracker issues?** No. It hands off to `issue-tracking`, which drafts a rollout plan and waits for your confirmation.
 
