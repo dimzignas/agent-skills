@@ -20,6 +20,7 @@ To resume, do the same (see "Resume"). Your reply at each plan gate moves the wo
 - **Tracker reads:** {{tracker-read}}
 - **Tracker writes:** {{tracker-write}}
 - **Token variable:** {{tracker-token}}
+- **Findings:** {{findings-home}}
 - **Default mode:** {{default-mode}} (`step` or `batch`)
 - **Commits:** {{commit-timing}} (`per-item`, `at-end` or `on-request`; the default, and a task can differ)
 - **Record commits:** {{record-commits}} (`with-code`, `separate` or `untracked`)
@@ -133,12 +134,12 @@ Runs once for all items in `batch` mode, and for one item at a time in `step` mo
 
 Each push, change request and merge needs the person's go-ahead.
 
-1. For each live step still deferred, ask the person: ship without it, with a reason, or carry it to a named issue or task. For each outside finding, ask where it goes. Record the answers.
+1. For each live step still deferred, ask the person: ship without it, with a reason, or carry it to a named issue or task. For each outside finding, recommend keep or drop, with the reason. Put the kept ones in the "Findings" home through the `issue-tracking` skill, marked as waiting for triage. Record the answers.
 2. Write the task's completion record. Anything a later task must know goes where that task will read it.
 3. Follow "Close-out steps".
 4. Commit remaining work, with docs separate, and the record with the docs if "Record commits" is `separate`. If the commit choice is `at-end` or `on-request`, propose the commit grouping and wait for the person's OK first. Regroup checkpoint commits by intent only with the person's OK. If "Record commits" is `untracked`, never commit the record: put anything a later task needs in a tracked file or the issue.
 5. Push with an explicit refspec, then confirm with `git ls-remote`.
-6. Open the change request (PR or MR) using the `pr` and `issue-tracking` skills, with the host's closing keyword for the issue. Unchecked boxes stay unchecked, with a reason, and each deferred live step is listed with the person's decision.
+6. Open the change request (PR or MR) using the `pr` and `issue-tracking` skills, with the host's closing keyword for the issue, and for each finding grouped under it that this work solved. Unchecked boxes stay unchecked, with a reason, and each deferred live step is listed with the person's decision.
 7. After merge, confirm the issue closed and delete the branch.
 
 ### Stop rules
@@ -146,7 +147,9 @@ Each push, change request and merge needs the person's go-ahead.
 - A plan gate, live test or checkpoint OK is waiting for the person.
 - An item drifted from the approved plan, or an agent returned an unplanned choice. In `batch` mode, re-open the gate for the affected items.
 - A "Stop and ask before" case came up, a blocker needs a decision, or the task is deferred.
-- **Urgent finding:** security, data loss, or a broken build or release, even outside the task. Stop and report at once, with a recommendation. Any other finding outside the task goes on the "Outside findings" list, unfixed, and work continues.
+- **Urgent finding:** security, data loss, or a broken build or release, even outside the task. Stop and report at once, with a recommendation.
+- **Finding that cannot wait for close-out:** it blocks the phase goal, or makes an unbuilt task wrong. Report it at once, with a recommendation, and hold the affected task. The current task continues unless it rests on the same decision.
+- **Any other finding** outside the task goes on the "Outside findings" list, unfixed, and work continues.
 - A group failed three attempts.
 - Every item is checked. Report, listing deferred live steps and outside findings. The change request opens only after any required live test and the person's OK.
 

@@ -20,6 +20,7 @@ First search for the stamp and for `build-loops.md`. If either exists, use Updat
    - files to read at setup
    - record location (a run file per task, or the task's notes file)
    - tracker: host, read tool, write tool, token variable (see step 3)
+   - findings home: where kept findings go. Take it from the guidance file. If it is not there, recommend tracker issues labelled `needs-triage`, or `docs/findings.md` when the tracker is `none`, and offer to add the line to the guidance file. Write it into `{{findings-home}}`.
    - QC command and QC checklist. An unknown command is written as `none yet`, never guessed. Setup stops until it is set.
    - default mode: `step` (a plan gate per item) or `batch` (one plan for all items, open questions asked up front). Explain both in one line each. A task uses it unless the start message names the other, or the loop recommends a change.
    - commit timing: `per-item` (one local commit per passed item, recommended: easy to undo and resume), `at-end` (none until close-out) or `on-request` (only when the person asks). Write it into `{{commit-timing}}`. It is the default: a task can differ.
