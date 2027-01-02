@@ -1,6 +1,6 @@
 ---
 name: tasks
-description: Turn a confirmed architecture doc into a task breakdown that several people or agents can execute in parallel. Use to break an architecture into tasks, split work across people or agents, start a new phase's breakdown, or write a task completion record.
+description: Turn a confirmed architecture doc or feature spec into a task breakdown that several people or agents can execute in parallel. Use to break an architecture or a spec into tasks, split work across people or agents, start a new phase's breakdown, update unbuilt tasks after a change, or write a task completion record.
 ---
 
 # Tasks
@@ -9,7 +9,9 @@ Produces one task breakdown per build phase: a confirmed Phase Goal, vertical-sl
 
 ## Entry
 
-The person has explicitly confirmed the architecture doc. "Stable" does not count.
+The person has explicitly confirmed the source: the architecture doc, or the spec of one feature. "Stable" does not count. For a spec, read [From a spec](#from-a-spec): it replaces the phase conditions below.
+
+With neither, run the [routing test](../blueprint/references/routing.md) to find which one the work needs.
 
 For phase > 1 also:
 
@@ -32,6 +34,24 @@ For phase > 1 also:
 Paths are defaults: use the recorded [doc layout](../blueprint/references/document-set.md#doc-layout) (this session's chat counts), and ask if none is recorded. Ask where the draft goes, unless already answered this session ([Draft location](../blueprint/references/document-set.md#draft-location)).
 
 Template: [templates/task-breakdown.md](templates/task-breakdown.md). Document conventions (metadata block, Changelog, semantic versioning): [document-set.md](../blueprint/references/document-set.md#universal-conventions).
+
+## From a spec
+
+For one feature with a confirmed spec. Ask where its tasks go: into the current phase's breakdown when the feature belongs to that phase, or a file of its own, `docs/tasks-<feature>.md`, from [templates/feature-breakdown.md](templates/feature-breakdown.md).
+
+The six fields, the vertical-slice rules and the exit gate apply, read this way:
+
+- **Goal:** the spec's Solution, with exit criteria a command or an observation can check. Confirmed before any task starts.
+- **Implements:** the user stories (by number) and implementation decisions the task builds.
+- **Mapping:** every user story is in the Story Index, with a task or marked deferred.
+- **Open questions:** each blocks the tasks that depend on it.
+- **Acceptance check:** uses the test seams agreed in the spec.
+
+A feature file has no tracks, phase conditions or `phase-closeout`. It is done when every `must` task is closed and each exit criterion is checked. Set its status line then. A feature added to a phase breakdown closes with that phase.
+
+## Changing unbuilt tasks
+
+When something makes only unbuilt tasks wrong, show each affected task as keep, revise or drop with the reason, and wait for an OK. Then edit the breakdown, add its Changelog row if it has one, and update the tracker issues through `issue-tracking`. Tasks already built stay as they are: a change to those is a new task.
 
 ## Vertical-slice rules
 

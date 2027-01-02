@@ -5,6 +5,8 @@ Read before writing or updating any planning document (Stages 7, 8, 12, 13). Tem
 | Document | When to create it | Template | Core structure |
 |---|---|---|---|
 | Architecture doc | Once mechanism, approach and roadmap are settled (Stage 7) | [architecture-doc.md](../templates/architecture-doc.md) | Metadata, ToC, Initial Scope Statement, TL;DR, Key Findings, Details as arc42-style named sections (Context & Scope, Constraints, Solution Strategy, Building Block View, Runtime View, Deployment View, Crosscutting Concepts with the tech stack, Architectural Decisions as an index of ADR files, Quality Requirements, Risks & Technical Debt, Glossary as a pointer), each with Origin, then Recommendations, Non-Goals, Not Yet Specified, Open Items, References, Changelog |
+| Spec (`docs/specs/<feature>.md`, or a tracker issue) | One feature that changes no confirmed decision but needs several tasks ([routing test](routing.md)) | Owned by [to-spec](../../to-spec/SKILL.md) | Status line, problem, solution, user stories, implementation decisions, testing decisions, open questions, out of scope, notes |
+| Feature breakdown (`docs/tasks-<feature>.md`) | Once a spec is confirmed | [feature-breakdown.md](../../tasks/templates/feature-breakdown.md). Owned by `tasks` | Status line, goal and exit criteria, tasks (six fields), deferred, story index |
 | Task breakdown | Once the architecture doc exists and work needs assigning or parallelizing (Stage 8) | [task-breakdown.md](../../tasks/templates/task-breakdown.md). Owned by `tasks` | Metadata, ToC, how-to-use, phase goal and exit criteria, team-size fallback, coordination rules, grouped tasks (six fields, plus Origin for orphans and Evidence where a value is stated), one file per phase, deferred work, sync points, command reference, carry-over log, cross-reference index, Changelog |
 | Business-process skeleton | When architecture and real-world process are genuinely different, unanswered questions | [business-process-skeleton.md](../templates/business-process-skeleton.md) | Metadata, ToC, why-this-exists, what-is-defined-elsewhere, numbered open-question sets (no invented answers), how-to-use, Changelog |
 | Future or deferred-scope reference | When something is explicitly scoped out but should not be lost | [deferred-scope-reference.md](../templates/deferred-scope-reference.md) | Metadata, ToC, what-this-is-and-isn't, origin, deferred items, if-picked-up-later, Changelog |
@@ -40,7 +42,7 @@ Before the first full document draft in a session, ask where drafts go: chat, re
 
 ## Universal conventions
 
-Apply to every document above, except the Decisions Log, Learnings Log, Task Completion Record, ADRs, the glossary, the README and the agent-guidance file. Those are append-only logs, immutable records or living reference files, not versioned docs, and carry no metadata block or Changelog.
+Apply to every document above, except the spec, the feature breakdown, the Decisions Log, Learnings Log, Task Completion Record, ADRs, the glossary, the README and the agent-guidance file. Those are append-only logs, immutable records, living reference files or short-lived feature docs, not versioned docs, and carry no metadata block or Changelog. The spec and the feature breakdown carry one status line instead. The rules on open items, unconfirmed values and evidence still apply to both.
 
 - **Metadata block** (version, last-updated date, status) at the very top.
 - **Changelog table** at the bottom. Every entry explains *why* something changed, not only *that* it changed.

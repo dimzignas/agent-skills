@@ -11,6 +11,10 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 - `to-spec`: type it to turn a discussed feature into a spec, saved as a file or a tracker issue once you approve the draft. Copied from mattpocock/skills, with changes.
 - A routing test picks the planning route by what the work changes, not by its size: `blueprint`, `to-spec`, or a single issue. `blueprint` and `to-spec` run it at the start, and `grill-with-docs` ends with its recommendation. You can always pick another route.
 
+### Changed
+
+- `tasks`: accepts a confirmed feature spec as well as an architecture doc, with a shorter format for a single feature. It also updates unbuilt tasks when a change makes them wrong.
+
 ## [0.4.4] - 2026-12-24
 
 These changes come from real use in three projects. Run `build-loop-setup` again to add them to an existing loop file.
