@@ -40,4 +40,8 @@
 
 ## Origin
 
-<!-- Only for a task with no architecture section: what triggered it, and when. -->
+<!-- Only for a task with no architecture section or spec: what triggered it, and when. For a finding, the task it was found during. -->
+
+## Findings solved
+
+<!-- Optional. The finding issues this task solves, each with the check that proves it. Also link them as children on the host. -->

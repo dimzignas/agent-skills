@@ -18,7 +18,8 @@ Read before writing or updating any planning document (Stages 7, 8, 12, 13). Tem
 | Issue Tracker Rollout Plan | Stage 9, only when tasks become real tracker issues | Owned by the `issue-tracking` skill: [rollout-plan.md](../../../tracking/issue-tracking/references/rollout-plan.md) | See that file |
 | Task Completion Record | Per task, during implementation (outside the planning arc) | [task-completion-record.md](../../tasks/templates/task-completion-record.md). Owned by `tasks` | Status, what changed, verification done, what's left, learnings (optional) |
 | Learnings log (`docs/learnings.md`, optional) | Live during a phase, when a learning must reach other tasks before closeout | [learnings-log.md](../../phase-closeout/templates/learnings-log.md). Owned by `phase-closeout` | Entries newest first: date, task, learning, promoted-to |
-| Phase Retrospective (`docs/retrospectives/phase-<N>.md`) | Stage 13. Supersedes that phase's per-task docs | [phase-retrospective.md](../../phase-closeout/templates/phase-retrospective.md). Owned by `phase-closeout` | Goal met, exit criteria, shipped, carry-overs, outstanding items, promoted learnings, decisions and gaps resolved, what to change, Changelog |
+| Findings (`docs/findings.md`, fallback) | Only when the project keeps no findings in a tracker | [findings.md](../../../tracking/issue-tracking/templates/findings.md). Owned by `issue-tracking` | Entries newest first: date, title, type, status, found during, detail |
+| Phase Retrospective (`docs/retrospectives/phase-<N>.md`) | Stage 13. Supersedes that phase's per-task docs | [phase-retrospective.md](../../phase-closeout/templates/phase-retrospective.md). Owned by `phase-closeout` | Goal met, exit criteria, shipped, carry-overs, outstanding items, findings triaged, promoted learnings, decisions and gaps resolved, what to change, Changelog |
 
 ## Doc layout
 
@@ -42,7 +43,7 @@ Before the first full document draft in a session, ask where drafts go: chat, re
 
 ## Universal conventions
 
-Apply to every document above, except the spec, the feature breakdown, the Decisions Log, Learnings Log, Task Completion Record, ADRs, the glossary, the README and the agent-guidance file. Those are append-only logs, immutable records, living reference files or short-lived feature docs, not versioned docs, and carry no metadata block or Changelog. The spec and the feature breakdown carry one status line instead. The rules on open items, unconfirmed values and evidence still apply to both.
+Apply to every document above, except the spec, the feature breakdown, the findings file, the Decisions Log, Learnings Log, Task Completion Record, ADRs, the glossary, the README and the agent-guidance file. Those are append-only logs, immutable records, living reference files or short-lived feature docs, not versioned docs, and carry no metadata block or Changelog. The spec and the feature breakdown carry one status line instead. The rules on open items, unconfirmed values and evidence still apply to both.
 
 - **Metadata block** (version, last-updated date, status) at the very top.
 - **Changelog table** at the bottom. Every entry explains *why* something changed, not only *that* it changed.

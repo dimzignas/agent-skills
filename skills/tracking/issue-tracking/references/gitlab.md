@@ -23,12 +23,15 @@ Commands use `glab`; `glab api` resolves `:id` to the current project. Tier fact
 
 `glab issue create --title "<t>" --description-file <f> --label <l> --milestone "<m>" --yes`. Edit with `glab issue update --description-file <f>`.
 
+- Findings waiting for triage: `glab issue list --label needs-triage --per-page 100`.
+- Close as a duplicate: `glab issue note <n> -m "/duplicate #<kept-iid>"`. The quick action links and closes it. Check that it closed.
+
 ## Real links
 
 - **Blocking, Premium and Ultimate:** there is no `glab issue link` subcommand. Run `glab api -X POST "projects/:id/issues/<blocked-iid>/links" -F target_project_id=<project-id> -F target_issue_iid=<blocker-iid> -f link_type=is_blocked_by`. `glab issue create --linked-issues <iid> --link-type is_blocked_by` works only when the blocker already exists. The link persists after the blocker closes, but the blocked indicator clears.
 - **Blocking, Free:** use `link_type=relates_to` on the same endpoint and keep `**Blocked by:** #<n>` as the authoritative statement. Blocking status must be checked by hand. Say so in the plan.
 - **Parent, Premium and Ultimate:** make the track an epic and add each issue to it, for progress rollup. `glab issue create --epic <id>` works at creation only (verify whether it wants the epic's IID or global ID). For an existing issue use the Work Items GraphQL `workItemUpdate` mutation with `hierarchyWidget: { parentId: "gid://gitlab/WorkItem/<id>" }` (verify the shape against the current reference; the REST Epic Issues API is deprecated since 17.0). Or keep a tracking issue with `relates_to` links.
-- **Parent, Free:** a tracking issue with a `- [ ] #<n>` checklist plus `relates_to` links to each child. There is no rollup. Use tasks only for sub-steps that will not get their own merge request, never to recreate task-breakdown issues just to get a hierarchy.
+- **Parent, Free:** a tracking issue with a `- [ ] #<n>` checklist plus `relates_to` links to each child. There is no rollup. A task issue that groups findings links to each of them the same way. Use tasks only for sub-steps that will not get their own merge request, never to recreate task-breakdown issues just to get a hierarchy.
 - A `- [ ] #<n>` checklist does not auto-tick on GitLab. It is a manually ticked summary (open feature request gitlab-org/gitlab#21011; re-check).
 
 ## Closing

@@ -22,6 +22,10 @@
 - OS:
 {{environment-fields}}
 
+## Found during
+
+<!-- Optional. The task or work in which this was discovered. -->
+
 ## Additional context
 
 <!-- Optional. Screenshots, related issues, when it last worked. -->

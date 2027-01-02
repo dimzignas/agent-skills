@@ -10,11 +10,13 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 - `grill-with-docs`: the same interview, which also writes your glossary and ADRs as decisions settle. Use it when a full `blueprint` is too much. Copied from mattpocock/skills.
 - `to-spec`: type it to turn a discussed feature into a spec, saved as a file or a tracker issue once you approve the draft. Copied from mattpocock/skills, with changes.
 - A routing test picks the planning route by what the work changes, not by its size: `blueprint`, `to-spec`, or a single issue. `blueprint` and `to-spec` run it at the start, and `grill-with-docs` ends with its recommendation. You can always pick another route.
+- `issue-tracking`: rules for findings, the bugs, gaps and ideas you discover while doing other work. They become issues labelled `needs-triage`, or entries in `docs/findings.md` when a project has no tracker. Includes how to group several findings under one task.
 
 ### Changed
 
 - `tasks`: accepts a confirmed feature spec as well as an architecture doc, with a shorter format for a single feature. It also updates unbuilt tasks when a change makes them wrong.
 - `issue-tracking`: a light rollout for a single feature, with type and priority labels only. The spec issue becomes the parent when there is one.
+- `issue-tracking`: every new issue gets one type label (`task`, `bug` or `enhancement`), unless the project already tells types apart another way. Missing labels are created only after your OK. Issue templates have a place for where a finding was discovered.
 
 ## [0.4.4] - 2026-12-24
 

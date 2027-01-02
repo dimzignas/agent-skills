@@ -12,6 +12,10 @@
 
 <!-- Optional. Other approaches, and why this one is better. -->
 
+## Found during
+
+<!-- Optional. The task or work in which this was discovered. -->
+
 ## Additional context
 
 <!-- Optional. Related issues, docs, data. -->

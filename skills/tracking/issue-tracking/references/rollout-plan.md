@@ -16,7 +16,7 @@ The task breakdown stays the source of truth. Re-derive from it when it changes,
 
 ## Steps
 
-1. **Labels and milestones first**, so issues carry them from creation. Labels: `phase:<N>` (one per phase, persists), `track:<M>-<slug>` (short, restarts per phase, description "Build Phase N Track M"), `priority:must` and `priority:nice`. Every task issue gets all three. Milestones, for example one per phase, are optional.
+1. **Labels and milestones first**, so issues carry them from creation. Labels: `phase:<N>` (one per phase, persists), `track:<M>-<slug>` (short, restarts per phase, description "Build Phase N Track M"), `priority:must` and `priority:nice`. Every task issue gets all three, plus its [type label](../SKILL.md#labels). Milestones, for example one per phase, are optional.
 2. **Create every task issue**, in any order. The body follows [task.md](../templates/task.md): the task's six fields (implements, blocked by, acceptance check, interface contract, priority, docs), plus its optional sections where they apply. Fill every placeholder and drop the guidance comments. Record each real number: `#<number>` on GitHub, the `#<iid>` on GitLab (plus the global `id` when epics are in play).
 3. **Create one tracking issue per track.** The body is a checklist of literal `- [ ] #<real-number>` lines, real references and not descriptive text.
 4. **Link each task issue to its track as a real relation**, not only the checklist line. Use the host's parent link: [GitHub sub-issue](github.md#real-links), or on GitLab an epic (Premium and Ultimate) or `relates_to` links ([GitLab links](gitlab.md#real-links)). State plainly in the plan where no rollup exists.
@@ -30,7 +30,7 @@ The task breakdown stays the source of truth. Re-derive from it when it changes,
 
 For one feature, with no phase or tracks. Show the plan in chat, with no plan document: every issue title, its labels, its blockers, and any label or milestone to create. Wait for an OK, then run it.
 
-1. **Labels:** the type label and `priority:must` or `priority:nice`. No `phase:` or `track:` label. Create a missing one only if the plan listed it.
+1. **Labels:** the [type label](../SKILL.md#labels) and `priority:must` or `priority:nice`. No `phase:` or `track:` label. Create a missing one only if the plan listed it.
 2. **Milestone:** only if the person wants one.
 3. **Parent:** the spec's own issue, when the spec was published as one, linked for real (step 4). Otherwise none. No tracking issue either way.
 4. **Issues, links and text:** steps 2 and 5 to 8 above, unchanged.

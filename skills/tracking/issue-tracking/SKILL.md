@@ -1,6 +1,6 @@
 ---
 name: issue-tracking
-description: Conventions for creating or updating issues and PRs/MRs on GitHub or GitLab: labels and milestone at creation, real sub-issue and blocking links, live-verification checkboxes, the Closes keyword and its default-branch caveat, one issue per PR, verifying blockers before closing. Use whenever creating or editing an issue or PR/MR, adding issue or PR/MR templates to a repo, or turning a task breakdown into tracker issues.
+description: Conventions for creating or updating issues and PRs/MRs on GitHub or GitLab: labels and milestone at creation, real sub-issue and blocking links, live-verification checkboxes, the Closes keyword and its default-branch caveat, one issue per PR, verifying blockers before closing. Use whenever creating or editing an issue or PR/MR, recording or triaging a finding (a bug, gap or idea discovered during other work), adding issue or PR/MR templates to a repo, or turning a task breakdown into tracker issues.
 ---
 
 # Issue Tracking
@@ -18,13 +18,26 @@ Then read the host file for commands and tier facts:
 
 ## Rules
 
-1. **Labels and milestone at creation.** Pick from what exists. Flag a missing one instead of leaving the issue or change request unlabeled, or inventing a label ad hoc.
+1. **Labels and milestone at creation.** Pick from what exists. Flag a missing one instead of leaving the issue or change request unlabeled, or inventing a label ad hoc. See [Labels](#labels). An untriaged finding is the exception: it gets its milestone at triage.
 2. **Parent and `Blocked by` become real links**, with the text kept as the human-readable summary. A `- [ ] #<n>` checklist line and a `**Blocked by:** #<n>` line are plain markdown: they create no queryable relation and never update. Where the host or tier offers no real link, say so and treat the text as authoritative.
 3. **A deferred live check gets a checkbox.** When a task's acceptance check includes a manual or live step that cannot run yet (real credentials, a live service, hardware), put a literal unchecked `- [ ] <the step>` on its issue. A note in a linked doc is easy to miss. Tick it by hand when the step runs; nothing automates it.
 4. **A change request implementing a tracked issue says `Closes #<n>`.** It auto-closes the issue only on merge into the repo's default branch. Look the branch up, never assume `main`. After a merge into any other branch, close the issue by hand and comment which change request did it.
-5. **One change request closes one issue.** To bundle, say so in the description and list every issue it closes. Each extra issue needs its own dependency chain satisfied.
+5. **One change request closes one issue.** To bundle, say so in the description and list every issue it closes. Each extra issue needs its own dependency chain satisfied. Several findings solved by one task: [findings.md](references/findings.md#several-findings-one-task).
 6. **Check blockers against live state** before writing `Closes #<n>`, merging a change request that closes an issue, or closing one by hand. Open each blocker named in the issue's `Blocked by` and confirm it is closed or merged: another task issue, an external deliverable that has shipped and is reachable, an interface that has landed, not only been proposed, or a value that now has a source.
 7. **Close only after the merge.** While the change request is open, in review or unmerged, its issue stays open, even when the work looks finished locally.
+
+## Labels
+
+Two separate questions, two kinds of label:
+
+- **What is it?** One type label on every issue: `task`, `bug` or `enhancement`. Where the project already tells types apart another way (its own labels, or the host's issue types), use that instead.
+- **Has someone decided on it?** `needs-triage` until a person schedules, postpones or closes it. Only findings start with it.
+
+"Finding" is not a type. It says how something was discovered, and "Found during" in the body records that. When one of these labels is missing from the repo, propose creating it once, and create it after an OK.
+
+## Findings
+
+Before recording, filing, triaging or grouping a finding, read [references/findings.md](references/findings.md): where the project keeps them, when to file, and when not to wait.
 
 ## Templates
 

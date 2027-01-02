@@ -12,6 +12,8 @@ Commands use `gh`. Verified 2026-09; re-check `--help` before running, the CLI m
 
 - Create: `gh issue create --title "<t>" --body-file <f> --label <l> --milestone "<m>"`.
 - Edit: `gh issue edit <n> ...`.
+- Findings waiting for triage: `gh issue list --label needs-triage --state open --limit 200`.
+- Close as a duplicate: `gh issue close <n> --duplicate-of <kept-n>`. On an older `gh` without that flag, comment `Duplicate of #<kept-n>` and close it.
 
 ## Real links
 
