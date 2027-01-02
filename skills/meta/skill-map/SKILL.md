@@ -42,7 +42,7 @@ Every skill in the `agent-skills` plugin, and when to reach for it. This map onl
 
 ## Which planning route
 
-The [routing test](../../engineering/blueprint/references/routing.md) decides by what the work changes, not its size: does it make a confirmed decision wrong? If yes, or for a new system, `blueprint`. If no, `to-spec` for several tasks, or one issue for one task. If unclear, `grill-with-docs` first.
+Use the [routing test](../../engineering/blueprint/references/routing.md). Not sure how to answer it: `grill-with-docs` ends by recommending a route.
 
 ## Typical flows
 

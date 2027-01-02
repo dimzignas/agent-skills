@@ -16,10 +16,13 @@ Take the first row that matches:
 |---|---|
 | Is a new system, or an idea with no shape yet | `blueprint`, from Stage 1 |
 | Cannot be judged yet: a fact or a choice is missing | `grilling` with `domain-modeling` until it can, then this test again. The person can start that by typing `/agent-skills:grill-with-docs` |
-| Changes a business rule, the architecture, or a decision other work relies on | `blueprint`. Stage 10 when a confirmed document holds that decision, Stage 6 when it was only made in the current session, Stage 1 (Path A) when the project has no planning docs |
+| Changes only what one feature's spec decided, or answers its open question | Edit the spec after an OK and date its status line, then update its unbuilt tasks through `tasks` |
+| Contradicts a confirmed business rule, architecture choice, or other decision that work beyond one feature relies on | `blueprint`. Stage 10 when a confirmed document holds that decision, Stage 6 when it was only made in the current session, Stage 1 (Path A) when the project has no planning docs |
 | Makes only unbuilt tasks wrong | Update the task breakdown through `tasks` |
 | Breaks nothing, and needs several tasks | A spec: the person types `/agent-skills:to-spec`, then `tasks` splits it |
 | Breaks nothing, and fits one task | One issue through `issue-tracking`, or one task in the breakdown, then build it |
+
+Adding is not contradicting. A new component that leaves every confirmed decision true, such as a first background job, takes one of the last two rows, and gets an ADR if it passes the [ADR test](guideline.md#adr-significance-test).
 
 ## Applying it
 
