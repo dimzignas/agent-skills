@@ -31,7 +31,7 @@ Then read the host file for commands and tier facts:
 Two separate questions, two kinds of label:
 
 - **What is it?** One type label on every issue: `task`, `bug` or `enhancement`. Where the project already tells types apart another way (its own labels, or the host's issue types), use that instead.
-- **Has someone decided on it?** `needs-triage` until a person schedules, postpones or closes it. Only findings start with it.
+- **Has someone decided on it?** Findings start with `needs-triage`. It goes when a person schedules or closes the finding, or changes to `later` when they postpone it.
 
 "Finding" is not a type. It says how something was discovered, and "Found during" in the body records that. When one of these labels is missing from the repo, propose creating it once, and create it after an OK.
 

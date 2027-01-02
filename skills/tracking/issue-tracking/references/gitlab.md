@@ -23,7 +23,7 @@ Commands use `glab`; `glab api` resolves `:id` to the current project. Tier fact
 
 `glab issue create --title "<t>" --description-file <f> --label <l> --milestone "<m>" --yes`. Edit with `glab issue update --description-file <f>`.
 
-- Findings waiting for triage: `glab issue list --label needs-triage --per-page 100`.
+- Findings waiting for triage: `glab issue list --label needs-triage --per-page 100`. Postponed ones: the same with `--label later`.
 - Close as a duplicate: `glab issue note <n> -m "/duplicate #<kept-iid>"`. The quick action links and closes it. Check that it closed.
 
 ## Real links

@@ -14,7 +14,7 @@ This release adds a lighter route than `blueprint` for a single feature, and a h
 - `grill-with-docs`: the same interview, which also writes your glossary and ADRs as decisions settle. Use it when a full `blueprint` is too much. Copied from mattpocock/skills.
 - `to-spec`: type it to turn a discussed feature into a spec, saved as a file or a tracker issue once you approve the draft. Copied from mattpocock/skills, with changes.
 - A routing test picks the planning route by what the work changes, not by its size: `blueprint`, `to-spec`, or a single issue. `blueprint` and `to-spec` run it at the start, and `grill-with-docs` ends with its recommendation. You can always pick another route.
-- `issue-tracking`: rules for findings, the bugs, gaps and ideas you discover while doing other work. They become issues labelled `needs-triage`, or entries in `docs/findings.md` when a project has no tracker. Includes how to group several findings under one task.
+- `issue-tracking`: rules for findings, the bugs, gaps and ideas you discover while doing other work. They become issues labelled `needs-triage`, or entries in `docs/findings.md` when a project has no tracker. Ones you postpone are labelled `later`. Includes how to group several findings under one task.
 
 ### Changed
 
