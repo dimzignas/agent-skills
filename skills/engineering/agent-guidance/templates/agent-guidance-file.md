@@ -27,6 +27,10 @@ Pointers to the relevant architecture doc(s), not inlined detail. If there's a c
 ## Agent skills
 Where the project's shared domain files live, so the skills that read them agree: the glossary (`GLOSSARY.md` at the repo root by default) and the ADRs (`docs/adr/`). Record a location here only when it differs from that default.
 
+Also state, one line each:
+- **Findings:** [tracker issues labelled `needs-triage`, or `docs/findings.md`]. A finding is recorded there, never fixed inside an unrelated task.
+- **Specs:** [`docs/specs/<feature>.md`; omit until the project has one]
+
 ## What's Not Yet Defined
 If a genuine gap exists (e.g., business process vs. architecture, an unresolved Open Item that blocks part of the design), name it here explicitly. Silence on a real gap is worse than naming it. An agent working from this file should not have to infer that something is undecided from its absence.
 ```

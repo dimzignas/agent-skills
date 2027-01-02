@@ -19,6 +19,7 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 - `issue-tracking`: every new issue gets one type label (`task`, `bug` or `enhancement`), unless the project already tells types apart another way. Missing labels are created only after your OK. Issue templates have a place for where a finding was discovered.
 - `build-loop-setup`: the loop file records where findings go, and close-out recommends keeping or dropping each one. A finding that blocks the phase goal or makes an unbuilt task wrong is reported at once. Run the skill again to add this to an existing loop file.
 - `phase-closeout`: every waiting finding is decided before the retrospective (schedule, later or close), beside carry-overs and open items. `tasks` picks up the scheduled ones for the next phase.
+- `agent-guidance`: the guidance file names where findings and specs live, so a new session does not ask again. Run it once on an existing project to add the lines.
 
 ## [0.4.4] - 2026-12-24
 
