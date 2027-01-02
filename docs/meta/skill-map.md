@@ -11,6 +11,12 @@ Shows every skill in the plugin, grouped by bucket, with when to reach for each 
 
 Type `/agent-skills:skill-map`. The agent never loads it on its own, so it costs no context.
 
+## Example prompts
+
+> /agent-skills:skill-map
+
+> /agent-skills:skill-map I have a confirmed spec. Which skill comes next?
+
 ## Common questions
 
 **Why can it not run the skills it lists?** It is a map, not a dispatcher. Model-invoked skills fire on their own when a request matches; type any skill's name to call it directly.

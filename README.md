@@ -26,7 +26,7 @@ A skill change ships with a `plugin.json` version bump, so the update sees a new
 
 ## Skills
 
-Type `/agent-skills:skill-map` in Claude Code to see what each skill is for and when to reach for it.
+Type `/agent-skills:skill-map` in Claude Code to see what each skill is for and when to reach for it. [Walkthroughs](docs/walkthroughs.md) show what to type from idea to issues, for one feature or a whole project, and what to do with findings along the way.
 
 | Skill | Docs | Source |
 |---|---|---|

@@ -11,14 +11,16 @@ Source repo for the `agent-skills` Claude Code plugin. `CLAUDE.md` is a one-line
 - `scripts/sync_upstream.py` and `.github/workflows/sync-upstream.yml`: weekly sync of copied skills from upstream into one `sync/upstream` PR. Patched skills get a three-way merge; conflicts keep their markers for review. The PR lists new links, commands, hidden characters and non-Markdown files under "Check by hand", and a symlink in a copied skill stops the sync. Read the whole diff anyway: the list is not a malware scan. Try it locally with `--dry-run`.
 - `LICENSES/`: third-party license notices. Keep `mattpocock-skills.MIT` while any copied skill or borrowed text remains.
 - `skills/meta/skill-map/`: user-invoked router listing every shipped skill. `scripts/check.py` fails when a shipped skill has no row in it.
-- `docs/<bucket>/<skill>.md`: human-facing page for each own skill. Copied skills link to Matt's published pages from `README.md` instead.
+- `docs/<bucket>/<skill>.md`: human-facing page for each own skill. It includes an "Example prompts" section. Copied skills link to Matt's published pages from `README.md` instead.
+- `docs/walkthroughs.md`: flows that cross several skills, with what to type at each step.
 
 ## Where new information belongs
 
 1. Install or usage commands: `README.md`.
 2. How an agent works in this repo: this file.
 3. What a skill does, for a human reader: its page under `docs/`.
-4. What changed in each release: `CHANGELOG.md`.
+4. How several skills work together, for a human reader: `docs/walkthroughs.md`.
+5. What changed in each release: `CHANGELOG.md`.
 
 ## Skills
 

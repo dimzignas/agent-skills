@@ -11,6 +11,12 @@ Writes a standalone Markdown document into a file on disk. It adds what a quick 
 
 For a shareable or editable document with no file format named, ask for a doc instead. Claude's `docs` skill handles it and exports to Word, PDF or Markdown. For Word files, use `docx`.
 
+## Example prompts
+
+> Write `docs/setup.md` covering local setup on Linux and macOS.
+
+> Save this comparison in the repo as `docs/queue-options.md`, with sources.
+
 ## Common questions
 
 **Does it fire for "write me a report on X"?** No. With no file or path named, `docs` is the better fit, and `writemd` stays out of the way.

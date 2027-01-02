@@ -9,10 +9,27 @@ Runs a gated planning session that takes a project, existing or blank, from a ro
 - You want to plan or redesign a backend or system architecture.
 - You have a vague idea and are not sure what to build yet.
 - You have an ad-hoc architecture discussion to compile into docs.
+- A late idea or finding makes a confirmed decision wrong.
+
+For a feature that changes no confirmed decision, use `to-spec` instead. See [Which route do I need?](../walkthroughs.md#which-route-do-i-need)
+
+## Example prompts
+
+> Use blueprint to plan a booking system for small clinics. I only have a rough idea.
+
+> We need to split billing out of the monolith. Plan the architecture with me before any code.
+
+> Compile what we discussed today into an architecture doc.
+
+> Finding 14 means a clinic can have several owners. Does that change the architecture?
 
 ## Common questions
 
 **Why so many gates?** Each documented failure was a known rule skipped, not a missing rule. A gate is a structural stop, so skipping it means overriding it on purpose.
+
+**What if I picked the wrong skill?** It checks at the start whether the work changes a confirmed decision. If not, it recommends the lighter route, and you choose.
+
+**Something came up after the docs were confirmed. Do I start over?** No. It enters at the correction stage: every earlier decision is marked keep, revise or discard before any file changes.
 
 **Does it write files without asking?** No. It asks where full drafts go (chat, uncommitted repo files, or elsewhere) and waits for your explicit confirmation. The one exception: a term you confirmed in chat is written to `GLOSSARY.md` straight away, unless you chose chat for drafts or there is no repo.
 

@@ -9,7 +9,17 @@ Generates the instruction file you attach to run a task: with a plan gate per ac
 - A project is starting task work and has no build-loop file.
 - You want a newer template in a project that has one. Run it again between tasks.
 
-Then start each task with `@<path>/build-loops.md start <task-id>`.
+## Example prompts
+
+Once per project, and again to update:
+
+> /agent-skills:build-loop-setup
+
+Then, in a fresh session for each task. The same line resumes an unfinished one:
+
+> @docs/build-loops.md start T1-2
+
+> @docs/build-loops.md start T1-2 step
 
 ## Step or batch
 
@@ -47,7 +57,7 @@ A fix made after the review is reviewed too, or marked as not reviewed. `/code-r
 
 ## Findings and leftovers
 
-A security problem, data loss, or a broken build or release stops the work at once, even outside the task. Other outside findings are listed in the record. At close-out you decide where each one goes, and whether each deferred live test is dropped or carried to a named task.
+A security problem, data loss, or a broken build or release stops the work at once, even outside the task. A finding that blocks the phase goal, or makes an unbuilt task wrong, is reported at once too, and the affected task waits. Other outside findings are listed in the record. At close-out the loop recommends keeping or dropping each one, and you decide. Kept ones go to the project's findings home: issues labelled `needs-triage`, or `docs/findings.md` without a tracker. You also decide whether each deferred live test is dropped or carried to a named task.
 
 ## Heavy mode
 

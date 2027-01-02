@@ -10,9 +10,21 @@ Creates or updates the project's `CLAUDE.md` or `AGENTS.md`. It checks which gui
 - You are starting a guidance file for a project.
 - You want an existing guidance file audited.
 
+## Example prompts
+
+> Create `AGENTS.md` for this project.
+
+> Phase 2 starts today. Update the guidance file.
+
+> Audit `CLAUDE.md`. It is getting long, and agents miss rules in it.
+
+> Update `AGENTS.md`: findings go to GitHub issues labelled `needs-triage`.
+
 ## Common questions
 
 **CLAUDE.md or AGENTS.md?** It asks. Claude Code reads `CLAUDE.md` natively, so when both are wanted `CLAUDE.md` starts with `@AGENTS.md`.
+
+**Do plugin updates change my guidance file?** No. Run the skill again to add something new, such as the line that says where findings live.
 
 **Why does it move rules out of the file?** A rule that applies to one kind of task belongs in a skill, with a one-line pointer left behind. Inlined, it costs context every session.
 
