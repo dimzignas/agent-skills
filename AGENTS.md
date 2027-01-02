@@ -25,6 +25,7 @@ Source repo for the `agent-skills` Claude Code plugin. `CLAUDE.md` is a one-line
 - Every shipped skill has an entry in `plugin.json` and in `README.md`, with the skill name linked to its `SKILL.md`.
 - Every `SKILL.md` is user-invoked (`disable-model-invocation: true`, plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml` where that file exists) or model-invoked.
 - When you add, rename, remove, or change the behaviour of a skill, update its `README.md` entry, its `plugin.json` entry, its docs page, and the `skill-map` router.
+- The routing test (which planning route a piece of work takes) lives only in `skills/engineering/blueprint/references/routing.md`. Link to it from other skills, never restate it.
 - Cross-references inside a skill use relative markdown links, from the file they are written in.
 - Edit a copied skill only as a deliberate patch: keep the change small, so the upstream sync can merge it, and set `"patched": true` in `vendor.json` in the same commit.
 

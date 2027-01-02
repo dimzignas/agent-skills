@@ -43,12 +43,13 @@ Type `/agent-skills:skill-map` in Claude Code to see what each skill is for and 
 | [research](skills/engineering/research/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-research) | mattpocock/skills |
 | [tdd](skills/engineering/tdd/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-tdd) | mattpocock/skills, patched |
 | [pr](skills/engineering/pr/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-pr) | mattpocock/skills, patched |
-| [grill-with-docs](skills/engineering/grill-with-docs/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-grill-with-docs) | mattpocock/skills |
+| [grill-with-docs](skills/engineering/grill-with-docs/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-grill-with-docs) | mattpocock/skills, patched |
+| [to-spec](skills/engineering/to-spec/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-to-spec) | mattpocock/skills, patched |
 | [grilling](skills/productivity/grilling/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-grilling) | mattpocock/skills |
 | [grill-me](skills/productivity/grill-me/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-grill-me) | mattpocock/skills |
 | [writing-for-agents](skills/productivity/writing-for-agents/SKILL.md) | [aihero.dev](https://www.aihero.dev/skills-writing-for-agents) | mattpocock/skills |
 
-Patched copies differ from upstream by a few lines, described in the skill itself: `tdd` lists requirements before agreeing seams, and `pr` fits the repo's own PR template. `vendor.json` records which copies are patched.
+Patched copies differ from upstream by a few lines, visible in the skill itself: `tdd` lists requirements before agreeing seams, `pr` fits the repo's own PR template, `grill-with-docs` ends by recommending the next step, and `to-spec` checks that a spec is the right route, lists open questions, and waits for your OK before it saves to a file or an issue. `vendor.json` records which copies are patched.
 
 ## Contributing
 

@@ -5,3 +5,5 @@ disable-model-invocation: true
 ---
 
 Call the Skill tool twice, for "grilling" and "domain-modeling".
+
+When the session is done, run the [routing test](../blueprint/references/routing.md) on the result and recommend the next step.

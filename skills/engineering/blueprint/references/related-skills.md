@@ -10,6 +10,7 @@ Install the whole `agent-skills` plugin. `blueprint` on its own lacks the skills
 
 | When | Skill | What it does here |
 |---|---|---|
+| Before Stage 1, when the work changes no confirmed decision | `to-spec` | The lighter route: a spec for one feature. User-invoked, so recommend it and let the person type it ([routing test](routing.md)) |
 | Stage 4 | `research` | Background agent, primary sources, one cited file in the repo. Default for research |
 | Stage 4, broad option or market comparison | `deep-research` (Anthropic) | Multi-agent narrative report. Needs the Agent tool. Not shipped here: when absent, use `research` |
 | Stage 5 | `grilling` | Frontier rounds, one numbered round at a time ([Frontier Rounds](guideline.md#frontier-rounds)) |
@@ -27,4 +28,3 @@ Other skills from `mattpocock/skills` that overlap with this arc. Install them f
 
 - `wayfinder`: charts a loose idea as a map of decision tickets before a plan exists. Fits before Stage 1 when the idea is mostly fog.
 - `to-questionnaire`: turns a decision you cannot answer alone into a questionnaire for someone else. User-invoked.
-- `to-spec`: a spec that fixes the test seams before building.

@@ -22,6 +22,8 @@ Every documented failure came from a *known* rule skipped under conversational m
 
 ## Stages
 
+Before Stage 1, or when a new idea or finding arrives after the docs are confirmed, run the [routing test](references/routing.md). It decides whether the work belongs here, and at which stage it enters.
+
 Stage 6 is cross-cutting: it fires from any stage when a premise changes.
 
 | # | Stage | Entry | Exit gate |
@@ -59,6 +61,7 @@ Details in [references/guideline.md](references/guideline.md#standing-mechanisms
 
 Run before calling a session or phase done. Each line names the gate it audits. Mark a gate the person waived as "waived by person", never as passed.
 
+- [ ] The work was routed here by what it changes, or the person chose this route ([routing test](references/routing.md))
 - [ ] Stage 1 took the right path; inconsistent answers were flagged in the moment ([Stage 1](references/stage-1-elicitation.md))
 - [ ] Initial Scope Statement confirmed and saved before any mechanism decision ([Stage 2](references/guideline.md#stage-2-scope-restatement--confirmation))
 - [ ] Mechanisms compared against real constraints; the Stage 5 frontier emptied and confirmed; reversals re-argued with a dated supersede ([Stage 3](references/guideline.md#stage-3-mechanismapproach-decision), [Stage 5](references/guideline.md#stage-5-iterative-discussion), [Stage 6](references/guideline.md#stage-6-scope-driven-reconsideration))

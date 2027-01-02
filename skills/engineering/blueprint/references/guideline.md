@@ -1,6 +1,6 @@
 # Guideline: Architecture & Task-Planning Sessions
 
-> **Version:** 3.5.0 · **Last updated:** 2026-12-23 · **Status:** Approved, supersedes v3.4.0
+> **Version:** 3.6.0 · **Last updated:** 2027-01-02 · **Status:** Approved, supersedes v3.5.0
 
 Every stage below has an entry condition, an exit gate, and a named link back to the kind of failure it exists to prevent, drawn from real planning sessions and described generically. Skipping a step means overriding a gate, not forgetting a principle. Applies to any project that needs an architecture doc, a task breakdown and an agent-guidance file, on any stack.
 
@@ -50,7 +50,7 @@ Stage 6 is a standing, cross-cutting pattern that can trigger from any other sta
 
 ### Stage 1: Establish Ground Truth
 
-**Entry:** the start of any planning session, before technical discussion begins.
+**Entry:** the start of any planning session, before technical discussion begins, once the [routing test](routing.md) points here or the person chose this route.
 
 **Exit gate:** real files read (existing project), or a confirmed 5W+1H draft (greenfield). Paths, sizing and the inline inconsistency rule: [stage-1-elicitation.md](stage-1-elicitation.md). Also check for an existing `GLOSSARY.md`, `docs/adr/` and docs layout, record any location override ([Living Glossary](#living-glossary)), and ask about any layout difference ([Doc layout](document-set.md#doc-layout)). All paths converge into Stage 2.
 
@@ -280,6 +280,8 @@ Any structured-choice question, especially during Stage 1 or Stage 5 elicitation
 
 ## Handling Corrections and Scope Changes
 
+A new idea or a finding from build work is not a correction yet. Run the [routing test](routing.md) first: it says whether the item reopens a decision here or goes to a lighter route.
+
 Three patterns, each with its own response, not one generic "apologize and redo":
 
 1. **A factual or technical correction** (a wrong number, a misremembered library behavior). Fix it directly, verify if possible, move on.
@@ -292,6 +294,7 @@ In all three: update the relevant document's Changelog with what changed and why
 
 | Version | Date | Change |
 |---|---|---|
+| 3.6.0 | 2027-01-02 | Added a routing test before Stage 1 and for anything that arrives after the docs are confirmed ([routing.md](routing.md)). Why: on a real project, building the tasks kept turning up issues and ideas, and nothing said whether each one should reopen the architecture. The test routes by what the work changes, not by its size, and sends work that breaks no confirmed decision to a spec or a single issue. |
 | 3.5.0 | 2026-12-23 | A stated value names its source beside it: a measurement, primary docs, or a dated decision. Why: the conventions marked unconfirmed values, but did not record what a confirmed value rests on, so a later reader cannot tell a measured number from a guess. The rule lives in the document conventions, and the Pre-Send Verification Pass checks it. A person may accept a provisional value, recorded as their decision. |
 | 3.4.0 | 2026-12-06 | The person now chooses what happens to an old ADR when a decision changes: keep it and mark it `superseded by ADR-NNNN` (the default), or delete it and replace it with the new ADR. Why: the upstream `domain-modeling` skill changed to "delete the old ADR, git keeps it" and dropped the Status frontmatter, which contradicted this guideline's immutable ADRs, and neither rule fits every project. The choice is asked once with the doc layout question, recorded in the Doc layout note, and read the same way. Unanswered or unattended means keep, the reversible choice. A convention the repo already follows wins. |
 | 3.3.0 | 2026-11-21 | Four fixes from a real planning run that began from a handoff note. (1) A layout answer that arrives after docs are compiled means relayout first, before any other doc edit. Deferral applies only when nothing is compiled yet. The 3.2.1 rule deferred in both cases, which cost a migration task and a later edit of every reference. (2) Stage 12's entry now names Stages 9 and 11 and the order 9, 11, 12. Stage 12 had run before Stage 9. (3) A handoff note lists gates passed and owed. (4) The project's own versioning and Changelog rule wins over the defaults in `document-set.md`. A blind review then fixed: the layout answer is a dated addendum under the Scope Statement, not an edit of it; Stage 6 versus Stage 10 is decided by whether a document already holds a decision built on the premise; a failed phase goal can close out; closeout asks before deleting uncommitted task docs; the guidance template and `requirements.md` carry the MINOR and PATCH rule; README joins the unversioned documents; Path C batches by default. Also: Stage 1 asks the layout question and holds the answer until Stage 2 saves the Scope Statement; the note is always written, and lookup starts with the session's chat; Stage 8 for phase > 1 needs the architecture doc re-confirmed, and version-bumped if it changed; Stage 2's entry is "Stage 1 exit gate passed"; Stage 9 can be started by Stage 12 asking, and a no is recorded as not applicable; the glossary line follows the draft location; the Pre-Send Pass covers any draft; the README may use a fresh on-disk check and "not yet defined"; the Closing check gains a line for Stages 3, 5 and 6; a project's checked convention wins over `requirements.md`; a waived gate is marked "waived by person". |
