@@ -21,7 +21,7 @@ This release adds a lighter route than `blueprint` for a single feature, and a h
 - `tasks`: accepts a confirmed feature spec as well as an architecture doc, with a shorter format for a single feature. It also updates unbuilt tasks when a change makes them wrong.
 - `issue-tracking`: a light rollout for a single feature, with type and priority labels only. The spec issue becomes the parent when there is one.
 - `issue-tracking`: every new issue gets one type label (`task`, `bug` or `enhancement`), unless the project already tells types apart another way. Missing labels are created only after your OK. Issue templates have a place for where a finding was discovered.
-- `build-loop-setup`: the loop file records where findings go, and close-out recommends keeping or dropping each one. A finding that blocks the phase goal or makes an unbuilt task wrong is reported at once. Run the skill again to add this to an existing loop file.
+- `build-loop-setup`: the loop file records where findings go, and close-out recommends keeping or dropping each one. A finding that blocks the phase goal, or makes a confirmed decision or an unbuilt task wrong, is reported at once. The file can name several task docs, one per phase or feature. Run the skill again to add this to an existing loop file.
 - `phase-closeout`: every waiting finding is decided before the retrospective (schedule, later or close), beside carry-overs and open items. `tasks` picks up the scheduled ones for the next phase.
 - `agent-guidance`: the guidance file names where findings and specs live, so a new session does not ask again. Run it once on an existing project to add the lines.
 

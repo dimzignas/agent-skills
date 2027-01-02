@@ -16,7 +16,7 @@ First search for the stamp and for `build-loops.md`. If either exists, use Updat
 
 1. Read the repo: guidance file (`AGENTS.md` or `CLAUDE.md`), task breakdown, build and test commands, branch names, PR template. Fill what you can from these.
 2. Ask only for what is still unknown. Show detected values to confirm:
-   - task doc path, branch pattern, base branch. When the repo numbers a path by phase, write the pattern (`<N>`), never the current number.
+   - task doc path, branch pattern, base branch. When the repo numbers a path by phase, write the pattern (`<N>`), never the current number. The same goes for one file per feature (`<feature>`). Record every pattern the project uses, such as `docs/tasks-<project>-phase-<N>.md` and `docs/tasks-<feature>.md`.
    - files to read at setup
    - record location (a run file per task, or the task's notes file)
    - tracker: host, read tool, write tool, token variable (see step 3)
@@ -42,7 +42,7 @@ Run when the person asks, between tasks. A task in progress would read changed r
 
 1. Read each existing file and its version stamp.
 2. Compare it with the current template, section by section.
-   - Project section: keep it. Ask only about a new field the template added, and about a fixed phase number in a path. Flag any project value or addition that contradicts a core rule, and ask which one stays: the project value wins silently otherwise.
+   - Project section: keep it. Ask only about a new field the template added, and about a fixed phase number or feature name in a path. Flag any project value or addition that contradicts a core rule, and ask which one stays: the project value wins silently otherwise.
    - Everything else counts as core, including text outside the markers. Treat each difference as a question: keep the file's text or take the template's. The difference may be the person's edit, so never replace it silently. The old template may be gone, so do not assume which side changed.
 3. If the heavy mode file is missing, offer it. If added, generate it and update "Heavy mode file".
 4. Put the new version in the draft's stamp, then follow [Draft and approval](#draft-and-approval), showing a diff against the current file.

@@ -12,7 +12,7 @@ To resume, do the same (see "Resume"). Your reply at each plan gate moves the wo
 <!-- project:start -->
 ## Project values
 
-- **Task doc:** {{task-doc-path}}
+- **Task docs:** {{task-doc-path}} (search every pattern listed for the task ID)
 - **Branch:** {{branch-pattern}}, off `{{base-branch}}`, with `--no-track`
 - **Record:** {{record-location}}
 - **Read at setup:** {{setup-reading}}
@@ -148,7 +148,7 @@ Each push, change request and merge needs the person's go-ahead.
 - An item drifted from the approved plan, or an agent returned an unplanned choice. In `batch` mode, re-open the gate for the affected items.
 - A "Stop and ask before" case came up, a blocker needs a decision, or the task is deferred.
 - **Urgent finding:** security, data loss, or a broken build or release, even outside the task. Stop and report at once, with a recommendation.
-- **Finding that cannot wait for close-out:** it blocks the phase goal, or makes an unbuilt task wrong. Report it at once, with a recommendation, and hold the affected task. The current task continues unless it rests on the same decision.
+- **Finding that cannot wait for close-out:** it blocks the phase goal, or makes a confirmed decision or an unbuilt task wrong. Report it at once, with a recommendation, and hold the tasks that rest on it. The current task continues unless it rests on the same decision.
 - **Any other finding** outside the task goes on the "Outside findings" list, unfixed, and work continues.
 - A group failed three attempts.
 - Every item is checked. Report, listing deferred live steps and outside findings. The change request opens only after any required live test and the person's OK.
