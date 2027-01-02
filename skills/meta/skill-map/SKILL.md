@@ -22,12 +22,14 @@ Every skill in the `agent-skills` plugin, and when to reach for it. This map onl
 | [research](../../engineering/research/SKILL.md) | Answering a question from primary sources into one cited file | model |
 | [tdd](../../engineering/tdd/SKILL.md) | Building a feature or fixing a bug test-first | model |
 | [pr](../../engineering/pr/SKILL.md) | Writing a PR body | model |
+| [grill-with-docs](../../engineering/grill-with-docs/SKILL.md) | Stress-testing a plan in a codebase, writing the glossary and ADRs as decisions settle, without a full `blueprint` | user |
 
 ## Productivity
 
 | Skill | Reach for it when | Invocation |
 |---|---|---|
 | [grilling](../../productivity/grilling/SKILL.md) | Stress-testing a plan, decision or idea through rounds of questions | model |
+| [grill-me](../../productivity/grill-me/SKILL.md) | Starting a `grilling` session yourself, with no docs written | user |
 | [writemd](../../productivity/writemd/SKILL.md) | Writing a standalone Markdown document into a local or repo file | model |
 | [writing-for-agents](../../productivity/writing-for-agents/SKILL.md) | Writing anything an agent reads: a skill, CLAUDE.md, AGENTS.md | model |
 

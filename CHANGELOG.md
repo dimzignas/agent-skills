@@ -4,6 +4,11 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Added
+
+- `grill-me`: type it to be interviewed about any plan or idea, one round of questions at a time. Copied from mattpocock/skills.
+- `grill-with-docs`: the same interview, which also writes your glossary and ADRs as decisions settle. Use it when a full `blueprint` is too much. Copied from mattpocock/skills.
+
 ## [0.4.4] - 2026-12-24
 
 These changes come from real use in three projects. Run `build-loop-setup` again to add them to an existing loop file.
