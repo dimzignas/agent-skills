@@ -4,6 +4,10 @@ All notable changes to this plugin are listed here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.5.0] - 2027-01-02
+
+This release adds a lighter route than `blueprint` for a single feature, and a home for what you discover while building. See the [walkthroughs](docs/walkthroughs.md).
+
 ### Added
 
 - `grill-me`: type it to be interviewed about any plan or idea, one round of questions at a time. Copied from mattpocock/skills.
@@ -193,7 +197,8 @@ These changes come from real use in three projects. Run `build-loop-setup` again
 - Seven skills copied from `mattpocock/skills`: `codebase-design`, `domain-modeling`, `research`, `tdd`, `pr`, `grilling` and `writing-for-agents`.
 - The plugin and marketplace manifests, a README and agent guidance.
 
-[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.4.4...HEAD
+[Unreleased]: https://github.com/dimzignas/agent-skills/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/dimzignas/agent-skills/compare/v0.4.4...v0.5.0
 [0.4.4]: https://github.com/dimzignas/agent-skills/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/dimzignas/agent-skills/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/dimzignas/agent-skills/compare/v0.4.1...v0.4.2
