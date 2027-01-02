@@ -19,7 +19,7 @@ Commands use `gh`. Verified 2026-09; re-check `--help` before running, the CLI m
 
 Both calls take the issue's **database id**, not its number: `gh api repos/:owner/:repo/issues/<n> --jq '.id'`.
 
-- **Sub-issue** (parent and child): `gh api --method POST repos/:owner/:repo/issues/<parent>/sub_issues -f sub_issue_id=<child-database-id>`, or the `sub_issue_write` MCP tool. Without it, `has_parent`, `has_children` and the sub-issue count stay empty.
+- **Sub-issue** (parent and child): `gh api --method POST repos/:owner/:repo/issues/<parent>/sub_issues -F sub_issue_id=<child-database-id>` (`-F`, not `-f`: the field is an integer), or the `sub_issue_write` MCP tool. Without it, `has_parent`, `has_children` and the sub-issue count stay empty.
 - **Blocking** (issue dependency, separate from sub-issues): `gh api --method POST repos/:owner/:repo/issues/<blocked>/dependencies/blocked_by -F issue_id=<blocker-database-id>`. Use `-F`, not `-f`: the field is typed. Verify against the current REST docs before running. The issue shows as blocked until the blocker closes.
 
 ## Closing

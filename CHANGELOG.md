@@ -25,6 +25,10 @@ This release adds a lighter route than `blueprint` for a single feature, and a h
 - `phase-closeout`: every waiting finding is decided before the retrospective (schedule, later or close), beside carry-overs and open items. `tasks` picks up the scheduled ones for the next phase.
 - `agent-guidance`: the guidance file names where findings and specs live, so a new session does not ask again. Run it once on an existing project to add the lines.
 
+### Fixed
+
+- `issue-tracking`: the GitHub sub-issue command sends the issue id as a number, as the API expects.
+
 ## [0.4.4] - 2026-12-24
 
 These changes come from real use in three projects. Run `build-loop-setup` again to add them to an existing loop file.
