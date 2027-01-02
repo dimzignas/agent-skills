@@ -5,7 +5,7 @@ description: Turn a confirmed architecture doc or feature spec into a task break
 
 # Tasks
 
-Produces one task breakdown per build phase: a confirmed Phase Goal, vertical-slice tasks with six fields each, real dependency analysis, and a Task Index that maps every architecture section to a task. Stack-agnostic. Stage 8 of `blueprint`, usable without running it when an architecture doc exists. Install the whole plugin: this skill links into `blueprint`'s references.
+Produces one task breakdown per build phase, or a shorter one per [feature spec](#from-a-spec). A phase breakdown has a confirmed Phase Goal, vertical-slice tasks with six fields each, real dependency analysis, and a Task Index that maps every architecture section to a task. Stack-agnostic. Stage 8 of `blueprint`, usable without running it when an architecture doc or a spec exists. Install the whole plugin: this skill links into `blueprint`'s references.
 
 ## Entry
 
@@ -18,7 +18,7 @@ For phase > 1 also:
 - The previous phase passed its closeout (`phase-closeout`).
 - The architecture doc is re-confirmed. If it changed, it is also version-bumped with a Changelog row, unless the project's own versioning rule says otherwise.
 - A new file `docs/tasks-<project>-phase-<N>.md` is started. The prior phase's file stays as a historical record.
-- Seed the new file by re-pitching the prior phase's Carry-over Log and its retrospective's "What to Change Next Phase", plus the findings scheduled for this phase. Look again at the ones marked later. Nothing is auto-inherited ([Carry-over Gate](../phase-closeout/SKILL.md#carry-over-gate)).
+- Seed the new file by re-pitching the prior phase's Carry-over Log and its retrospective's "What to Change Next Phase", plus the findings scheduled for this phase, each with its issue number. Look again at the ones marked `later`. Nothing is auto-inherited ([Carry-over Gate](../phase-closeout/SKILL.md#carry-over-gate)).
 
 ## Exit gate
 
@@ -43,15 +43,15 @@ The six fields, the vertical-slice rules and the exit gate apply, read this way:
 
 - **Goal:** the spec's Solution, with exit criteria a command or an observation can check. Confirmed before any task starts.
 - **Implements:** the user stories (by number) and implementation decisions the task builds.
-- **Mapping:** every user story is in the Story Index, with a task or marked deferred.
-- **Open questions:** each blocks the tasks that depend on it.
+- **Mapping:** every user story is in the Story Index, with a task or marked deferred. In a phase breakdown, put the feature's Story Index under the Task Index.
+- **Open questions:** each blocks the tasks that depend on it. An answer goes into the spec first, after an OK, then into the tasks.
 - **Acceptance check:** uses the test seams agreed in the spec.
 
-A feature file has no tracks, phase conditions or `phase-closeout`. It is done when every `must` task is closed and each exit criterion is checked. Set its status line then. A feature added to a phase breakdown closes with that phase.
+A feature file has no tracks, phase conditions or `phase-closeout`. It is done when every `must` task is closed and each exit criterion is checked. Then set its status line, close the spec's issue if it was published as one, and offer to [triage](../../tracking/issue-tracking/references/findings.md#triage) the findings still waiting. A feature added to a phase breakdown closes with that phase.
 
 ## Changing unbuilt tasks
 
-When something makes only unbuilt tasks wrong, show each affected task as keep, revise or drop with the reason, and wait for an OK. Then edit the breakdown, add its Changelog row if it has one, and update the tracker issues through `issue-tracking`. Tasks already built stay as they are: a change to those is a new task.
+When something makes unbuilt tasks wrong, including a correction that `blueprint` or a spec edit has just settled, show each affected task as keep, revise or drop with the reason, and wait for an OK. Then edit the breakdown, add its Changelog row if it has one, and update the tracker issues through `issue-tracking`. Tasks already built stay as they are: a change to those is a new task.
 
 ## Vertical-slice rules
 
