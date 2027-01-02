@@ -28,6 +28,7 @@ This release adds a lighter route than `blueprint` for a single feature, and a h
 ### Fixed
 
 - `issue-tracking`: the GitHub sub-issue command sends the issue id as a number, as the API expects.
+- `build-loop-setup`: when the heavy mode file is missing, the loop asks you to run the skill. It tried to run it itself, which an agent cannot do.
 
 ## [0.4.4] - 2026-12-24
 
